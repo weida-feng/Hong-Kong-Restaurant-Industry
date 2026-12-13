@@ -7,6 +7,8 @@ By 2025 the industry had almost as many reporting units as in 2018. It still sol
 
 Weida Feng led this independent historical study and selected the benchmarks. AI tools assisted with implementation, checks, chart design, writing, translation and editing. Evidence vintage December 2026. The annual history ends in 2025. The separate 2026 update uses matched periods available by 9 December, including provisional January–September trading. Some surveys and detailed accounts cover shorter windows.
 
+**Acknowledgements.** I would like to thank Victor Ka Ming Fung for sharing [ds-lead](https://github.com/kamingfung/ds-lead), whose agent skills supported the structured problem-solving and analytical workflows used during the development of this study. The released analytical code is self-contained and does not require ds-lead or other AI tools for reproduction.
+
 **Reading editions** are available on the [research website](https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/). The site contains the full research report, executive summaries in English and Hong Kong Traditional Chinese, and the Technical Appendix in HTML and PDF. The separate analysis ZIP is self-contained and omits the reading editions.
 
 ## Rebuild the evidence

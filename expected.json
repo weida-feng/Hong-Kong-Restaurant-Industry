@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "data/extension.csv": "de6bd88fed604a302650038dc4c12ee62734d2dcabe922c40a030e7cf9d0c746",
+    "data/extension.json": "ab47824d10073bf4b91116502e8ba8bae2c6ca01052353ec3b9e9883a5c645da",
+    "data/figure-rows.csv": "0f6b86943d7b582a849984c5dff3db95272a2907feb0a6edb93fbae6cfbd4ccb",
+    "data/observations.csv": "99320a77e02f46f1182f6260a42f63ba1be1c7405ddaaec9e8c3e87029377b08",
+    "data/sources.json": "b95270b32a35b88752433f8a5de5a6bffeeac58b849df500188a1c578fa3465c"
+  },
+  "results": {
+    "results/affordability.svg": "4365a134accf1a2b35f30ed50ec4c14024f8980a5c16567519d928629e22e992",
+    "results/bridge-zh.svg": "c87e4c2b3ef5061f0a94cfe03d84c7e774b61f1e35ef6b35e45266fbbeb1c694",
+    "results/bridge.svg": "6b70e40fdfa010658ccd8e7051ff09016a3565d474efc1a8d90bef4ce7c52871",
+    "results/costs.svg": "be4d7c4c868521b26ef81ff10c2c82c202dbb3bcf42e664e922ae2eff5a9b694",
+    "results/figure-values.csv": "1cc7cd4bcfd1bcc434819942dffda733bad4b914a8db3eabeb94011dc54eb192",
+    "results/formats.svg": "aac1472e62b02c05943fb2326fcfb1199a9ef017eb2f7321538cb5891c2cc8c3",
+    "results/margins.svg": "5297a11d0e3b2350764d99d8fbae286405c423394e065415cf7802a918514a41",
+    "results/metrics.csv": "38a6e981b9129bb063c2bb021b59096558305cd97ea3b90257dd46385492e409",
+    "results/pay.svg": "d633d3ec0216598f6fe2216b82b14182b47c3107d3c6fbc966a9b3da4f2f6d9e",
+    "results/spending.svg": "377fbb404d70a011e7a4ee1726c16525e425135e69f571c34cc5ff9d9eef03aa",
+    "results/trade-zh.svg": "fd1acfe31782bdfed0ca6ceae11a43a28227c7b3ed566da1f583b15574c00fba",
+    "results/trade.svg": "3b443c1f81658dadb7e1df65ae78b99dec4d6cedd540f16da62018fbf0a31bd3",
+    "results/travel.svg": "9aca502f119a7716a031b8ef3a77d064a51dd30ef1bd37c5cb515d1eca8776fe"
+  },
+  "tests": 31
+}

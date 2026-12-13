@@ -1,0 +1,437 @@
+{
+  "coverage": "Selected inputs for the published comparisons. Geography of departures and travel purchases cannot identify substitution for Hong Kong restaurant purchases. Historical pay uses two parallel definitions in 2018. Interim 2026 results use matching periods only.",
+  "credit": "Census and Statistics Department website unless another origin is stated. Statistical material © Government of the Hong Kong Special Administrative Region. The code license applies only to software.",
+  "description": "Additional statistical cells. Read together with observations.csv. Public numeric selections and normalized coordinates by Weida Feng. No source reports or source artwork are included.",
+  "measures": "Names begin with the family listed in src/extension.py. Growth compares the final level with its reference as a percentage. Signed share decompositions use percentage points. Monetary levels use the source units unless the calculation converts them. mix uses nominal HK$ per establishment. spending uses HK$ per month at 2019/20 prices. staffing uses thousands of employees.",
+  "periods": "Y annual series or survey year. S HES survey round. Q closing month of the calendar quarter. M calendar month. M3M rolling three-month window ending in that month. YTD January through September.",
+  "sources": {
+    "130-06606": {
+      "count": 2,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "General Household Survey pooled median monthly household income, July–September.",
+      "frequencies": [
+        "Q"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:33:40+00:00",
+      "source_file_sha256": "3a19cadb066776b369aa2eb7082291f1474b2281208b2609439dd25aa32b64e6",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=130-06606&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:51+08:00"
+    },
+    "140-09004": {
+      "count": 5,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "2014/15 HES. Meals bought away from home use the older classification.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:31:25+00:00",
+      "source_file_sha256": "f7c075acee75597b636436ab12b427f1cbfbb9fb3a4499327c6f9f9ab7a96802",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=140-09004&lang=en&full_series=1"
+    },
+    "140-09005": {
+      "count": 20,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "2019/20 HES. Monthly housing and dining by housing group, October to September. The survey overlaps the onset of the pandemic.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:31:25+00:00",
+      "source_file_sha256": "915474ba3a798c635f535eef6f6c00c89f6dacae7dadcd5c98f499498077e02f",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=140-09005&lang=en&full_series=1"
+    },
+    "140-09006": {
+      "count": 20,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "2024/25 HES. Housing budgets include imputed rent where applicable. Expenditure outside Hong Kong is excluded.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-06-09",
+      "retrieved": "2026-12-07T06:31:25+00:00",
+      "source_file_sha256": "79e4025c59614122a845029c71a37a1f29ec5a3e3a4bfe4726291cd92e8fdc2b",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=140-09006&lang=en&full_series=1"
+    },
+    "210-06405": {
+      "count": 17,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "General Household Survey unemployment by previous industry. M3M means the three-month period ending in the stated month.",
+      "frequencies": [
+        "M3M",
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T07:05:12+00:00",
+      "source_file_sha256": "3311cdfa9b01e2b47e26870a3f69051acd3e6943280997a4b9051546fb4cc578",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=210-06405&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:52+08:00"
+    },
+    "215-16003": {
+      "count": 28,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "QSEV quarter-end stocks in food services and retail. EST counts establishments, PE persons engaged, VAC vacancies.",
+      "frequencies": [
+        "M"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-09-18",
+      "retrieved": "2026-12-07T06:31:26+00:00",
+      "source_file_sha256": "c2e11155ec4734501bcf6d64d08d4eb8d837c3ced718abcde3a90d90f87a29b0",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=215-16003&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:53+08:00"
+    },
+    "215-16010": {
+      "count": 40,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Annual persons engaged across the same 20 restaurant subclasses as the core establishment counts.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:33:45+00:00",
+      "source_file_sha256": "5d4ae99a4fa9443c9fc247a72a041b2e94e1ee9cd8ce117691e3462dd73badb3",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=215-16010&lang=en&full_series=1"
+    },
+    "220-19024": {
+      "count": 45,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Real payroll per person engaged in food services. The index includes changes in hours and workforce mix.",
+      "frequencies": [
+        "Q"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:33:40+00:00",
+      "source_file_sha256": "3518f9a05ad6c661b8e664f7224a375abbdadb0057a011b110d7814cd61f6261",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=220-19024&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:51+08:00"
+    },
+    "220-23004": {
+      "count": 114,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "May–June employees in thousands by employment nature. The part-time bridge normalizes five groups using full-time plus part-time counts.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "02203ddfc028be2cd40a39247e103928190c80669f91729630c48b1828cb8a18",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=220-23004&lang=en&full_series=1"
+    },
+    "220-23015": {
+      "count": 31,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "May–June median monthly wage. The industry code covers restaurants through 2018 and broader food services from 2019.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "c54f1652aebdfd137c9f5d02e9e5bea711a782d7146e5a3e16b29752bcf85158",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=220-23015&lang=en&full_series=1"
+    },
+    "220-23025": {
+      "count": 46,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "May–June median hourly wages. OCC occ_new_9_5 combines elementary occupations, services and sales workers. Pre-2019 food industry figures cover restaurants only.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "b7cf5efa3588b55cd34c7317bf464991dcd0c302efc007fe85a820164ea9f5ee",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=220-23025&lang=en&full_series=1"
+    },
+    "220-23034": {
+      "count": 22,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "May–June median weekly working hours. Full-time and all employees are separate samples.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "52a63f00604e34f21dff1fcbd911d8ae8883c87f9e352d0510f574bb2175d72b",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=220-23034&lang=en&full_series=1"
+    },
+    "225-27001": {
+      "count": 2,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Accommodation and food services real value added per person-hour worked. Broader than the restaurant trading comparison.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T07:05:11+00:00",
+      "source_file_sha256": "45f34eb018f8859ed5bf9e10e972726c6b6c433d379c26520dc429ec7bcfc2da",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=225-27001&lang=en&full_series=1"
+    },
+    "310-31012": {
+      "count": 8,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Chain volume in 2024 prices. CXDM is domestic-market consumption and REA is residents’ expenditure abroad.",
+      "frequencies": [
+        "Q",
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-11-13",
+      "retrieved": "2026-12-07T07:05:10+00:00",
+      "source_file_sha256": "802f89c41c0bfd86261e729dad1845b6127f88fefcffb1a427454e2b9adac0e5",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=310-31012&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:51+08:00"
+    },
+    "410-51031": {
+      "count": 2,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Food import unit values, EUC 1. Price and import mix can both change this proxy.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:33:41+00:00",
+      "source_file_sha256": "b24c79e509917f5851a3a54d70c533aff59d94f8104b9c18e980cf47214cb50a",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=410-51031&lang=en&full_series=1"
+    },
+    "625-68003": {
+      "count": 174,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Original quarterly receipts by restaurant type. Use year-on-year rates when reported for 2026 and the printed levels for 2025 Q4.",
+      "frequencies": [
+        "Q"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-11-03",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "db6026899f208db59618751efea7ac7a9cef88e2321c348dbb410460100f144d",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=625-68003&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:52+08:00"
+    },
+    "625-68004": {
+      "count": 28,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Original monthly volumes. July–August compares the mean of matched months. September uses published growth.",
+      "frequencies": [
+        "M"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-11-03",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "a91b7df8528c3c2fd641d74cc3a6729559c2588b0fe979e40b9ae0a52ace0867",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=625-68004&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:53+08:00"
+    },
+    "625-76101": {
+      "count": 13,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Annual companies and persons engaged. Check all-size controls against Table 625-76102.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-11-30",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "98fa54dd50a80f420aba311a394a03dd2bf51a88d337d0da69d6a23d11057a02",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=625-76101&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:52+08:00"
+    },
+    "625-76102": {
+      "count": 84,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "ASEA companies and persons engaged by company size in 2018 and 2024. A company can operate several outlets.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "retrieved": "2026-12-07T06:31:24+00:00",
+      "source_file_sha256": "115a2212af142e37e5fb0f0d95335b944fd92fe2eac1649a97158ba8f2179709",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=625-76102&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:53+08:00"
+    },
+    "650-80006": {
+      "count": 11,
+      "credit": "Security Bureau and Immigration Department, Census and Statistics Department website · © Government of the Hong Kong Special Administrative Region · Weida Feng, matched series and calculations",
+      "definition": "Hong Kong resident departures by control point. Airport and mixed-destination bridge remain separate from the Mainland-only land and rail subtotal.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Immigration Department",
+      "retrieved": "2026-12-07T06:33:40+00:00",
+      "source_file_sha256": "b0e64e79bd353e35a5e9ab8158123f953fab2b0cf2f26cdf3b6bef44522a70e7",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=650-80006&lang=en&full_series=1",
+      "verified": "2026-12-09T11:52:53+08:00"
+    },
+    "AEHS-2015": {
+      "count": 1,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Restaurants only, all employees. May–June median hourly pay.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "source_file_sha256": "35243f875005efd0a64f80ccb3e8b28625ea48d5f676e3426073766bbff0204e",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1050014/att/B10500142015AN15B0100.pdf",
+      "verified": "2026-12-08"
+    },
+    "AEHS-2019": {
+      "count": 2,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Recompiled May–June 2018 median hourly and monthly pay on the expanded food services definition.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "source_file_sha256": "2088e12e0cc294e2c57d075c1ebce9eadab1cc645c0a713bdd688ddaf24f6e4a",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1050014/att/B10500142019AN19B0100.pdf",
+      "verified": "2026-12-08"
+    },
+    "ASEA-2018": {
+      "count": 3,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Matched ASEA compensation, employees and persons engaged. Use the published one-decimal HK$ million amounts for this shorter bridge only. No extrapolation to 2025.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1080014/att/B10800142018AN18B0100.pdf#page=22",
+      "verified": "2026-12-08"
+    },
+    "ASEA-2021": {
+      "count": 3,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Matched ASEA compensation, employees and persons engaged. Use the published one-decimal HK$ million amounts for this shorter bridge only. No extrapolation to 2025.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1080014/att/B10800142021AN21B0100.pdf#page=22",
+      "verified": "2026-12-08"
+    },
+    "HES-2014": {
+      "count": 21,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "October 2014 to September 2015. Land-based domestic households outside CSSA. Excludes households away during the reference period.",
+      "frequencies": [
+        "S"
+      ],
+      "origin": "Census and Statistics Department",
+      "source_file_sha256": "f24f6b3541c3fe39122c413ed79e2c8db2bc6119727eea82c3160db87409157b",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1060003/att/B10600082015XXXXB0100.pdf",
+      "verified": "2026-12-09"
+    },
+    "HES-2019": {
+      "count": 9,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "October to September. Dining per member in covered households. Mean size for the open-ended band is estimated from the all-expenditure ratio.",
+      "frequencies": [
+        "S"
+      ],
+      "origin": "Census and Statistics Department",
+      "source_file_sha256": "db8f27e34e041ec07a64dcc354e669aa5fe8471b28d73e2e4f2e313bc2e4359a",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1060003/att/B10600082020XXXXB0100.pdf",
+      "verified": "2026-12-09"
+    },
+    "HES-2024": {
+      "count": 8,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "October to September. Dining per member in covered households. Mean size for the open-ended band is estimated from the all-expenditure ratio.",
+      "frequencies": [
+        "S"
+      ],
+      "origin": "Census and Statistics Department",
+      "source_file_sha256": "cd21f7285c1c351e25f17c840f33135bf2e69e401f2cdaac2e3c027d967274fe",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/wbr/B1060003/B10600032025XXXX/att/en/B10600032025XXXX.pdf",
+      "verified": "2026-12-09"
+    },
+    "LCQ9": {
+      "count": 11,
+      "credit": "Security Bureau and Immigration Department, Census and Statistics Department website · © Government of the Hong Kong Special Administrative Region · Weida Feng, matched series and calculations",
+      "definition": "2018 resident departures, selected total and control points in reply (1). Counts crossings, including repeat crossings. Drivers and refused landings are excluded.",
+      "frequencies": [
+        "Y"
+      ],
+      "origin": "Security Bureau, Government of the Hong Kong Special Administrative Region",
+      "release": "2020-06-17",
+      "url": "https://www.info.gov.hk/gia/general/202006/17/P2020061700287p.htm",
+      "verified": "2026-12-09"
+    },
+    "QSR-2026": {
+      "count": 25,
+      "credit": "Census and Statistics Department website and Government release of 3 November 2026 · © Government of the Hong Kong Special Administrative Region · Weida Feng, matched series and calculations",
+      "definition": "Tables 1–3 supply nine-month amounts, indices and published rates, all provisional. Table 4 supplies the separate industry-wide seasonally adjusted Q3 change from Q2, also provisional.",
+      "frequencies": [
+        "Q",
+        "YTD"
+      ],
+      "origin": "Census and Statistics Department, Government press release of 3 November 2026",
+      "release": "2026-11-03",
+      "retrieved": "2026-12-09T11:52:53+08:00",
+      "source_file_sha256": "1c67042e37116ef6c5b6bda5888f74a3654f1ad3a3c55ec66ac83e7a3094b905",
+      "url": "https://gia.info.gov.hk/general/202611/03/P2026110300397_557531_1_1793689890502.pdf"
+    },
+    "cpi-e501": {
+      "count": 39,
+      "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+      "definition": "Linked CPI levels. E501-1 is Composite. E501-2, 3 and 4 are A, B and C. Use the printed 2025 annual inflation rates alongside changes calculated from rounded levels.",
+      "frequencies": [
+        "M",
+        "Y"
+      ],
+      "origin": "Census and Statistics Department",
+      "release": "2026-11-20",
+      "retrieved": "2026-12-07",
+      "source_file_sha256": "2c31eea50026f45952aee0dd68e27069200cc8780cbffcb687a0a03bfee1b55c",
+      "terms": "https://www.censtatd.gov.hk/en/page_31.html",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/D5600001/att/D5600001B2026MM10B.zip",
+      "verified": "2026-12-09T11:52:53+08:00"
+    },
+    "rvd-3.2m": {
+      "count": 24,
+      "credit": "Rating and Valuation Department, DATA.GOV.HK · © Government of the Hong Kong Special Administrative Region · Weida Feng, matched series and calculations",
+      "definition": "Unweighted annual mean of monthly private retail market rent indices. This does not measure actual restaurant leases.",
+      "frequencies": [
+        "M"
+      ],
+      "origin": "Rating and Valuation Department",
+      "retrieved": "2026-12-07",
+      "source_file_sha256": "63570fec4f66d183458c97b4b1b193c9f55e854fa5a5643d4c176d156f92ffcd",
+      "terms": "https://data.gov.hk/en/terms-and-conditions",
+      "url": "https://www.rvd.gov.hk/datagovhk/3.2M.csv",
+      "verified": "2026-12-09T11:52:53+08:00"
+    }
+  },
+  "values": "Original units. p means provisional and r revised. A blank source flag identifies an unmarked cell. Unmarked values may still be revised by the publisher. Percentages are in percentage units."
+}

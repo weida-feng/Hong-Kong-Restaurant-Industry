@@ -1,0 +1,1912 @@
+{
+  "assignment": "AT09",
+  "title": "AT09  Staffing composition and capacity",
+  "sources": "Census and Statistics Department website. Original statistics © Government of the Hong Kong Special Administrative Region. Weida Feng selected and aligned the data and calculated the comparisons.",
+  "conventions": "Published precision and flags follow the source. Empty fields indicate unavailable or inapplicable values. Exact ratios may use numerator/denominator strings. See the corresponding Technical Appendix section for definitions and exceptions.",
+  "series": {
+    "staffing": {
+      "annual": {
+        "2019": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "-1/10",
+            "part_time": "-1/10",
+            "published_total": "-1/10"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "348/5",
+              "part_time": "4",
+              "published_total": "737/10"
+            },
+            "fast_food": {
+              "full_time": "329/10",
+              "part_time": "113/5",
+              "published_total": "111/2"
+            },
+            "non_chinese": {
+              "full_time": "627/10",
+              "part_time": "17/2",
+              "published_total": "713/10"
+            },
+            "other": {
+              "full_time": "44/5",
+              "part_time": "14/5",
+              "published_total": "58/5"
+            },
+            "tea_cafes": {
+              "full_time": "104/5",
+              "part_time": "17/10",
+              "published_total": "112/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "-1/10",
+            "fast_food": "0",
+            "non_chinese": "-1/10",
+            "other": "0",
+            "sector": "0",
+            "tea_cafes": "1/10"
+          },
+          "sector_counts_thousands": {
+            "full_time": "1949/10",
+            "part_time": "397/10",
+            "published_total": "1173/5"
+          },
+          "sector_published_counts_share_pct": "19850/1173",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1237",
+                "source_flag": "",
+                "value": "348/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1238",
+                "source_flag": "",
+                "value": "4"
+              },
+              "published_total": {
+                "locator": "dataSet/1236",
+                "source_flag": "",
+                "value": "737/10"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1243",
+                "source_flag": "",
+                "value": "329/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1244",
+                "source_flag": "",
+                "value": "113/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1242",
+                "source_flag": "",
+                "value": "111/2"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1240",
+                "source_flag": "",
+                "value": "627/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1241",
+                "source_flag": "",
+                "value": "17/2"
+              },
+              "published_total": {
+                "locator": "dataSet/1239",
+                "source_flag": "",
+                "value": "713/10"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1246",
+                "source_flag": "",
+                "value": "44/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1247",
+                "source_flag": "",
+                "value": "14/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1245",
+                "source_flag": "",
+                "value": "58/5"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1252",
+                "source_flag": "",
+                "value": "1949/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1253",
+                "source_flag": "",
+                "value": "397/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1251",
+                "source_flag": "",
+                "value": "1173/5"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1234",
+                "source_flag": "",
+                "value": "104/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1235",
+                "source_flag": "",
+                "value": "17/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1233",
+                "source_flag": "",
+                "value": "112/5"
+              }
+            }
+          }
+        },
+        "2020": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "0",
+            "part_time": "0",
+            "published_total": "0"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "259/5",
+              "part_time": "6",
+              "published_total": "579/10"
+            },
+            "fast_food": {
+              "full_time": "237/10",
+              "part_time": "98/5",
+              "published_total": "433/10"
+            },
+            "non_chinese": {
+              "full_time": "223/5",
+              "part_time": "57/5",
+              "published_total": "56"
+            },
+            "other": {
+              "full_time": "57/10",
+              "part_time": "13/5",
+              "published_total": "83/10"
+            },
+            "tea_cafes": {
+              "full_time": "159/10",
+              "part_time": "2",
+              "published_total": "179/10"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "-1/10",
+            "fast_food": "0",
+            "non_chinese": "0",
+            "other": "0",
+            "sector": "-1/10",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "1417/10",
+            "part_time": "208/5",
+            "published_total": "917/5"
+          },
+          "sector_published_counts_share_pct": "20800/917",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1351",
+                "source_flag": "",
+                "value": "259/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1352",
+                "source_flag": "",
+                "value": "6"
+              },
+              "published_total": {
+                "locator": "dataSet/1350",
+                "source_flag": "",
+                "value": "579/10"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1357",
+                "source_flag": "",
+                "value": "237/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1358",
+                "source_flag": "",
+                "value": "98/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1356",
+                "source_flag": "",
+                "value": "433/10"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1354",
+                "source_flag": "",
+                "value": "223/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1355",
+                "source_flag": "",
+                "value": "57/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1353",
+                "source_flag": "",
+                "value": "56"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1360",
+                "source_flag": "",
+                "value": "57/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1361",
+                "source_flag": "",
+                "value": "13/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1359",
+                "source_flag": "",
+                "value": "83/10"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1366",
+                "source_flag": "",
+                "value": "1417/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1367",
+                "source_flag": "",
+                "value": "208/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1365",
+                "source_flag": "",
+                "value": "917/5"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1348",
+                "source_flag": "",
+                "value": "159/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1349",
+                "source_flag": "",
+                "value": "2"
+              },
+              "published_total": {
+                "locator": "dataSet/1347",
+                "source_flag": "",
+                "value": "179/10"
+              }
+            }
+          }
+        },
+        "2021": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "-1/10",
+            "part_time": "1/10",
+            "published_total": "-1/5"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "569/10",
+              "part_time": "19/5",
+              "published_total": "607/10"
+            },
+            "fast_food": {
+              "full_time": "53/2",
+              "part_time": "18",
+              "published_total": "89/2"
+            },
+            "non_chinese": {
+              "full_time": "256/5",
+              "part_time": "42/5",
+              "published_total": "119/2"
+            },
+            "other": {
+              "full_time": "13/2",
+              "part_time": "21/10",
+              "published_total": "43/5"
+            },
+            "tea_cafes": {
+              "full_time": "167/10",
+              "part_time": "3/2",
+              "published_total": "91/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "0",
+            "fast_food": "0",
+            "non_chinese": "1/10",
+            "other": "0",
+            "sector": "-1/10",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "1579/10",
+            "part_time": "337/10",
+            "published_total": "1917/10"
+          },
+          "sector_published_counts_share_pct": "33700/1917",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1465",
+                "source_flag": "",
+                "value": "569/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1466",
+                "source_flag": "",
+                "value": "19/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1464",
+                "source_flag": "",
+                "value": "607/10"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1471",
+                "source_flag": "",
+                "value": "53/2"
+              },
+              "part_time": {
+                "locator": "dataSet/1472",
+                "source_flag": "",
+                "value": "18"
+              },
+              "published_total": {
+                "locator": "dataSet/1470",
+                "source_flag": "",
+                "value": "89/2"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1468",
+                "source_flag": "",
+                "value": "256/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1469",
+                "source_flag": "",
+                "value": "42/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1467",
+                "source_flag": "",
+                "value": "119/2"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1474",
+                "source_flag": "",
+                "value": "13/2"
+              },
+              "part_time": {
+                "locator": "dataSet/1475",
+                "source_flag": "",
+                "value": "21/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1473",
+                "source_flag": "",
+                "value": "43/5"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1480",
+                "source_flag": "",
+                "value": "1579/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1481",
+                "source_flag": "",
+                "value": "337/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1479",
+                "source_flag": "",
+                "value": "1917/10"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1462",
+                "source_flag": "",
+                "value": "167/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1463",
+                "source_flag": "",
+                "value": "3/2"
+              },
+              "published_total": {
+                "locator": "dataSet/1461",
+                "source_flag": "",
+                "value": "91/5"
+              }
+            }
+          }
+        },
+        "2022": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "0",
+            "part_time": "-1/10",
+            "published_total": "0"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "105/2",
+              "part_time": "38/5",
+              "published_total": "601/10"
+            },
+            "fast_food": {
+              "full_time": "138/5",
+              "part_time": "108/5",
+              "published_total": "246/5"
+            },
+            "non_chinese": {
+              "full_time": "223/5",
+              "part_time": "57/5",
+              "published_total": "56"
+            },
+            "other": {
+              "full_time": "34/5",
+              "part_time": "7/2",
+              "published_total": "52/5"
+            },
+            "tea_cafes": {
+              "full_time": "177/10",
+              "part_time": "21/10",
+              "published_total": "99/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "0",
+            "fast_food": "0",
+            "non_chinese": "0",
+            "other": "-1/10",
+            "sector": "0",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "746/5",
+            "part_time": "463/10",
+            "published_total": "391/2"
+          },
+          "sector_published_counts_share_pct": "9260/391",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1579",
+                "source_flag": "",
+                "value": "105/2"
+              },
+              "part_time": {
+                "locator": "dataSet/1580",
+                "source_flag": "",
+                "value": "38/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1578",
+                "source_flag": "",
+                "value": "601/10"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1585",
+                "source_flag": "",
+                "value": "138/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1586",
+                "source_flag": "",
+                "value": "108/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1584",
+                "source_flag": "",
+                "value": "246/5"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1582",
+                "source_flag": "",
+                "value": "223/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1583",
+                "source_flag": "",
+                "value": "57/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1581",
+                "source_flag": "",
+                "value": "56"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1588",
+                "source_flag": "",
+                "value": "34/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1589",
+                "source_flag": "",
+                "value": "7/2"
+              },
+              "published_total": {
+                "locator": "dataSet/1587",
+                "source_flag": "",
+                "value": "52/5"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1594",
+                "source_flag": "",
+                "value": "746/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1595",
+                "source_flag": "",
+                "value": "463/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1593",
+                "source_flag": "",
+                "value": "391/2"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1576",
+                "source_flag": "",
+                "value": "177/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1577",
+                "source_flag": "",
+                "value": "21/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1575",
+                "source_flag": "",
+                "value": "99/5"
+              }
+            }
+          }
+        },
+        "2023": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "-1/10",
+            "part_time": "1/10",
+            "published_total": "1/10"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "289/5",
+              "part_time": "23/5",
+              "published_total": "312/5"
+            },
+            "fast_food": {
+              "full_time": "29",
+              "part_time": "20",
+              "published_total": "491/10"
+            },
+            "non_chinese": {
+              "full_time": "517/10",
+              "part_time": "13/2",
+              "published_total": "291/5"
+            },
+            "other": {
+              "full_time": "73/10",
+              "part_time": "23/10",
+              "published_total": "48/5"
+            },
+            "tea_cafes": {
+              "full_time": "207/10",
+              "part_time": "3/2",
+              "published_total": "111/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "0",
+            "fast_food": "-1/10",
+            "non_chinese": "0",
+            "other": "0",
+            "sector": "0",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "833/5",
+            "part_time": "174/5",
+            "published_total": "1007/5"
+          },
+          "sector_published_counts_share_pct": "17400/1007",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1693",
+                "source_flag": "",
+                "value": "289/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1694",
+                "source_flag": "",
+                "value": "23/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1692",
+                "source_flag": "",
+                "value": "312/5"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1699",
+                "source_flag": "",
+                "value": "29"
+              },
+              "part_time": {
+                "locator": "dataSet/1700",
+                "source_flag": "",
+                "value": "20"
+              },
+              "published_total": {
+                "locator": "dataSet/1698",
+                "source_flag": "",
+                "value": "491/10"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1696",
+                "source_flag": "",
+                "value": "517/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1697",
+                "source_flag": "",
+                "value": "13/2"
+              },
+              "published_total": {
+                "locator": "dataSet/1695",
+                "source_flag": "",
+                "value": "291/5"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1702",
+                "source_flag": "",
+                "value": "73/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1703",
+                "source_flag": "",
+                "value": "23/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1701",
+                "source_flag": "",
+                "value": "48/5"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1708",
+                "source_flag": "",
+                "value": "833/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1709",
+                "source_flag": "",
+                "value": "174/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1707",
+                "source_flag": "",
+                "value": "1007/5"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1690",
+                "source_flag": "",
+                "value": "207/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1691",
+                "source_flag": "",
+                "value": "3/2"
+              },
+              "published_total": {
+                "locator": "dataSet/1689",
+                "source_flag": "",
+                "value": "111/5"
+              }
+            }
+          }
+        },
+        "2024": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "1/10",
+            "part_time": "0",
+            "published_total": "1/10"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "549/10",
+              "part_time": "41/10",
+              "published_total": "589/10"
+            },
+            "fast_food": {
+              "full_time": "279/10",
+              "part_time": "229/10",
+              "published_total": "254/5"
+            },
+            "non_chinese": {
+              "full_time": "489/10",
+              "part_time": "44/5",
+              "published_total": "289/5"
+            },
+            "other": {
+              "full_time": "8",
+              "part_time": "27/10",
+              "published_total": "107/10"
+            },
+            "tea_cafes": {
+              "full_time": "93/5",
+              "part_time": "8/5",
+              "published_total": "101/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "1/10",
+            "fast_food": "0",
+            "non_chinese": "-1/10",
+            "other": "0",
+            "sector": "0",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "791/5",
+            "part_time": "401/10",
+            "published_total": "1983/10"
+          },
+          "sector_published_counts_share_pct": "40100/1983",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1807",
+                "source_flag": "",
+                "value": "549/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1808",
+                "source_flag": "",
+                "value": "41/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1806",
+                "source_flag": "",
+                "value": "589/10"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1813",
+                "source_flag": "",
+                "value": "279/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1814",
+                "source_flag": "",
+                "value": "229/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1812",
+                "source_flag": "",
+                "value": "254/5"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1810",
+                "source_flag": "",
+                "value": "489/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1811",
+                "source_flag": "",
+                "value": "44/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1809",
+                "source_flag": "",
+                "value": "289/5"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1816",
+                "source_flag": "",
+                "value": "8"
+              },
+              "part_time": {
+                "locator": "dataSet/1817",
+                "source_flag": "",
+                "value": "27/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1815",
+                "source_flag": "",
+                "value": "107/10"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1822",
+                "source_flag": "",
+                "value": "791/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1823",
+                "source_flag": "",
+                "value": "401/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1821",
+                "source_flag": "",
+                "value": "1983/10"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1804",
+                "source_flag": "",
+                "value": "93/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1805",
+                "source_flag": "",
+                "value": "8/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1803",
+                "source_flag": "",
+                "value": "101/5"
+              }
+            }
+          }
+        },
+        "2025": {
+          "format_sum_minus_published_sector_thousands": {
+            "full_time": "0",
+            "part_time": "0",
+            "published_total": "0"
+          },
+          "formats_counts_thousands": {
+            "chinese": {
+              "full_time": "271/5",
+              "part_time": "33/10",
+              "published_total": "115/2"
+            },
+            "fast_food": {
+              "full_time": "57/2",
+              "part_time": "213/10",
+              "published_total": "497/10"
+            },
+            "non_chinese": {
+              "full_time": "237/5",
+              "part_time": "99/10",
+              "published_total": "573/10"
+            },
+            "other": {
+              "full_time": "77/10",
+              "part_time": "23/10",
+              "published_total": "10"
+            },
+            "tea_cafes": {
+              "full_time": "89/5",
+              "part_time": "1",
+              "published_total": "94/5"
+            }
+          },
+          "nature_sum_minus_published_total_thousands": {
+            "chinese": "0",
+            "fast_food": "1/10",
+            "non_chinese": "0",
+            "other": "0",
+            "sector": "1/10",
+            "tea_cafes": "0"
+          },
+          "sector_counts_thousands": {
+            "full_time": "778/5",
+            "part_time": "189/5",
+            "published_total": "1933/10"
+          },
+          "sector_published_counts_share_pct": "37800/1933",
+          "source_cells": {
+            "chinese": {
+              "full_time": {
+                "locator": "dataSet/1921",
+                "source_flag": "",
+                "value": "271/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1922",
+                "source_flag": "",
+                "value": "33/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1920",
+                "source_flag": "",
+                "value": "115/2"
+              }
+            },
+            "fast_food": {
+              "full_time": {
+                "locator": "dataSet/1927",
+                "source_flag": "",
+                "value": "57/2"
+              },
+              "part_time": {
+                "locator": "dataSet/1928",
+                "source_flag": "",
+                "value": "213/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1926",
+                "source_flag": "",
+                "value": "497/10"
+              }
+            },
+            "non_chinese": {
+              "full_time": {
+                "locator": "dataSet/1924",
+                "source_flag": "",
+                "value": "237/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1925",
+                "source_flag": "",
+                "value": "99/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1923",
+                "source_flag": "",
+                "value": "573/10"
+              }
+            },
+            "other": {
+              "full_time": {
+                "locator": "dataSet/1930",
+                "source_flag": "",
+                "value": "77/10"
+              },
+              "part_time": {
+                "locator": "dataSet/1931",
+                "source_flag": "",
+                "value": "23/10"
+              },
+              "published_total": {
+                "locator": "dataSet/1929",
+                "source_flag": "",
+                "value": "10"
+              }
+            },
+            "sector": {
+              "full_time": {
+                "locator": "dataSet/1936",
+                "source_flag": "",
+                "value": "778/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1937",
+                "source_flag": "",
+                "value": "189/5"
+              },
+              "published_total": {
+                "locator": "dataSet/1935",
+                "source_flag": "",
+                "value": "1933/10"
+              }
+            },
+            "tea_cafes": {
+              "full_time": {
+                "locator": "dataSet/1918",
+                "source_flag": "",
+                "value": "89/5"
+              },
+              "part_time": {
+                "locator": "dataSet/1919",
+                "source_flag": "",
+                "value": "1"
+              },
+              "published_total": {
+                "locator": "dataSet/1917",
+                "source_flag": "",
+                "value": "94/5"
+              }
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "2019–2020": {
+          "bridge": {
+            "between_format_pp": "-47421677836677170992099/552668933992047904647252",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "37739875/3569897643",
+                "end_part_time_share_pct": "3000/289",
+                "end_weight_pct": "57800/1833",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "9200/293",
+                "within_format_pp": "5555710625/3569897643"
+              },
+              "fast_food": {
+                "between_format_pp": "-1220713985/51626294694",
+                "end_part_time_share_pct": "19600/433",
+                "end_weight_pct": "43300/1833",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "13875/586",
+                "within_format_pp": "55491050435/51626294694"
+              },
+              "non_chinese": {
+                "between_format_pp": "9486580/334593987",
+                "end_part_time_share_pct": "285/14",
+                "end_weight_pct": "56000/1833",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "8900/293",
+                "within_format_pp": "1716253165/669187974"
+              },
+              "other": {
+                "between_format_pp": "-50273875/430908361",
+                "end_part_time_share_pct": "2600/83",
+                "end_weight_pct": "8300/1833",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "1450/293",
+                "within_format_pp": "440263375/1292725083"
+              },
+              "tea_cafes": {
+                "between_format_pp": "53939993/3460872636",
+                "end_part_time_share_pct": "2000/179",
+                "end_weight_pct": "17900/1833",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "5625/586",
+                "within_format_pp": "25792031/73635588"
+              }
+            },
+            "change_pp": "239650/41313",
+            "end_share_pct": "3200/141",
+            "residual_pp": "0",
+            "start_share_pct": "4950/293",
+            "within_format_pp": "3253364360072154632050699/552668933992047904647252"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "-89/5",
+              "part_time": "2",
+              "published_total": "-79/5"
+            },
+            "fast_food": {
+              "full_time": "-46/5",
+              "part_time": "-3",
+              "published_total": "-61/5"
+            },
+            "non_chinese": {
+              "full_time": "-181/10",
+              "part_time": "29/10",
+              "published_total": "-153/10"
+            },
+            "other": {
+              "full_time": "-31/10",
+              "part_time": "-1/5",
+              "published_total": "-33/10"
+            },
+            "tea_cafes": {
+              "full_time": "-49/10",
+              "part_time": "3/10",
+              "published_total": "-9/2"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "-28472222105055999304147/316117916278331380266060",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "273325/24381196",
+                "end_part_time_share_pct": "3000/289",
+                "end_weight_pct": "28950/917",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "220/7",
+                "within_format_pp": "37983775/24381196"
+              },
+              "fast_food": {
+                "between_format_pp": "-73356490/2952942657",
+                "end_part_time_share_pct": "19600/433",
+                "end_weight_pct": "21650/917",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "11100/469",
+                "within_format_pp": "453208390/421848951"
+              },
+              "non_chinese": {
+                "between_format_pp": "798764/38276497",
+                "end_part_time_share_pct": "285/14",
+                "end_weight_pct": "4000/131",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "14260/469",
+                "within_format_pp": "196375947/76552994"
+              },
+              "other": {
+                "between_format_pp": "-17268225/147883673",
+                "end_part_time_share_pct": "2600/83",
+                "end_weight_pct": "4150/917",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "2320/469",
+                "within_format_pp": "50340405/147883673"
+              },
+              "tea_cafes": {
+                "between_format_pp": "9632411/494891145",
+                "end_part_time_share_pct": "2000/179",
+                "end_weight_pct": "8950/917",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "640/67",
+                "within_format_pp": "57625807/164963715"
+              }
+            },
+            "change_pp": "18963398982953/3271164114330",
+            "end_share_pct": "6012700/265013",
+            "residual_pp": "0",
+            "start_share_pct": "1459463333/86403870",
+            "within_format_pp": "620350765097369472033131/105372638759443793422020"
+          },
+          "sector_changes_thousands": {
+            "full_time": "-266/5",
+            "part_time": "19/10",
+            "published_total": "-256/5"
+          },
+          "sector_published_counts_share_change_pp": "6195950/1075641",
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        "2019–2022": {
+          "bridge": {
+            "between_format_pp": "434881716593358184041/983005650609413996488",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-918474375/15827943212",
+                "end_part_time_share_pct": "7600/601",
+                "end_weight_pct": "30050/977",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "9200/293",
+                "within_format_pp": "35470445175/15827943212"
+              },
+              "fast_food": {
+                "between_format_pp": "275914410/434257937",
+                "end_part_time_share_pct": "1800/41",
+                "end_weight_pct": "24600/977",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "13875/586",
+                "within_format_pp": "337522465/434257937"
+              },
+              "non_chinese": {
+                "between_format_pp": "-49424780/178340603",
+                "end_part_time_share_pct": "285/14",
+                "end_weight_pct": "28000/977",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "8900/293",
+                "within_format_pp": "886368285/356681206"
+              },
+              "other": {
+                "between_format_pp": "80116400/855061607",
+                "end_part_time_share_pct": "3500/103",
+                "end_weight_pct": "5150/977",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "1450/293",
+                "within_format_pp": "430063200/855061607"
+              },
+              "tea_cafes": {
+                "between_format_pp": "1221741/25190968",
+                "end_part_time_share_pct": "350/33",
+                "end_weight_pct": "9900/977",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "5625/586",
+                "within_format_pp": "7581559/25190968"
+              }
+            },
+            "change_pp": "1932150/286261",
+            "end_share_pct": "23100/977",
+            "residual_pp": "0",
+            "start_share_pct": "4950/293",
+            "within_format_pp": "6200022681228836433159/983005650609413996488"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "-171/10",
+              "part_time": "18/5",
+              "published_total": "-68/5"
+            },
+            "fast_food": {
+              "full_time": "-53/10",
+              "part_time": "-1",
+              "published_total": "-63/10"
+            },
+            "non_chinese": {
+              "full_time": "-181/10",
+              "part_time": "29/10",
+              "published_total": "-153/10"
+            },
+            "other": {
+              "full_time": "-2",
+              "part_time": "7/10",
+              "published_total": "-6/5"
+            },
+            "tea_cafes": {
+              "full_time": "-31/10",
+              "part_time": "2/5",
+              "published_total": "-13/5"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "1588514758905739627607/3542141915131500543555",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-2349295/37833551",
+                "end_part_time_share_pct": "7600/601",
+                "end_weight_pct": "12020/391",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "220/7",
+                "within_format_pp": "84803490/37833551"
+              },
+              "fast_food": {
+                "between_format_pp": "176423472/278185943",
+                "end_part_time_share_pct": "1800/41",
+                "end_weight_pct": "9840/391",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "11100/469",
+                "within_format_pp": "216115448/278185943"
+              },
+              "non_chinese": {
+                "between_format_pp": "-32479716/114245117",
+                "end_part_time_share_pct": "285/14",
+                "end_weight_pct": "11200/391",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "14260/469",
+                "within_format_pp": "567952727/228490234"
+              },
+              "other": {
+                "between_format_pp": "8481600/78250439",
+                "end_part_time_share_pct": "3500/103",
+                "end_weight_pct": "2080/391",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "2320/469",
+                "within_format_pp": "39535440/78250439"
+              },
+              "tea_cafes": {
+                "between_format_pp": "677846/12967515",
+                "end_part_time_share_pct": "350/33",
+                "end_weight_pct": "3960/391",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "640/67",
+                "within_format_pp": "3892478/12967515"
+              }
+            },
+            "change_pp": "1022426393717/151293176370",
+            "end_share_pct": "952420/40273",
+            "residual_pp": "0",
+            "start_share_pct": "1459463333/86403870",
+            "within_format_pp": "44697956931872880353737/7084283830263001087110"
+          },
+          "sector_changes_thousands": {
+            "full_time": "-457/10",
+            "part_time": "33/5",
+            "published_total": "-391/10"
+          },
+          "sector_published_counts_share_change_pp": "7930/1173",
+          "years": [
+            2019,
+            2022
+          ]
+        },
+        "2019–2025": {
+          "bridge": {
+            "between_format_pp": "1049142011203704077/1451528732766321864",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-105627/1133324",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "28750/967",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "9200/293",
+                "within_format_pp": "105427/1133324"
+              },
+              "fast_food": {
+                "between_format_pp": "6021760485/6960876008",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "24900/967",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "13875/586",
+                "within_format_pp": "3527206915/6960876008"
+              },
+              "non_chinese": {
+                "between_format_pp": "-4208506175/38530749352",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "28650/967",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "8900/293",
+                "within_format_pp": "61721222875/38530749352"
+              },
+              "other": {
+                "between_format_pp": "1718319/32866396",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "5000/967",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "1450/293",
+                "within_format_pp": "-1892319/32866396"
+              },
+              "tea_cafes": {
+                "between_format_pp": "7518203/958792104",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "9400/967",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "5625/586",
+                "within_format_pp": "-207131903/958792104"
+              }
+            },
+            "change_pp": "751050/283331",
+            "end_share_pct": "18900/967",
+            "residual_pp": "0",
+            "start_share_pct": "4950/293",
+            "within_format_pp": "2798550810069457123/1451528732766321864"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "-77/5",
+              "part_time": "-7/10",
+              "published_total": "-81/5"
+            },
+            "fast_food": {
+              "full_time": "-22/5",
+              "part_time": "-13/10",
+              "published_total": "-29/5"
+            },
+            "non_chinese": {
+              "full_time": "-153/10",
+              "part_time": "7/5",
+              "published_total": "-14"
+            },
+            "other": {
+              "full_time": "-11/10",
+              "part_time": "-1/2",
+              "published_total": "-8/5"
+            },
+            "tea_cafes": {
+              "full_time": "-3",
+              "part_time": "-7/10",
+              "published_total": "-18/5"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "47572933669218945521/66764268142201958265",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-146233/1556065",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "57500/1933",
+                "start_part_time_share_pct": "125/23",
+                "start_weight_pct": "220/7",
+                "within_format_pp": "20694/222295"
+              },
+              "fast_food": {
+                "between_format_pp": "7126730650/8352293901",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "49700/1933",
+                "start_part_time_share_pct": "4520/111",
+                "start_weight_pct": "11100/469",
+                "within_format_pp": "4228110920/8352293901"
+              },
+              "non_chinese": {
+                "between_format_pp": "-25605740/230013469",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "57300/1933",
+                "start_part_time_share_pct": "2125/178",
+                "start_weight_pct": "14260/469",
+                "within_format_pp": "49409543885/30821804846"
+              },
+              "other": {
+                "between_format_pp": "7020912/131453665",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "10000/1933",
+                "start_part_time_share_pct": "700/29",
+                "start_weight_pct": "2320/469",
+                "within_format_pp": "-7569012/131453665"
+              },
+              "tea_cafes": {
+                "between_format_pp": "3060652/273915765",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "18800/1933",
+                "start_part_time_share_pct": "68/9",
+                "start_weight_pct": "640/67",
+                "within_format_pp": "-19682476/91305255"
+              }
+            },
+            "change_pp": "36621930316313/13862550498930",
+            "end_share_pct": "3133850/160439",
+            "residual_pp": "0",
+            "start_share_pct": "1459463333/86403870",
+            "within_format_pp": "28623146789768940159/14836504031600435170"
+          },
+          "sector_changes_thousands": {
+            "full_time": "-393/10",
+            "part_time": "-19/10",
+            "published_total": "-413/10"
+          },
+          "sector_published_counts_share_change_pp": "5969350/2267409",
+          "years": [
+            2019,
+            2025
+          ]
+        },
+        "2022–2023": {
+          "bridge": {
+            "between_format_pp": "-2221773450881333680615/6028321370754069362976",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "4167323375/184481618568",
+                "end_part_time_share_pct": "575/78",
+                "end_weight_pct": "31200/1007",
+                "start_part_time_share_pct": "7600/601",
+                "start_weight_pct": "30050/977",
+                "within_format_pp": "-300342527375/184481618568"
+              },
+              "fast_food": {
+                "between_format_pp": "-711180700/1976532551",
+                "end_part_time_share_pct": "2000/49",
+                "end_weight_pct": "24500/1007",
+                "start_part_time_share_pct": "1800/41",
+                "start_weight_pct": "24600/977",
+                "within_format_pp": "-1509969700/1976532551"
+              },
+              "non_chinese": {
+                "between_format_pp": "301436945/8016320172",
+                "end_part_time_share_pct": "3250/291",
+                "end_weight_pct": "29100/1007",
+                "start_part_time_share_pct": "285/14",
+                "start_weight_pct": "28000/977",
+                "within_format_pp": "-21198205145/8016320172"
+              },
+              "other": {
+                "between_format_pp": "-1422081025/9728200032",
+                "end_part_time_share_pct": "575/24",
+                "end_weight_pct": "4800/1007",
+                "start_part_time_share_pct": "3500/103",
+                "start_weight_pct": "5150/977",
+                "within_format_pp": "-4893384575/9728200032"
+              },
+              "tea_cafes": {
+                "between_format_pp": "583600/7555141",
+                "end_part_time_share_pct": "250/37",
+                "end_weight_pct": "11100/1007",
+                "start_part_time_share_pct": "350/33",
+                "start_weight_pct": "9900/977",
+                "within_format_pp": "-163043000/400422473"
+              }
+            },
+            "change_pp": "-6213050/983839",
+            "end_share_pct": "17450/1007",
+            "residual_pp": "0",
+            "start_share_pct": "23100/977",
+            "within_format_pp": "-35847729885094949690585/6028321370754069362976"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "53/10",
+              "part_time": "-3",
+              "published_total": "23/10"
+            },
+            "fast_food": {
+              "full_time": "7/5",
+              "part_time": "-8/5",
+              "published_total": "-1/10"
+            },
+            "non_chinese": {
+              "full_time": "71/10",
+              "part_time": "-49/10",
+              "published_total": "11/5"
+            },
+            "other": {
+              "full_time": "1/2",
+              "part_time": "-6/5",
+              "published_total": "-4/5"
+            },
+            "tea_cafes": {
+              "full_time": "3",
+              "part_time": "-3/5",
+              "published_total": "12/5"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "-3359344771018161677/9283694198810739708",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "25711475/1136416476",
+                "end_part_time_share_pct": "575/78",
+                "end_weight_pct": "960/31",
+                "start_part_time_share_pct": "7600/601",
+                "start_weight_pct": "12020/391",
+                "within_format_pp": "-59651405/36658596"
+              },
+              "fast_food": {
+                "between_format_pp": "-4658300/13763659",
+                "end_part_time_share_pct": "2000/49",
+                "end_weight_pct": "9820/403",
+                "start_part_time_share_pct": "1800/41",
+                "start_weight_pct": "9840/391",
+                "within_format_pp": "-1115020/1458821"
+              },
+              "non_chinese": {
+                "between_format_pp": "1421851/37761906",
+                "end_part_time_share_pct": "3250/291",
+                "end_weight_pct": "11640/403",
+                "start_part_time_share_pct": "285/14",
+                "start_weight_pct": "11200/391",
+                "within_format_pp": "-1696711427/641952402"
+              },
+              "other": {
+                "between_format_pp": "-921695/5728242",
+                "end_part_time_share_pct": "575/24",
+                "end_weight_pct": "1920/403",
+                "start_part_time_share_pct": "3500/103",
+                "start_weight_pct": "2080/391",
+                "within_format_pp": "-49208105/97380114"
+              },
+              "tea_cafes": {
+                "between_format_pp": "4952320/64132211",
+                "end_part_time_share_pct": "250/37",
+                "end_weight_pct": "4440/403",
+                "start_part_time_share_pct": "350/33",
+                "start_weight_pct": "3960/391",
+                "within_format_pp": "-26100040/64132211"
+              }
+            },
+            "change_pp": "-385935160/61174687",
+            "end_share_pct": "26340/1519",
+            "residual_pp": "0",
+            "start_share_pct": "952420/40273",
+            "within_format_pp": "-1126715568936107587/189463146914504892"
+          },
+          "sector_changes_thousands": {
+            "full_time": "87/5",
+            "part_time": "-23/2",
+            "published_total": "59/10"
+          },
+          "sector_published_counts_share_change_pp": "-2521420/393737",
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "2023–2025": {
+          "bridge": {
+            "between_format_pp": "24091689626343006977/38151005523293170781",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-573512543/6987766344",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "28750/967",
+                "start_part_time_share_pct": "575/78",
+                "start_weight_pct": "31200/1007",
+                "within_format_pp": "-3463346257/6987766344"
+              },
+              "fast_food": {
+                "between_format_pp": "2350414300/3960318523",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "24900/967",
+                "start_part_time_share_pct": "2000/49",
+                "start_weight_pct": "24500/1007",
+                "within_format_pp": "36574350/74722991"
+              },
+              "non_chinese": {
+                "between_format_pp": "3746297975/36082036526",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "28650/967",
+                "start_part_time_share_pct": "3250/291",
+                "start_weight_pct": "29100/1007",
+                "within_format_pp": "64503464625/36082036526"
+              },
+              "other": {
+                "between_format_pp": "2216809/23370456",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "5000/967",
+                "start_part_time_share_pct": "575/24",
+                "start_weight_pct": "4800/1007",
+                "within_format_pp": "-1112809/23370456"
+              },
+              "tea_cafes": {
+                "between_format_pp": "-133129500/1693384291",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "9400/967",
+                "start_part_time_share_pct": "250/37",
+                "start_weight_pct": "11100/1007",
+                "within_format_pp": "-252493750/1693384291"
+              }
+            },
+            "change_pp": "2158150/973769",
+            "end_share_pct": "18900/967",
+            "residual_pp": "0",
+            "start_share_pct": "17450/1007",
+            "within_format_pp": "60461826217861477373/38151005523293170781"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "-18/5",
+              "part_time": "-13/10",
+              "published_total": "-49/10"
+            },
+            "fast_food": {
+              "full_time": "-1/2",
+              "part_time": "13/10",
+              "published_total": "3/5"
+            },
+            "non_chinese": {
+              "full_time": "-43/10",
+              "part_time": "17/5",
+              "published_total": "-9/10"
+            },
+            "other": {
+              "full_time": "2/5",
+              "part_time": "0",
+              "published_total": "2/5"
+            },
+            "tea_cafes": {
+              "full_time": "-29/10",
+              "part_time": "-1/2",
+              "published_total": "-17/5"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "7134524982183449842/11738526816792774635",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-86063339/1075018620",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "57500/1933",
+                "start_part_time_share_pct": "575/78",
+                "start_weight_pct": "960/31",
+                "within_format_pp": "-40985497/82693740"
+              },
+              "fast_food": {
+                "between_format_pp": "136900480/243706841",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "49700/1933",
+                "start_part_time_share_pct": "2000/49",
+                "start_weight_pct": "9820/403",
+                "within_format_pp": "1550693610/3168188933"
+              },
+              "non_chinese": {
+                "between_format_pp": "1559389615/14432514473",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "57300/1933",
+                "start_part_time_share_pct": "3250/291",
+                "start_weight_pct": "11640/403",
+                "within_format_pp": "25801283985/14432514473"
+              },
+              "other": {
+                "between_format_pp": "4488841/46739940",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "10000/1933",
+                "start_part_time_share_pct": "575/24",
+                "start_weight_pct": "1920/403",
+                "within_format_pp": "-2225641/46739940"
+              },
+              "tea_cafes": {
+                "between_format_pp": "-105642600/1354679261",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "18800/1933",
+                "start_part_time_share_pct": "250/37",
+                "start_weight_pct": "4440/403",
+                "within_format_pp": "-201986500/1354679261"
+              }
+            },
+            "change_pp": "534354890/243706841",
+            "end_share_pct": "3133850/160439",
+            "residual_pp": "0",
+            "start_share_pct": "26340/1519",
+            "within_format_pp": "18603526441450379308/11738526816792774635"
+          },
+          "sector_changes_thousands": {
+            "full_time": "-11",
+            "part_time": "3",
+            "published_total": "-81/10"
+          },
+          "sector_published_counts_share_change_pp": "4430400/1946531",
+          "years": [
+            2023,
+            2025
+          ]
+        },
+        "2024–2025": {
+          "bridge": {
+            "between_format_pp": "208025812127263518394223/3072359194241332200735616",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "-559585/1301721248",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "28750/967",
+                "start_part_time_share_pct": "410/59",
+                "start_weight_pct": "7375/248",
+                "within_format_pp": "-468351765/1301721248"
+              },
+              "fast_food": {
+                "between_format_pp": "643587375/10111601824",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "24900/967",
+                "start_part_time_share_pct": "5725/127",
+                "start_weight_pct": "3175/124",
+                "within_format_pp": "-5991563725/10111601824"
+              },
+              "non_chinese": {
+                "between_format_pp": "9371824825/105717607648",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "28650/967",
+                "start_part_time_share_pct": "8800/577",
+                "start_weight_pct": "14425/496",
+                "within_format_pp": "62879884375/105717607648"
+              },
+              "other": {
+                "between_format_pp": "-22032309/410564992",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "5000/967",
+                "start_part_time_share_pct": "2700/107",
+                "start_weight_pct": "2675/496",
+                "within_format_pp": "-48437891/410564992"
+              },
+              "tea_cafes": {
+                "between_format_pp": "-138867075/4553626208",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "9400/967",
+                "start_part_time_share_pct": "800/101",
+                "start_weight_pct": "2525/248",
+                "within_format_pp": "-1178900125/4553626208"
+              }
+            },
+            "change_pp": "-319775/479632",
+            "end_share_pct": "18900/967",
+            "residual_pp": "0",
+            "start_share_pct": "10025/496",
+            "within_format_pp": "-2256395523361130325634423/3072359194241332200735616"
+          },
+          "format_changes_thousands": {
+            "chinese": {
+              "full_time": "-7/10",
+              "part_time": "-4/5",
+              "published_total": "-7/5"
+            },
+            "fast_food": {
+              "full_time": "3/5",
+              "part_time": "-8/5",
+              "published_total": "-11/10"
+            },
+            "non_chinese": {
+              "full_time": "-3/2",
+              "part_time": "11/10",
+              "published_total": "-1/2"
+            },
+            "other": {
+              "full_time": "-3/10",
+              "part_time": "-2/5",
+              "published_total": "-7/10"
+            },
+            "tea_cafes": {
+              "full_time": "-4/5",
+              "part_time": "-3/5",
+              "published_total": "-7/5"
+            }
+          },
+          "printed_total_weight_sensitivity": {
+            "between_format_pp": "308814986122734002034639/6141541181456561679443584",
+            "by_format": {
+              "chinese": {
+                "between_format_pp": "628457/167877184",
+                "end_part_time_share_pct": "132/23",
+                "end_weight_pct": "57500/1933",
+                "start_part_time_share_pct": "410/59",
+                "start_weight_pct": "475/16",
+                "within_format_pp": "-60365667/167877184"
+              },
+              "fast_food": {
+                "between_format_pp": "945471525/20212746976",
+                "end_part_time_share_pct": "3550/83",
+                "end_weight_pct": "49700/1933",
+                "start_part_time_share_pct": "5725/127",
+                "start_weight_pct": "3175/124",
+                "within_format_pp": "-11967972975/20212746976"
+              },
+              "non_chinese": {
+                "between_format_pp": "8764184275/105662944976",
+                "end_part_time_share_pct": "3300/191",
+                "end_weight_pct": "57300/1933",
+                "start_part_time_share_pct": "8800/577",
+                "start_weight_pct": "7225/248",
+                "within_format_pp": "62917733725/105662944976"
+              },
+              "other": {
+                "between_format_pp": "-43512391/820705408",
+                "end_part_time_share_pct": "23",
+                "end_weight_pct": "10000/1933",
+                "start_part_time_share_pct": "2700/107",
+                "start_weight_pct": "2675/496",
+                "within_format_pp": "-96850209/820705408"
+              },
+              "tea_cafes": {
+                "between_format_pp": "-274560225/9102543392",
+                "end_part_time_share_pct": "250/47",
+                "end_weight_pct": "18800/1933",
+                "start_part_time_share_pct": "800/101",
+                "start_weight_pct": "2525/248",
+                "within_format_pp": "-2357176575/9102543392"
+              }
+            },
+            "change_pp": "-3700090915535/5418130277984",
+            "end_share_pct": "3133850/160439",
+            "residual_pp": "0",
+            "start_share_pct": "682703465/33770656",
+            "within_format_pp": "-4502929849921625606897299/6141541181456561679443584"
+          },
+          "sector_changes_thousands": {
+            "full_time": "-13/5",
+            "part_time": "-23/10",
+            "published_total": "-5"
+          },
+          "sector_published_counts_share_change_pp": "-2555900/3833139",
+          "years": [
+            2024,
+            2025
+          ]
+        }
+      }
+    }
+  }
+}

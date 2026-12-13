@@ -1,0 +1,44 @@
+[
+  {
+    "endExclusive": 1086,
+    "firstFrame": 0,
+    "platform": "00:00",
+    "seconds": "0.000000",
+    "title": "Introduction"
+  },
+  {
+    "endExclusive": 2905,
+    "firstFrame": 1086,
+    "platform": "00:36",
+    "seconds": "36.200000",
+    "title": "The Market"
+  },
+  {
+    "endExclusive": 5516,
+    "firstFrame": 2905,
+    "platform": "01:36",
+    "seconds": "96.833333",
+    "title": "The Operators"
+  },
+  {
+    "endExclusive": 8018,
+    "firstFrame": 5516,
+    "platform": "03:03",
+    "seconds": "183.866667",
+    "title": "The Consumers"
+  },
+  {
+    "endExclusive": 9993,
+    "firstFrame": 8018,
+    "platform": "04:27",
+    "seconds": "267.266667",
+    "title": "The Workers"
+  },
+  {
+    "endExclusive": 11113,
+    "firstFrame": 9993,
+    "platform": "05:33",
+    "seconds": "333.100000",
+    "title": "The Big Picture"
+  }
+]

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-bridge-zh-title chart-bridge-zh-desc" lang="zh-HK" font-family="Source Han Sans HK, PingFang HK, Arial, sans-serif">
+<title id="chart-bridge-zh-title">盈餘總額變動</title>
+<desc id="chart-bridge-zh-desc">按當時價格計算，億港元  ·  2022至2023年 · 2022年 盈餘總額 39.16 · 總收益 增加 +246.78 · 僱員薪酬 增加 −55.33 · 貨品成本 增加 −91.42 · 營運開支 增加 −109.94 · 四捨五入 調整 −0.01 · 2023年 盈餘總額 29.24</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="500">按當時價格計算，億港元  ·  2022至2023年</text>
+<line x1="8.00" y1="209.00" x2="692.00" y2="209.00" stroke="#506578" stroke-width="1"/>
+<rect x="21.00" y="188.05" width="70.00" height="20.95" fill="#1F2933"/>
+<line x1="91.00" y1="188.05" x2="119.00" y2="188.05" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56.00" y="179.05" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="500">39.16</text>
+<text x="56.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">2022年</text>
+<text x="56.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">盈餘總額</text>
+<rect x="119.00" y="56.02" width="70.00" height="132.03" fill="#23557C"/>
+<line x1="189.00" y1="56.02" x2="217.00" y2="56.02" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="154.00" y="47.02" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="500">+246.78</text>
+<text x="154.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">總收益</text>
+<text x="154.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">增加</text>
+<rect x="217.00" y="56.02" width="70.00" height="29.60" fill="#9B4938"/>
+<line x1="287.00" y1="85.62" x2="315.00" y2="85.62" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="252.00" y="75.82" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="500">−55.33</text>
+<text x="252.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">僱員薪酬</text>
+<text x="252.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">增加</text>
+<rect x="315.00" y="85.62" width="70.00" height="48.91" fill="#9B4938"/>
+<line x1="385.00" y1="134.53" x2="413.00" y2="134.53" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="350.00" y="115.08" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="500">−91.42</text>
+<text x="350.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">貨品成本</text>
+<text x="350.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">增加</text>
+<rect x="413.00" y="134.53" width="70.00" height="58.82" fill="#9B4938"/>
+<line x1="483.00" y1="193.35" x2="511.00" y2="193.35" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="448.00" y="168.94" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="500">−109.94</text>
+<text x="448.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">營運開支</text>
+<text x="448.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">增加</text>
+<line x1="511.00" y1="193.35" x2="581.00" y2="193.35" stroke="#9B4938" stroke-width="1"/>
+<line x1="581.00" y1="193.36" x2="609.00" y2="193.36" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="546.00" y="184.35" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="500">−0.01</text>
+<text x="546.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">四捨五入</text>
+<text x="546.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">調整</text>
+<rect x="609.00" y="193.36" width="70.00" height="15.64" fill="#1F2933"/>
+<text x="644.00" y="184.36" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="500">29.24</text>
+<text x="644.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">2023年</text>
+<text x="644.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="14" font-weight="400">盈餘總額</text>
+<text x="8.00" y="267.00" text-anchor="start" fill="#506578" font-size="13" font-weight="400">2022年總收益包括疫情援助款項。</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 625-76101</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · 研究按盈餘變動分項計算</text>
+</svg>

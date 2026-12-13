@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-bridge-title chart-bridge-desc" lang="en" font-family="Source Sans 3, Arial, sans-serif">
+<title id="chart-bridge-title">The change in food services gross surplus</title>
+<desc id="chart-bridge-desc">Current HK$ billion  ·  2022 to 2023 · 2022 gross surplus 3.916 · Higher receipts +24.678 · Employee compensation −5.533 · Cost of goods sold −9.142 · Operating expenses −10.994 · Source rounding −0.001 · 2023 gross surplus 2.924</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">Current HK$ billion  ·  2022 to 2023</text>
+<line x1="8.00" y1="209.00" x2="692.00" y2="209.00" stroke="#506578" stroke-width="1"/>
+<rect x="21.00" y="188.05" width="70.00" height="20.95" fill="#1F2933"/>
+<line x1="91.00" y1="188.05" x2="119.00" y2="188.05" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56.00" y="179.05" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="600">3.916</text>
+<text x="56.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">2022 gross</text>
+<text x="56.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">surplus</text>
+<rect x="119.00" y="56.02" width="70.00" height="132.03" fill="#23557C"/>
+<line x1="189.00" y1="56.02" x2="217.00" y2="56.02" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="154.00" y="47.02" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="600">+24.678</text>
+<text x="154.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">Higher</text>
+<text x="154.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">receipts</text>
+<rect x="217.00" y="56.02" width="70.00" height="29.60" fill="#9B4938"/>
+<line x1="287.00" y1="85.62" x2="315.00" y2="85.62" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="252.00" y="75.82" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600">−5.533</text>
+<text x="252.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">Employee</text>
+<text x="252.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">compensation</text>
+<rect x="315.00" y="85.62" width="70.00" height="48.91" fill="#9B4938"/>
+<line x1="385.00" y1="134.53" x2="413.00" y2="134.53" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="350.00" y="115.08" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600">−9.142</text>
+<text x="350.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">Cost of</text>
+<text x="350.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">goods sold</text>
+<rect x="413.00" y="134.53" width="70.00" height="58.82" fill="#9B4938"/>
+<line x1="483.00" y1="193.35" x2="511.00" y2="193.35" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="448.00" y="168.94" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600">−10.994</text>
+<text x="448.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">Operating</text>
+<text x="448.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">expenses</text>
+<line x1="511.00" y1="193.35" x2="581.00" y2="193.35" stroke="#9B4938" stroke-width="1"/>
+<line x1="581.00" y1="193.36" x2="609.00" y2="193.36" stroke="#506578" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="546.00" y="184.35" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="600">−0.001</text>
+<text x="546.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">Source</text>
+<text x="546.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">rounding</text>
+<rect x="609.00" y="193.36" width="70.00" height="15.64" fill="#1F2933"/>
+<text x="644.00" y="184.36" text-anchor="middle" fill="#1F2933" font-size="15" font-weight="600">2.924</text>
+<text x="644.00" y="228.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">2023 gross</text>
+<text x="644.00" y="245.00" text-anchor="middle" fill="#1F2933" font-size="13" font-weight="400">surplus</text>
+<text x="8.00" y="267.00" text-anchor="start" fill="#506578" font-size="13" font-weight="400">The 2022 receipts base includes pandemic support.</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 625-76101</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · Study reconciliation of signed changes</text>
+</svg>

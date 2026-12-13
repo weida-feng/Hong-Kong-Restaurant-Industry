@@ -1,0 +1,108 @@
+{
+  "credit": "Census and Statistics Department website · Original statistics © Government of the Hong Kong Special Administrative Region · Selected cells, normalized keys and units by Weida Feng",
+  "sources": {
+    "130-06606": {
+      "release": "",
+      "retrieved": "2026-12-07",
+      "sha256": "3a19cadb066776b369aa2eb7082291f1474b2281208b2609439dd25aa32b64e6",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=130-06606"
+    },
+    "215-16003": {
+      "release": "2026-09-18",
+      "retrieved": "2026-12-07",
+      "sha256": "c2e11155ec4734501bcf6d64d08d4eb8d837c3ced718abcde3a90d90f87a29b0",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=215-16003"
+    },
+    "215-16010": {
+      "release": "",
+      "retrieved": "2026-12-07",
+      "sha256": "5d4ae99a4fa9443c9fc247a72a041b2e94e1ee9cd8ce117691e3462dd73badb3",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=215-16010"
+    },
+    "220-23004": {
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07",
+      "sha256": "02203ddfc028be2cd40a39247e103928190c80669f91729630c48b1828cb8a18",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=220-23004"
+    },
+    "220-23015": {
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07",
+      "sha256": "c54f1652aebdfd137c9f5d02e9e5bea711a782d7146e5a3e16b29752bcf85158",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=220-23015"
+    },
+    "220-23025": {
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07",
+      "sha256": "b7cf5efa3588b55cd34c7317bf464991dcd0c302efc007fe85a820164ea9f5ee",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=220-23025"
+    },
+    "220-23034": {
+      "release": "2026-03-23",
+      "retrieved": "2026-12-07",
+      "sha256": "52a63f00604e34f21dff1fcbd911d8ae8883c87f9e352d0510f574bb2175d72b",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=220-23034"
+    },
+    "310-31011": {
+      "release": "2026-11-13",
+      "retrieved": "2026-12-07",
+      "sha256": "47936aa6bf269ae3e35a0dfb5c07286ff537e8a202316c52a1c817cc4499a9a0",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=310-31011"
+    },
+    "310-31012": {
+      "release": "2026-11-13",
+      "retrieved": "2026-12-07",
+      "sha256": "802f89c41c0bfd86261e729dad1845b6127f88fefcffb1a427454e2b9adac0e5",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=310-31012"
+    },
+    "420-57001": {
+      "release": "",
+      "retrieved": "2026-12-09",
+      "sha256": "e28c5d561c14450e53e6593c8daf650cc9cb063d74b6f9dc6876f25ee167f0c7",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=420-57001"
+    },
+    "420-57002": {
+      "release": "",
+      "retrieved": "2026-12-09",
+      "sha256": "4ea5a136d3513e9a28395fe615e7d2685aec59d3aff73ce42115be49b4238764",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=420-57002"
+    },
+    "510-60001": {
+      "release": "2026-11-20",
+      "retrieved": "2026-12-07",
+      "sha256": "4d62a0858fd3968bbb7f7ed0086c90895f50723ba9da788ae870a025f17f692c",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=510-60001"
+    },
+    "625-68003": {
+      "release": "2026-11-03",
+      "retrieved": "2026-12-07",
+      "sha256": "db6026899f208db59618751efea7ac7a9cef88e2321c348dbb410460100f144d",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=625-68003"
+    },
+    "625-76101": {
+      "release": "2026-11-30",
+      "retrieved": "2026-12-07",
+      "sha256": "98fa54dd50a80f420aba311a394a03dd2bf51a88d337d0da69d6a23d11057a02",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=625-76101"
+    },
+    "HES 2019/20": {
+      "release": "2021-06",
+      "retrieved": "2026-12-09",
+      "sha256": "db8f27e34e041ec07a64dcc354e669aa5fe8471b28d73e2e4f2e313bc2e4359a",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1060003/att/B10600082020XXXXB0100.pdf#page=131"
+    },
+    "HES 2024/25": {
+      "release": "2026-06-09",
+      "retrieved": "2026-12-09",
+      "sha256": "cd21f7285c1c351e25f17c840f33135bf2e69e401f2cdaac2e3c027d967274fe",
+      "url": "https://www.censtatd.gov.hk/wbr/B1060003/B10600032025XXXX/att/en/B10600032025XXXX.pdf#page=14"
+    },
+    "cpi-e501": {
+      "release": "2026-11-20",
+      "retrieved": "2026-12-07",
+      "sha256": "2c31eea50026f45952aee0dd68e27069200cc8780cbffcb687a0a03bfee1b55c",
+      "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/D5600001/att/D5600001B2026MM10B.zip"
+    }
+  },
+  "terms": "https://www.censtatd.gov.hk/en/page_31.html"
+}

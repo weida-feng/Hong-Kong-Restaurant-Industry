@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-pay-title chart-pay-desc" lang="en" font-family="Source Sans 3, Arial, sans-serif">
+<title id="chart-pay-title">Hourly wage purchasing power  ·  May–June 2019 to May–June 2025, change (%)</title>
+<desc id="chart-pay-desc">All items / Dining. P5 −0.85% / −5.78%. P10 +0.96% / −4.06%. P15 +3.35% / −1.79%. P20 +5.59% / +0.34%. P25 +6.35% / +1.06%. P50 +9.01% / +3.59%. P75 +6.22% / +0.94%. P90 +10.51% / +5.01%.</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">Hourly wage purchasing power  ·  May–June 2019 to May–June 2025, change (%)</text>
+<text x="8.00" y="47.00" text-anchor="start" fill="#506578" font-size="14" font-weight="600">Percentile</text>
+<circle cx="509.00" cy="42.00" r="5" fill="#23557C"/>
+<text x="579.00" y="47.00" text-anchor="end" fill="#23557C" font-size="14" font-weight="600">All items</text>
+<rect x="611.00" y="37.00" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="688.00" y="47.00" text-anchor="end" fill="#9B4938" font-size="14" font-weight="600">Dining</text>
+<text x="120.00" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">−8</text>
+<line x1="120.00" y1="56.00" x2="120.00" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="187.20" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">−4</text>
+<line x1="187.20" y1="56.00" x2="187.20" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="254.40" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">0</text>
+<line x1="254.40" y1="56.00" x2="254.40" y2="262.00" stroke="#506578" stroke-width="1"/>
+<text x="321.60" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">4</text>
+<line x1="321.60" y1="56.00" x2="321.60" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="388.80" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">8</text>
+<line x1="388.80" y1="56.00" x2="388.80" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="456.00" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">12</text>
+<line x1="456.00" y1="56.00" x2="456.00" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<line x1="240.08" y1="69.75" x2="157.25" y2="69.75" stroke="#506578" stroke-width="2"/>
+<circle cx="240.08" cy="69.75" r="5" fill="#23557C"/>
+<rect x="152.25" y="64.75" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="74.75" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P5</text>
+<text x="579.00" y="74.75" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">−0.85%</text>
+<text x="688.00" y="74.75" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−5.78%</text>
+<line x1="270.46" y1="95.25" x2="186.12" y2="95.25" stroke="#506578" stroke-width="2"/>
+<circle cx="270.46" cy="95.25" r="5" fill="#23557C"/>
+<rect x="181.12" y="90.25" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="100.25" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P10</text>
+<text x="579.00" y="100.25" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+0.96%</text>
+<text x="688.00" y="100.25" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−4.06%</text>
+<line x1="310.75" y1="120.75" x2="224.40" y2="120.75" stroke="#506578" stroke-width="2"/>
+<circle cx="310.75" cy="120.75" r="5" fill="#23557C"/>
+<rect x="219.40" y="115.75" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="125.75" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P15</text>
+<text x="579.00" y="125.75" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+3.35%</text>
+<text x="688.00" y="125.75" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−1.79%</text>
+<line x1="348.24" y1="146.25" x2="260.03" y2="146.25" stroke="#506578" stroke-width="2"/>
+<circle cx="348.24" cy="146.25" r="5" fill="#23557C"/>
+<rect x="255.03" y="141.25" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="151.25" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P20</text>
+<text x="579.00" y="151.25" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+5.59%</text>
+<text x="688.00" y="151.25" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">+0.34%</text>
+<line x1="361.12" y1="171.75" x2="272.27" y2="171.75" stroke="#506578" stroke-width="2"/>
+<circle cx="361.12" cy="171.75" r="5" fill="#23557C"/>
+<rect x="267.27" y="166.75" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="176.75" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P25</text>
+<text x="579.00" y="176.75" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+6.35%</text>
+<text x="688.00" y="176.75" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">+1.06%</text>
+<line x1="405.75" y1="197.25" x2="314.68" y2="197.25" stroke="#506578" stroke-width="2"/>
+<circle cx="405.75" cy="197.25" r="5" fill="#23557C"/>
+<rect x="309.68" y="192.25" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="202.25" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P50</text>
+<text x="579.00" y="202.25" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+9.01%</text>
+<text x="688.00" y="202.25" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">+3.59%</text>
+<line x1="358.98" y1="222.75" x2="270.24" y2="222.75" stroke="#506578" stroke-width="2"/>
+<circle cx="358.98" cy="222.75" r="5" fill="#23557C"/>
+<rect x="265.24" y="217.75" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="227.75" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P75</text>
+<text x="579.00" y="227.75" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+6.22%</text>
+<text x="688.00" y="227.75" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">+0.94%</text>
+<line x1="430.90" y1="248.25" x2="338.59" y2="248.25" stroke="#506578" stroke-width="2"/>
+<circle cx="430.90" cy="248.25" r="5" fill="#23557C"/>
+<rect x="333.59" y="243.25" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="253.25" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">P90</text>
+<text x="579.00" y="253.25" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">+10.51%</text>
+<text x="688.00" y="253.25" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">+5.01%</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 220-23025, E501-1</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · Study wage changes at constant prices</text>
+</svg>

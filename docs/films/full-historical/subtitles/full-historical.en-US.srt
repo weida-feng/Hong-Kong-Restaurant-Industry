@@ -1,0 +1,406 @@
+1
+00:00:00,270 --> 00:00:05,852
+Several years after the pandemic,
+Hong Kong’s restaurants are still making headlines.
+
+2
+00:00:05,870 --> 00:00:11,555
+In Mong Kok, Hung Wan Café
+closed on Christmas Day in 2024.
+
+3
+00:00:11,595 --> 00:00:15,377
+The following April,
+it reopened under new ownership.
+
+4
+00:00:15,395 --> 00:00:20,512
+In Admiralty, the Metropol served
+its last meal after thirty-five years.
+
+5
+00:00:20,552 --> 00:00:23,734
+One name returned. Another disappeared.
+
+6
+00:00:23,752 --> 00:00:26,845
+Across the whole industry,
+how much business came back?
+
+7
+00:00:26,885 --> 00:00:29,947
+Start with the market. Then follow the money.
+
+8
+00:00:29,965 --> 00:00:33,427
+How much did restaurants keep?
+What could diners afford?
+
+9
+00:00:33,445 --> 00:00:36,335
+And what kind of jobs did the industry offer?
+
+10
+00:00:36,375 --> 00:00:43,157
+By 2025, the survey counted nearly as many
+comparable reporting units as in 2018.
+
+11
+00:00:43,175 --> 00:00:47,137
+One unit can cover several outlets
+under common management.
+
+12
+00:00:47,155 --> 00:00:53,271
+But after adjusting for prices, restaurant receipts
+were still more than a fifth below 2018.
+
+13
+00:00:53,311 --> 00:00:57,493
+Divide receipts by the number of units
+reporting in each year.
+
+14
+00:00:57,511 --> 00:01:01,253
+Real business per unit
+was down about twenty percent.
+
+15
+00:01:01,271 --> 00:01:05,453
+That’s an industry average across
+a changing group of businesses.
+
+16
+00:01:05,471 --> 00:01:08,393
+It doesn’t track the same outlets over time.
+
+17
+00:01:08,433 --> 00:01:11,215
+The decline began before the pandemic.
+
+18
+00:01:11,233 --> 00:01:17,055
+In 2019, total real receipts fell
+while fast food held roughly steady.
+
+19
+00:01:17,073 --> 00:01:20,975
+In 2023, all five restaurant types rebounded.
+
+20
+00:01:20,993 --> 00:01:24,347
+Total sales volume then fell two years running.
+
+21
+00:01:24,388 --> 00:01:29,380
+Fast food and non-Chinese restaurants
+gained ground over those two years,
+
+22
+00:01:29,398 --> 00:01:33,210
+while Chinese restaurants and bars lost business.
+
+23
+00:01:33,228 --> 00:01:36,953
+Did fast food’s stronger sales protect its margins?
+
+24
+00:01:36,993 --> 00:01:44,555
+A separate survey of food-service businesses
+lets us compare 2018 with 2024 in current dollars.
+
+25
+00:01:44,573 --> 00:01:48,855
+Receipts fell at Chinese restaurants
+and rose at fast food shops.
+
+26
+00:01:48,873 --> 00:01:54,102
+But in fast food, operating expenses alone
+rose by more than receipts.
+
+27
+00:01:54,142 --> 00:01:57,824
+Both groups still had money left
+after recorded costs.
+
+28
+00:01:57,842 --> 00:02:00,224
+That’s their reported gross surplus.
+
+29
+00:02:00,242 --> 00:02:05,512
+In both groups, it fell by about
+two point six billion Hong Kong dollars.
+
+30
+00:02:05,552 --> 00:02:10,334
+Look at what fast food shops kept
+as a share of total receipts.
+
+31
+00:02:10,352 --> 00:02:14,704
+Their margin fell from nearly twelve percent
+to just over two percent.
+
+32
+00:02:14,744 --> 00:02:19,206
+Across food services, margins came
+under pressure in two ways.
+
+33
+00:02:19,224 --> 00:02:25,090
+From 2018 to 2025, recorded costs fell.
+Receipts fell faster.
+
+34
+00:02:25,130 --> 00:02:27,942
+For every hundred dollars in total receipts,
+
+35
+00:02:27,960 --> 00:02:31,092
+the reported surplus shrank
+from about seven dollars
+
+36
+00:02:31,110 --> 00:02:32,319
+to less than two.
+
+37
+00:02:32,359 --> 00:02:39,421
+Even the reopening surge squeezed margins.
+The 2022 surplus included pandemic support.
+
+38
+00:02:39,439 --> 00:02:42,021
+In 2023, receipts jumped.
+
+39
+00:02:42,039 --> 00:02:47,021
+The combined bill for staff, goods and operations
+rose by even more.
+
+40
+00:02:47,039 --> 00:02:50,001
+Surplus fell by nearly a billion dollars.
+
+41
+00:02:50,041 --> 00:02:53,023
+Imagine adding a late dinner service.
+
+42
+00:02:53,041 --> 00:02:58,023
+If the extra sales exceed the extra costs,
+your dollar surplus goes up.
+
+43
+00:02:58,041 --> 00:03:04,023
+But if you keep a smaller share of each new dollar
+than you do today, your overall margin falls.
+
+44
+00:03:04,041 --> 00:03:06,873
+Now take the diner’s side of that bill.
+
+45
+00:03:06,913 --> 00:03:15,255
+From 2018 to 2025, prices for meals out and takeout
+rose faster than median household income overall.
+
+46
+00:03:15,273 --> 00:03:18,735
+One- and two-person households lost ground.
+
+47
+00:03:18,753 --> 00:03:24,747
+But for every larger group, median income grew
+faster than the price of that same basket of meals.
+
+48
+00:03:24,787 --> 00:03:28,569
+Did that extra buying power translate
+into more spending?
+
+49
+00:03:28,587 --> 00:03:34,169
+A separate household survey measured spending
+in two rounds, five years apart.
+
+50
+00:03:34,187 --> 00:03:39,891
+Real spending on meals out and takeout fell
+in every comparable household size group.
+
+51
+00:03:39,931 --> 00:03:42,883
+Smaller households became more common.
+
+52
+00:03:42,901 --> 00:03:48,043
+But hold the mix of household sizes steady,
+and average spending still fell
+
+53
+00:03:48,061 --> 00:03:50,553
+about eleven percent per household.
+
+54
+00:03:50,571 --> 00:03:53,136
+Most of the decline came from within the groups.
+
+55
+00:03:53,176 --> 00:03:57,868
+Did residents spend a bigger share
+of their money outside Hong Kong?
+
+56
+00:03:57,886 --> 00:04:02,358
+By 2025, that share was back
+within its pre-pandemic range.
+
+57
+00:04:02,376 --> 00:04:04,824
+What changed was the destination.
+
+58
+00:04:04,864 --> 00:04:08,566
+Of every dollar spent on travel services
+outside the city,
+
+59
+00:04:08,584 --> 00:04:12,846
+about twenty-nine cents went
+to mainland China in 2018.
+
+60
+00:04:12,864 --> 00:04:16,046
+By 2024, it was forty-one cents.
+
+61
+00:04:16,064 --> 00:04:21,781
+Those purchases include hotels and shopping.
+They don’t measure lost restaurant sales.
+
+62
+00:04:21,821 --> 00:04:27,403
+For restaurant operators, that shift makes
+cross-border competition worth watching.
+
+63
+00:04:27,421 --> 00:04:31,250
+And for the person serving lunch,
+what did an hour’s work buy?
+
+64
+00:04:31,290 --> 00:04:38,242
+From 2019 to 2025, median hourly pay
+in food services rose about nine percent
+
+65
+00:04:38,260 --> 00:04:39,832
+after inflation.
+
+66
+00:04:39,850 --> 00:04:43,212
+In all five groups the wage survey could compare,
+
+67
+00:04:43,230 --> 00:04:47,311
+real median hourly pay rose
+while employee numbers fell.
+
+68
+00:04:47,351 --> 00:04:52,343
+The survey compares different workforces.
+If lower-paid workers leave,
+
+69
+00:04:52,361 --> 00:04:54,613
+that alone can lift the median.
+
+70
+00:04:54,631 --> 00:05:00,769
+A separate survey found far fewer vacancies
+in 2025 than in 2018.
+
+71
+00:05:00,809 --> 00:05:04,031
+Now compare wages with restaurant prices.
+
+72
+00:05:04,049 --> 00:05:06,711
+At the median, an hour’s pay bought more.
+
+73
+00:05:06,729 --> 00:05:09,513
+At the lower wage cutoffs, it bought less.
+
+74
+00:05:09,553 --> 00:05:14,775
+In 2025, the median monthly wage
+for full-time work in food services
+
+75
+00:05:14,793 --> 00:05:20,095
+was seventeen thousand Hong Kong dollars,
+a thousand more than in retail.
+
+76
+00:05:20,113 --> 00:05:22,591
+The median workweek was longer too.
+
+77
+00:05:22,609 --> 00:05:25,659
+Fifty-four hours, six more than in retail.
+
+78
+00:05:25,699 --> 00:05:29,291
+If you’re choosing between jobs,
+compare the hourly rate,
+
+79
+00:05:29,309 --> 00:05:33,208
+the shifts on offer and the monthly income
+you can count on.
+
+80
+00:05:33,248 --> 00:05:37,620
+A smaller market. Thinner margins.
+Uneven outcomes.
+
+81
+00:05:37,638 --> 00:05:39,950
+Take the rebound in 2023.
+
+82
+00:05:39,968 --> 00:05:43,470
+Dining became more affordable
+by the income measure.
+
+83
+00:05:43,488 --> 00:05:48,373
+Real median hourly pay rose,
+even as reported margins fell.
+
+84
+00:05:48,413 --> 00:05:51,755
+A reopening tells you one restaurant is back.
+
+85
+00:05:51,773 --> 00:05:56,635
+A wider recovery would bring more business
+per unit across more restaurant types,
+
+86
+00:05:56,653 --> 00:05:58,795
+with more left from each dollar.
+
+87
+00:05:58,813 --> 00:06:03,709
+Policymakers should also check who can
+afford a meal and who can find work.
+
+88
+00:06:03,749 --> 00:06:08,762
+Hong Kong’s restaurant recovery
+was incomplete, and its gains were uneven.

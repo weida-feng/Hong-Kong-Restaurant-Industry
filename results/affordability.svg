@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-affordability-title chart-affordability-desc" lang="en" font-family="Source Sans 3, Arial, sans-serif">
+<title id="chart-affordability-title">Dining prices relative to median household income  ·  Change from 2018 to 2025 (%)</title>
+<desc id="chart-affordability-desc">All households +11.22%. 1 person +1.11%. 2 people +5.95%. 3 people −2.17%. 4 people −2.43%. 5 people −6.02%. 6+ people −2.58%.</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">Dining prices relative to median household income  ·  Change from 2018 to 2025 (%)</text>
+<text x="353.00" y="41.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">0</text>
+<line x1="353.00" y1="47.00" x2="353.00" y2="259.00" stroke="#506578" stroke-width="1"/>
+<line x1="8.00" y1="78.00" x2="692.00" y2="78.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="68.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">All households</text>
+<rect x="353.00" y="55.00" width="252.55" height="16.00" fill="#23557C"/>
+<text x="613.55" y="68.00" text-anchor="start" fill="#23557C" font-size="15" font-weight="600">+11.22%</text>
+<text x="8.00" y="98.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">1 person</text>
+<rect x="353.00" y="85.00" width="25.04" height="16.00" fill="#23557C"/>
+<text x="386.04" y="98.00" text-anchor="start" fill="#23557C" font-size="15" font-weight="600">+1.11%</text>
+<text x="8.00" y="128.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">2 people</text>
+<rect x="353.00" y="115.00" width="133.95" height="16.00" fill="#23557C"/>
+<text x="494.95" y="128.00" text-anchor="start" fill="#23557C" font-size="15" font-weight="600">+5.95%</text>
+<text x="8.00" y="158.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">3 people</text>
+<rect x="304.13" y="145.00" width="48.87" height="16.00" fill="#9B4938"/>
+<text x="296.13" y="158.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−2.17%</text>
+<text x="8.00" y="188.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">4 people</text>
+<rect x="298.22" y="175.00" width="54.78" height="16.00" fill="#9B4938"/>
+<text x="290.22" y="188.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−2.43%</text>
+<text x="8.00" y="218.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">5 people</text>
+<rect x="217.55" y="205.00" width="135.45" height="16.00" fill="#9B4938"/>
+<text x="209.55" y="218.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−6.02%</text>
+<text x="8.00" y="248.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">6+ people</text>
+<rect x="295.01" y="235.00" width="57.99" height="16.00" fill="#9B4938"/>
+<text x="287.01" y="248.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">−2.58%</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 130-06606, E501-1</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · Study changes in price-to-income ratios</text>
+</svg>

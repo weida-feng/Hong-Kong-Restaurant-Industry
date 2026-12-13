@@ -1,0 +1,599 @@
+{
+  "assignment": "AT10",
+  "title": "AT10  Household dining expenditure bridges",
+  "sources": "Census and Statistics Department website. Original statistics © Government of the Hong Kong Special Administrative Region. Weida Feng selected and aligned the data and calculated the comparisons.",
+  "conventions": "Published precision and flags follow the source. Empty fields indicate unavailable or inapplicable values. Exact ratios may use numerator/denominator strings. See the corresponding Technical Appendix section for definitions and exceptions.",
+  "series": {
+    "core_rounds": [
+      "2019/20",
+      "2024/25"
+    ],
+    "context_round": "2014/15",
+    "price_reference_round": "2019/20",
+    "population": "Hong Kong land-based domestic households outside Comprehensive Social Security Assistance. Marine and collective households are excluded. Household expenditure excludes spending outside Hong Kong, including in Mainland China and Macao.",
+    "rounds": {
+      "2014/15": {
+        "period": [
+          "2014-10-01",
+          "2015-09-30"
+        ],
+        "category": "Meals bought away from home",
+        "scope": "Historical context. The estimates exclude households away during the reference period. The later classification brings some takeaway from outlets other than restaurants into the dining group. The public size tables do not identify the amount reclassified.",
+        "groups": {
+          "1": {
+            "households": 233000,
+            "normalised_share": "233/1892",
+            "mean_size": "1",
+            "member_spending_basis": "published",
+            "nominal_per_household": "2584",
+            "nominal_per_member": "2584",
+            "real_per_household": null,
+            "real_per_member": null
+          },
+          "2": {
+            "households": 497000,
+            "normalised_share": "497/1892",
+            "mean_size": "2",
+            "member_spending_basis": "published",
+            "nominal_per_household": "4020",
+            "nominal_per_member": "2010",
+            "real_per_household": null,
+            "real_per_member": null
+          },
+          "3": {
+            "households": 515000,
+            "normalised_share": "515/1892",
+            "mean_size": "3",
+            "member_spending_basis": "published",
+            "nominal_per_household": "5097",
+            "nominal_per_member": "1699",
+            "real_per_household": null,
+            "real_per_member": null
+          },
+          "4": {
+            "households": 430000,
+            "normalised_share": "5/22",
+            "mean_size": "4",
+            "member_spending_basis": "published",
+            "nominal_per_household": "6061",
+            "nominal_per_member": "1515",
+            "real_per_household": null,
+            "real_per_member": null
+          },
+          "5": {
+            "households": 158000,
+            "normalised_share": "79/946",
+            "mean_size": "5",
+            "member_spending_basis": "published",
+            "nominal_per_household": "6732",
+            "nominal_per_member": "1346",
+            "real_per_household": null,
+            "real_per_member": null
+          },
+          "6+": {
+            "households": 59000,
+            "normalised_share": "59/1892",
+            "mean_size": "45471/7288",
+            "member_spending_basis": "published",
+            "nominal_per_household": "7931",
+            "nominal_per_member": "1271",
+            "real_per_household": null,
+            "real_per_member": null
+          }
+        },
+        "covered_households": 1892000,
+        "published_nominal_per_household": "4948",
+        "published_nominal_per_member": "1657",
+        "real_per_member": null,
+        "source_reconciliation": {
+          "group_count_sum": 1892000,
+          "count_residual": 0,
+          "count_rounding_bound": "3500",
+          "average_residual_hkd": "53/86",
+          "average_rounding_bound_hkd": "281602/81227",
+          "aggregate_residual_hkd": "1166000"
+        },
+        "window_average_dining_cpi": "2117/24",
+        "cpi_months": [
+          {
+            "period": "201410",
+            "published_index": "86.2",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 542,col 9"
+          },
+          {
+            "period": "201411",
+            "published_index": "86.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 543,col 9"
+          },
+          {
+            "period": "201412",
+            "published_index": "86.7",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 544,col 9"
+          },
+          {
+            "period": "201501",
+            "published_index": "87.3",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 545,col 9"
+          },
+          {
+            "period": "201502",
+            "published_index": "88.3",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 546,col 9"
+          },
+          {
+            "period": "201503",
+            "published_index": "88.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 547,col 9"
+          },
+          {
+            "period": "201504",
+            "published_index": "88.7",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 548,col 9"
+          },
+          {
+            "period": "201505",
+            "published_index": "88.9",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 549,col 9"
+          },
+          {
+            "period": "201506",
+            "published_index": "89",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 550,col 9"
+          },
+          {
+            "period": "201507",
+            "published_index": "89.2",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 551,col 9"
+          },
+          {
+            "period": "201508",
+            "published_index": "89.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 552,col 9"
+          },
+          {
+            "period": "201509",
+            "published_index": "89.7",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 553,col 9"
+          }
+        ],
+        "deflator": null
+      },
+      "2019/20": {
+        "period": [
+          "2019-10-01",
+          "2020-09-30"
+        ],
+        "category": "Meals out and takeaway food",
+        "scope": "Core. The generalised regression calibration adjusts for households away during the reference period. The window includes the onset of COVID-19 disruption.",
+        "groups": {
+          "1": {
+            "households": 443000,
+            "normalised_share": "443/2394",
+            "mean_size": "1",
+            "member_spending_basis": "published",
+            "nominal_per_household": "2832",
+            "nominal_per_member": "2832",
+            "real_per_household": "2832",
+            "real_per_member": "2832"
+          },
+          "2": {
+            "households": 644000,
+            "normalised_share": "46/171",
+            "mean_size": "2",
+            "member_spending_basis": "published",
+            "nominal_per_household": "4141",
+            "nominal_per_member": "2070",
+            "real_per_household": "4141",
+            "real_per_member": "2070"
+          },
+          "3": {
+            "households": 588000,
+            "normalised_share": "14/57",
+            "mean_size": "3",
+            "member_spending_basis": "published",
+            "nominal_per_household": "5463",
+            "nominal_per_member": "1821",
+            "real_per_household": "5463",
+            "real_per_member": "1821"
+          },
+          "4": {
+            "households": 443000,
+            "normalised_share": "443/2394",
+            "mean_size": "4",
+            "member_spending_basis": "published",
+            "nominal_per_household": "6353",
+            "nominal_per_member": "1588",
+            "real_per_household": "6353",
+            "real_per_member": "1588"
+          },
+          "5+": {
+            "households": 276000,
+            "normalised_share": "46/399",
+            "mean_size": "171724/31809",
+            "member_spending_basis": "estimated with member weights from household counts and mean sizes",
+            "nominal_per_household": "177427/23",
+            "nominal_per_member": "245381541/171724",
+            "real_per_household": "177427/23",
+            "real_per_member": "245381541/171724"
+          }
+        },
+        "covered_households": 2395000,
+        "published_nominal_per_household": "5045",
+        "published_nominal_per_member": "1787",
+        "real_per_member": "1787",
+        "source_reconciliation": {
+          "group_count_sum": 2394000,
+          "count_residual": -1000,
+          "count_rounding_bound": "3500",
+          "average_residual_hkd": "-67/266",
+          "average_rounding_bound_hkd": "2110777/636006",
+          "aggregate_residual_hkd": "-80232500/133"
+        },
+        "window_average_dining_cpi": "5999/60",
+        "cpi_months": [
+          {
+            "period": "201910",
+            "published_index": "99.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 602,col 9"
+          },
+          {
+            "period": "201911",
+            "published_index": "99.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 603,col 9"
+          },
+          {
+            "period": "201912",
+            "published_index": "99.9",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 604,col 9"
+          },
+          {
+            "period": "202001",
+            "published_index": "100.6",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 605,col 9"
+          },
+          {
+            "period": "202002",
+            "published_index": "100.7",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 606,col 9"
+          },
+          {
+            "period": "202003",
+            "published_index": "100.6",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 607,col 9"
+          },
+          {
+            "period": "202004",
+            "published_index": "100.6",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 608,col 9"
+          },
+          {
+            "period": "202005",
+            "published_index": "100.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 609,col 9"
+          },
+          {
+            "period": "202006",
+            "published_index": "100.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 610,col 9"
+          },
+          {
+            "period": "202007",
+            "published_index": "98.4",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 611,col 9"
+          },
+          {
+            "period": "202008",
+            "published_index": "98.4",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 612,col 9"
+          },
+          {
+            "period": "202009",
+            "published_index": "100",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 613,col 9"
+          }
+        ],
+        "deflator": "1"
+      },
+      "2024/25": {
+        "period": [
+          "2024-10-01",
+          "2025-09-30"
+        ],
+        "category": "Meals out and takeaway food",
+        "scope": "Core. Calibration continues the 2019/20 estimation approach. Revised classification retains meals out and takeaway food as group 1. The public size tables pool its detailed components.",
+        "groups": {
+          "1": {
+            "households": 502000,
+            "normalised_share": "502/2581",
+            "mean_size": "1",
+            "member_spending_basis": "published",
+            "nominal_per_household": "2646",
+            "nominal_per_member": "2646",
+            "real_per_household": "15873354/6809",
+            "real_per_member": "15873354/6809"
+          },
+          "2": {
+            "households": 817000,
+            "normalised_share": "817/2581",
+            "mean_size": "2",
+            "member_spending_basis": "published",
+            "nominal_per_household": "4202",
+            "nominal_per_member": "2101",
+            "real_per_household": "2291618/619",
+            "real_per_member": "1145809/619"
+          },
+          "3": {
+            "households": 624000,
+            "normalised_share": "624/2581",
+            "mean_size": "3",
+            "member_spending_basis": "published",
+            "nominal_per_household": "5730",
+            "nominal_per_member": "1910",
+            "real_per_household": "34374270/6809",
+            "real_per_member": "11458090/6809"
+          },
+          "4": {
+            "households": 413000,
+            "normalised_share": "413/2581",
+            "mean_size": "4",
+            "member_spending_basis": "published",
+            "nominal_per_household": "6487",
+            "nominal_per_member": "1622",
+            "real_per_household": "38915513/6809",
+            "real_per_member": "9730378/6809"
+          },
+          "5+": {
+            "households": 225000,
+            "normalised_share": "225/2581",
+            "mean_size": "59520/11077",
+            "member_spending_basis": "published",
+            "nominal_per_household": "7367",
+            "nominal_per_member": "1371",
+            "real_per_household": "44194633/6809",
+            "real_per_member": "8224629/6809"
+          }
+        },
+        "covered_households": 2580000,
+        "published_nominal_per_household": "4911",
+        "published_nominal_per_member": "1845",
+        "real_per_member": "11068155/6809",
+        "source_reconciliation": {
+          "group_count_sum": 2581000,
+          "count_residual": 1000,
+          "count_rounding_bound": "3000",
+          "average_residual_hkd": "-1739/2581",
+          "average_rounding_bound_hkd": "11169427/4436739",
+          "aggregate_residual_hkd": "-4486620000/2581"
+        },
+        "window_average_dining_cpi": "6809/60",
+        "cpi_months": [
+          {
+            "period": "202410",
+            "published_index": "112.5",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 662,col 9"
+          },
+          {
+            "period": "202411",
+            "published_index": "112.6",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 663,col 9"
+          },
+          {
+            "period": "202412",
+            "published_index": "113",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 664,col 9"
+          },
+          {
+            "period": "202501",
+            "published_index": "113.3",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 665,col 9"
+          },
+          {
+            "period": "202502",
+            "published_index": "113.6",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 666,col 9"
+          },
+          {
+            "period": "202503",
+            "published_index": "113.7",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 667,col 9"
+          },
+          {
+            "period": "202504",
+            "published_index": "113.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 668,col 9"
+          },
+          {
+            "period": "202505",
+            "published_index": "113.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 669,col 9"
+          },
+          {
+            "period": "202506",
+            "published_index": "113.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 670,col 9"
+          },
+          {
+            "period": "202507",
+            "published_index": "113.9",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 671,col 9"
+          },
+          {
+            "period": "202508",
+            "published_index": "113.8",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 672,col 9"
+          },
+          {
+            "period": "202509",
+            "published_index": "114",
+            "locator": "D5600001B2026MM10B-E501-1.CSV:row 673,col 9"
+          }
+        ],
+        "deflator": "5999/6809"
+      }
+    },
+    "bridges": {
+      "nominal": {
+        "average": {
+          "start": "1341903/266",
+          "end": "12673552/2581",
+          "change": "-92286811/686546",
+          "change_pct": "-9228681100/3463451643",
+          "residual": "0",
+          "components": {
+            "composition": {
+              "amount": "-4027031345/23685837",
+              "pct_of_initial_level": "-805406269000/238978163367",
+              "pct_of_net_change": "805406269000/6367789959"
+            },
+            "within_size": {
+              "amount": "1686272731/47371674",
+              "pct_of_initial_level": "168627273100/238978163367",
+              "pct_of_net_change": "-168627273100/6367789959"
+            }
+          }
+        },
+        "aggregate": {
+          "start": "1606928842500/133",
+          "end": "32697764160000/2581",
+          "change": "201319290787500/343273",
+          "change_pct": "2684257210500/552997778999",
+          "residual": "0",
+          "components": {
+            "composition": {
+              "amount": "-10017240470687500/23685837",
+              "pct_of_initial_level": "-400689618827500/114470540252793",
+              "pct_of_net_change": "-80137923765500/1111282485147"
+            },
+            "within_size": {
+              "amount": "2097301709181250/23685837",
+              "pct_of_initial_level": "83892068367250/114470540252793",
+              "pct_of_net_change": "16778413673450/1111282485147"
+            },
+            "household_count": {
+              "amount": "316101011968750/343273",
+              "pct_of_initial_level": "12644040478750/1658993336997",
+              "pct_of_net_change": "2528808095750/16105543263"
+            }
+          }
+        },
+        "by_size_average_effects": {
+          "1": {
+            "composition": "53323765/2059638",
+            "within_size": "-72700301/2059638"
+          },
+          "2": {
+            "composition": "19449387/98078",
+            "within_size": "15764413/882702"
+          },
+          "3": {
+            "composition": "-1055873/49039",
+            "within_size": "35851/551"
+          },
+          "4": {
+            "composition": "-165487270/1029819",
+            "within_size": "142851035/6178914"
+          },
+          "5+": {
+            "composition": "-5021087734/23685837",
+            "within_size": "-277514831/7895279"
+          }
+        },
+        "fixed_weights": {
+          "2019/20": {
+            "start": "1341903/266",
+            "end": "4051513/798",
+            "change": "12902/399",
+            "change_pct": "2580400/4025709"
+          },
+          "2024/25": {
+            "start": "289185001/59363",
+            "end": "12673552/2581",
+            "change": "2306695/59363",
+            "change_pct": "230669500/289185001"
+          }
+        }
+      },
+      "real": {
+        "average": {
+          "start": "1341903/266",
+          "end": "76028638448/17574029",
+          "change": "-3359024410019/4674691714",
+          "change_pct": "-335902441001900/23582642237187",
+          "residual": "0",
+          "components": {
+            "composition": {
+              "amount": "-4694616160705/29323066206",
+              "pct_of_initial_level": "-469461616070500/147927483124173",
+              "pct_of_net_change": "5164077776775500/231772684291311"
+            },
+            "within_size": {
+              "amount": "-90065953261778/161276864133",
+              "pct_of_initial_level": "-18013190652355600/1627202314365903",
+              "pct_of_net_change": "18013190652355600/231772684291311"
+            }
+          }
+        },
+        "aggregate": {
+          "start": "1606928842500/133",
+          "end": "196153887195840000/17574029",
+          "change": "-2151747081984712500/2337345857",
+          "change_pct": "-28689961093129500/3765361877204191",
+          "residual": "0",
+          "components": {
+            "composition": {
+              "amount": "-5838928849876843750/14661533103",
+              "pct_of_initial_level": "-233557153995073750/70857264416478867",
+              "pct_of_net_change": "513825738789162250/11877643892555613"
+            },
+            "within_size": {
+              "amount": "-224039058738672775000/161276864133",
+              "pct_of_initial_level": "-8961562349546911000/779429908581267537",
+              "pct_of_net_change": "1792312469909382200/11877643892555613"
+            },
+            "household_count": {
+              "amount": "2026039527976418750/2337345857",
+              "pct_of_initial_level": "81041581119056750/11296085631612573",
+              "pct_of_net_change": "-16208316223811350/172139766558777"
+            }
+          }
+        },
+        "by_size_average_effects": {
+          "1": {
+            "composition": "342218665835/14024075142",
+            "within_size": "-1332734882419/14024075142"
+          },
+          "2": {
+            "composition": "11317843773/60710282",
+            "within_size": "-70206167213/546392538"
+          },
+          "3": {
+            "composition": "-6751609957/333906551",
+            "within_size": "-33739340249/333906551"
+          },
+          "4": {
+            "composition": "-2118162045415/14024075142",
+            "within_size": "-2314434091180/21036112713"
+          },
+          "5+": {
+            "composition": "-32201864392451/161276864133",
+            "within_size": "-6658961906314/53758954711"
+          }
+        },
+        "fixed_weights": {
+          "2019/20": {
+            "start": "1341903/266",
+            "end": "3472146641/776226",
+            "change": "-1553013047/2716791",
+            "change_pct": "-310602609400/27411052581"
+          },
+          "2024/25": {
+            "start": "289185001/59363",
+            "end": "76028638448/17574029",
+            "change": "-220401987505/404202667",
+            "change_pct": "-3148599821500/281294381687"
+          }
+        }
+      }
+    }
+  }
+}

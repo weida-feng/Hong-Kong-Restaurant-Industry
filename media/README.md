@@ -1,0 +1,7 @@
+# Historical film storage
+
+These two ordered byte ranges reassemble into the single Historical Edition MP4 on the [research website](https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/#films). The site builder verifies the complete file before publication. The public presentation includes the [source record](../docs/films/full-historical/sources.html), [cover credit](../docs/films/full-historical/cover-credits.txt), subtitles and bilingual transcript. Use the study site to watch.
+
+The [Historical Edition](https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/films/full-historical/sources.html#credits) and [Highlights Edition](https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/films/highlights/sources.html#credits) accompany the study. The films present historical comparisons through 2025. Both use Kokoro’s synthetic Fenrir narration. Each source page identifies news and statistical sources, photographers, cover material, changes and licence terms. Keep these notices with any permitted copies.
+
+Weida Feng offers his contributions to the identified photographic adaptations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) where required. This includes moving crops, shading and integrated contributions forming part of the adaptations. The licence permits commercial reuse with attribution and ShareAlike on adaptations. Do not restrict those rights. CC0 material retains its dedication. Separate writing, narration, scenes, original data and third-party works retain their own terms. No endorsement is implied.

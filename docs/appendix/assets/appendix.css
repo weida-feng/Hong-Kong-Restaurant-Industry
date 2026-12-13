@@ -1,0 +1,162 @@
+@font-face { font-family: "Source Serif 4"; font-weight: 400; src: url("fonts/SourceSerif4-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; src: url("fonts/SourceSerif4-Semibold.ttf") format("truetype"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("fonts/SourceSans3-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; src: url("fonts/SourceSans3-Semibold.ttf") format("truetype"); }
+:root { --paper: #FAF8F3; --print-paper: #FFFFFF; --ink: #1F2933; --blue: #23557C; --rust: #9B4938; --slate: #8296A8; --rule: #E4E5E1; --title: 30pt; --subtitle: 16pt; --chapter: 20pt; --subheading: 14pt; --body: 11pt; --display: 12pt; --table: 10pt; --note: 9pt; --running: 9pt; --title-family: "Source Serif 4"; --body-family: "Source Sans 3"; --line-height: 1.45; }
+@page { size: 210mm 297mm; margin: 19mm 20mm 21mm 20mm;
+  @bottom-left { content: "Public edition"; }
+  @bottom-right { content: "Page " counter(page); }
+  font-family: "Source Sans 3"; font-size: 9pt;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body-family), sans-serif;
+  font-size: var(--body);
+  line-height: var(--line-height);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+}
+
+body { margin: 0 auto; padding: 2rem 1.25rem; max-width: 48rem; }
+h1, h2 { font-family: var(--title-family), serif; line-height: 1.2; }
+h1 { font-size: var(--title); margin: .55em 0 .25em; font-weight: 600; }
+h2 { font-size: var(--chapter); margin: 1em 0 .45em; font-weight: 600; }
+h3 { font-size: var(--subheading); margin: .9em 0 .35em; font-weight: 600; }
+strong, .index-kind, th { font-weight: 600; }
+a { color: var(--blue); text-underline-offset: .18em; }
+a:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+p { margin: .35em 0 .8em; }
+
+.masthead { border-bottom: 1px solid var(--slate); padding-bottom: .6rem; }
+.subtitle { font-size: var(--subtitle); }
+.scope, .notes, .source { font-size: var(--note); }
+nav ul { margin: .25rem 0 1rem; padding-left: 1.25rem; }
+nav h2 { font: 600 var(--subheading) var(--body-family), sans-serif; }
+.display-index { margin: .5rem 0; }
+.block { margin: .7rem 0; }
+figure { margin: 1rem 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: var(--display); font-weight: 600; }
+.backing { display: flex; flex-wrap: wrap; gap: .25em 1.6em; font-size: var(--note); }
+.backing div { display: flex; gap: .4em; }
+.backing dd { margin: 0; }
+.notes { margin: .15rem 0 .55rem; padding-left: 1.05rem; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--table); }
+caption { text-align: left; font-size: var(--display); font-weight: 600; padding: 0 0 .3em; }
+th, td { border-bottom: 1px solid var(--rule); padding: .24em .4em; text-align: left; vertical-align: top; }
+thead th { border-bottom-color: var(--slate); }
+.numeric { text-align: right; white-space: nowrap; }
+
+@media screen and (max-width: 32rem) {
+  body { padding: 1rem; }
+  h1 { font-size: clamp(1.55rem, 6vw, var(--title)); }
+}
+
+@media print {
+  html { background: var(--print-paper); print-color-adjust: exact; }
+  body { padding: 0; max-width: none; }
+  h1, h2, h3, caption { break-after: avoid; }
+  figure, tr { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .table-scroll { overflow: visible; }
+  thead { display: table-header-group; }
+  a { color: var(--ink); }
+}
+
+.appendix {
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--ink);
+  background: var(--paper);
+}
+.appendix a { color: var(--blue); }
+.appendix a:focus-visible, .appendix-table-scroll:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.appendix-skip {
+  position: absolute;
+  transform: translateY(-300%);
+}
+.appendix-skip:focus { transform: none; }
+.appendix-cover {
+  border-top: 2px solid var(--blue);
+  padding-top: .6rem;
+  margin-bottom: 2.8rem;
+}
+.appendix-cover h1 {
+  margin: .65rem 0 .5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.appendix-cover h1 span { display: block; color: var(--blue); }
+.appendix-eyebrow, .cover-role, .appendix-byline { font-weight: 600; }
+.cover-role { color: var(--blue); }
+.appendix-subtitle { font-size: 1.4rem; }
+.appendix-vintages { max-width: 41rem; margin: 1.5rem 0 0; }
+.appendix-vintages div {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: .5rem 1rem;
+  border-top: 1px solid var(--rule);
+  padding: .45rem 0;
+}
+.appendix-vintages dt { font-weight: 600; }
+.appendix-vintages dd { margin: 0; }
+.appendix main > nav, .appendix main > section {
+  margin: 2.5rem 0;
+  scroll-margin-top: 1rem;
+}
+.appendix-contents ol { list-style: none; padding: 0; margin: 1rem 0; }
+.appendix-contents li {
+  border-top: 1px solid var(--rule);
+  padding: .45rem 0;
+}
+.appendix-formula {
+  padding: .65rem .9rem;
+  border-left: 2px solid var(--blue);
+  background: var(--print-paper);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.appendix-table { margin: 1.3rem 0; scroll-margin-top: 1rem; }
+.appendix-table-scroll { overflow-x: auto; }
+.appendix-table table {
+  width: 100%;
+  min-width: 35rem;
+  margin: 0;
+  font-size: var(--table);
+  border-collapse: collapse;
+}
+.appendix-table .wide-table { min-width: 50rem; }
+.appendix-figure { margin: 1.3rem 0; }
+.appendix-figure figcaption { margin-bottom: .4rem; color: var(--blue); }
+.appendix-table caption {
+  text-align: left;
+  padding: .2rem 0 .55rem;
+  font-weight: 600;
+  color: var(--blue);
+  font-size: var(--display);
+}
+.appendix-table th, .appendix-table td {
+  padding: .28rem .5rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+.appendix-table thead th { border-bottom-color: var(--slate); }
+.appendix-table tr.group-start > * { border-top: 1px solid var(--slate); }
+.appendix-table .numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.appendix-table .source, .appendix-footer, .appendix-back { font-size: var(--note); }
+.appendix-lookup-links { display: flex; flex-wrap: wrap; padding: 0; gap: .5rem 1.25rem; list-style: none; }
+.appendix-footer { border-top: 1px solid var(--rule); padding-top: .75rem; }
+@media (max-width: 480px) {
+  .appendix-vintages div { grid-template-columns: 1fr; gap: 0; }
+}

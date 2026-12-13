@@ -1,0 +1,2170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong’s Restaurant Industry · Source code and data | Weida Feng</title><meta name="author" content="Weida Feng">
+<meta name="description" content="How much business came back to Hong Kong restaurants by 2025? Independent research by Weida Feng, using evidence available in December 2026.">
+<meta property="og:title" content="Hong Kong’s Restaurant Industry · Source code and data"><meta property="og:image" content="share.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header lang="en"><div class="wrap mast"><a class="brand" href="index.html">Weida Feng<span>.</span></a>
+<nav aria-label="Research"><a class="" href="english/summary.html">English summary</a><a class="" href="zh-hk/summary.html">繁體中文</a><a class="" href="report.html">Report</a><a class="" href="appendix/appendix.html">Methods</a><a href="index.html#films">Films</a></nav></div></header>
+<main id="main" class="page">
+     <div class="bar"><a class="" href="index.html">Study home</a><a class="" href="appendix/appendix.html">Technical Appendix</a></div>
+     <section class="sheet"><div class="kicker">Hong Kong restaurants / 2015–2025 and interim 2026</div><h1>Reproduce the findings</h1>
+     <p class="meta">Weida Feng · December 2026 evidence vintage</p>
+     <p>Download the complete calculation code, statistical cells, source records and tests. Unzip the archive and open a terminal in the directory containing <code>pyproject.toml</code>. Use uv 0.13.7 and Python 3.13.2.</p>
+     <div class="actions"><a class="primary" href="analysis.zip">Analysis ZIP ↓</a><a href="https://github.com/weida-feng/Hong-Kong-Restaurant-Industry">GitHub repository</a><a class="" href="observations.csv">966 core cells ↓</a><a href="extension.csv">858 additional cells ↓</a><a class="" href="metrics.csv">Results CSV ↓</a><a class="" href="figures.zip">26 report charts and data ↓</a></div>
+     <pre><code>uv sync --locked
+uv run --locked --offline python -m reproduce</code></pre>
+     <p>Setup can provision Python if it is missing. The second command uses only local files and the Python standard library. It verifies the data, calculates 3,817 measures and 1,443 figure entries, runs the regression suite, draws 11 SVGs and checks the output hashes against <code>expected.json</code>.</p>
+     <p>Look in <code>results/metrics.csv</code> for <code>trade.total.2018_2025.per_unit_pct</code>. The result is −20.38%. The archive includes the full output dictionary in REPRODUCE.md. The authored pages and PDFs can be inspected separately.</p></section>
+     <section class="sheet" id="code"><h2>Inspect the source</h2><details id="reproduce"><summary>reproduce.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Rebuild the Hong Kong restaurant study from the distributed statistical cells.&quot;&quot;&quot;
+import csv
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+import sys
+import unittest
+
+from src import charts, demand, trading, extension, figure_values
+
+
+INPUTS = (&quot;data/observations.csv&quot;, &quot;data/sources.json&quot;) + extension.INPUTS + (&quot;data/figure-rows.csv&quot;,)
+CREDIT = (&quot;Census and Statistics Department website · Original statistics © Government of the &quot;
+          &quot;Hong Kong Special Administrative Region · Weida Feng, matched series and calculations&quot;)
+REFERENCES = {
+    &quot;trade&quot;: &quot;625-68003 / 215-16010&quot;,
+    &quot;accounts&quot;: &quot;625-76101&quot;, &quot;bridge&quot;: &quot;625-76101&quot;, &quot;expense&quot;: &quot;625-76101&quot;,
+    &quot;affordability&quot;: &quot;130-06606 / E501-1 / 510-60001&quot;, &quot;hes&quot;: &quot;HES Tables 7 and 3.5 / E501-1&quot;,
+    &quot;wage&quot;: &quot;220-23025 / E501-1 / 510-60001&quot;,
+    &quot;work&quot;: &quot;220-23004/15/25/34 / E501-1 / 510-60001&quot;,
+    &quot;jobs&quot;: &quot;215-16003&quot;, &quot;domestic&quot;: &quot;310-31012&quot;, &quot;abroad&quot;: &quot;310-31011&quot;,
+    &quot;travel&quot;: &quot;420-57001 / 420-57002&quot;,
+}
+
+
+REFERENCES.update(extension.REFERENCES)
+
+
+def digest(content):
+    return hashlib.sha256(content).hexdigest()
+
+
+def read_inputs():
+    sources = json.loads(Path(INPUTS[1]).read_bytes())
+    with Path(INPUTS[0]).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        rows = list(csv.DictReader(f))
+    coordinates = set()
+    cards = set()
+    for row in rows:
+        source = row[&quot;source_id&quot;]
+        period = row[&quot;source_period&quot;]
+        cards.add(&quot;HES &quot; + period if source == &quot;HES&quot; else source)
+        key = (source, period, row[&quot;source_frequency&quot;], row[&quot;statistic&quot;], row[&quot;unit&quot;],
+               tuple(sorted(json.loads(row[&quot;dimension_codes&quot;]).items())))
+        if (key in coordinates or row[&quot;credit&quot;] != sources[&quot;credit&quot;] or not row[&quot;source_locator&quot;]
+                or not math.isfinite(float(row[&quot;value&quot;]))):
+            raise ValueError(f&quot;Invalid or duplicate source cell {key}&quot;)
+        coordinates.add(key)
+    if len(coordinates) != 966 or cards != set(sources[&quot;sources&quot;]):
+        raise ValueError(&quot;Incomplete statistical sample or source cards&quot;)
+    return rows
+
+
+def calculate(rows):
+    values = trading.calculate(rows) | demand.calculate(rows)
+    for year in range(2020, 2026):
+        values[f&quot;accounts.total.{year}.margin_change_pp&quot;] = (
+            values[f&quot;accounts.total.{year}.margin&quot;] - values[f&quot;accounts.total.{year - 1}.margin&quot;])
+    for k in (&quot;opening&quot;, &quot;receipts&quot;, &quot;compensation&quot;, &quot;goods&quot;, &quot;opex&quot;, &quot;residual&quot;, &quot;closing&quot;,
+              &quot;surplus_change&quot;, &quot;cost_increase&quot;):
+        key = &quot;bridge.total.2022_2023.&quot; + k
+        values[key + &quot;_billion&quot;] = values[key] / 1000
+        values[key + &quot;_yi&quot;] = values[key] / 100
+    values.update(extension.calculate(rows))
+    return values
+
+
+def outputs(values, rows):
+    table = io.StringIO()
+    writer = csv.writer(table, lineterminator=&quot;\n&quot;)
+    writer.writerow([&quot;measure&quot;, &quot;value&quot;, &quot;source_family&quot;, &quot;credit&quot;])
+    for key, value in sorted(values.items()):
+        if not math.isfinite(value):
+            raise ValueError(key)
+        writer.writerow([key, f&quot;{value:.9f}&quot;.rstrip(&quot;0&quot;).rstrip(&quot;.&quot;),
+                         REFERENCES[key.split(&quot;.&quot;)[0]], extension.CREDITS.get(key.split(&quot;.&quot;)[0], CREDIT)])
+    files = {&quot;results/metrics.csv&quot;: table.getvalue().encode()}
+    for name, svg in charts.render(values).items():
+        files[f&quot;results/{name}.svg&quot;] = svg.encode()
+    files[&quot;results/figure-values.csv&quot;] = figure_values.calculate(rows, values)
+    return files
+
+
+def verify(files, expected):
+    if files.keys() != expected.keys():
+        raise ValueError(&quot;Unexpected file set&quot;)
+    for name, content in files.items():
+        if digest(content) != expected[name]:
+            raise ValueError(f&quot;SHA-256 mismatch for {name}&quot;)
+
+
+def main():
+    if sys.version_info[:3] != (3, 13, 2):
+        raise SystemExit(&quot;Use the locked Python version 3.13.2&quot;)
+    expected = json.loads(Path(&quot;expected.json&quot;).read_bytes())
+    verify({name: Path(name).read_bytes() for name in INPUTS}, expected[&quot;inputs&quot;])
+    rows = read_inputs()
+    values = calculate(rows)
+    files = outputs(values, rows)
+    tests = unittest.defaultTestLoader.discover(&quot;tests&quot;)
+    if tests.countTestCases() != expected[&quot;tests&quot;] or not unittest.TextTestRunner().run(tests).wasSuccessful():
+        raise SystemExit(&quot;Regression checks failed&quot;)
+    verify(files, expected[&quot;results&quot;])
+    Path(&quot;results&quot;).mkdir(exist_ok=True)
+    for name, content in files.items():
+        Path(name).write_bytes(content)
+    verify({name: Path(name).read_bytes() for name in files}, expected[&quot;results&quot;])
+    print(f&quot;Verified {966 + extension.COUNT:,} statistical cells, {len(values):,} measures plus 1,443 figure entries and {len(files)-2} SVGs.&quot;)
+    print(&quot;Every regenerated file matches expected.json.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details><details id="trading"><summary>src/trading.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Annual restaurant trading, establishment stocks and food services accounts.
+
+All amounts are in current HK$ million. Volume is a published index, so it
+cannot be summed across formats. The accounts cover a different survey.
+&quot;&quot;&quot;
+
+import json
+from fractions import Fraction
+from statistics import mean
+
+
+YEARS = range(2015, 2026)
+# Each restaurant group code is paired with the establishment subclasses it covers.
+FORMATS = {
+    &quot;chinese&quot;: (&quot;1&quot;, (&quot;561101&quot;, &quot;561109&quot;, &quot;561110&quot;, &quot;561111&quot;)),
+    &quot;non_chinese&quot;: (&quot;2&quot;, (&quot;561103&quot;, &quot;561104&quot;, &quot;561105&quot;, &quot;561106&quot;, &quot;561107&quot;, &quot;561108&quot;, &quot;561199&quot;)),
+    &quot;fast_food&quot;: (&quot;3&quot;, (&quot;561200&quot;, &quot;561902&quot;)),
+    &quot;bars&quot;: (&quot;4&quot;, (&quot;563100&quot;,)),
+    &quot;miscellaneous&quot;: (&quot;5&quot;, (&quot;561901&quot;, &quot;561903&quot;, &quot;562000&quot;, &quot;563200&quot;, &quot;563300&quot;, &quot;563900&quot;)),
+}
+FINANCIAL_GROUPS = {
+    &quot;chinese&quot;: &quot;ind_ASW_561101_561109-561111&quot;,
+    &quot;fast_food&quot;: &quot;ind_ASW_5612_561902&quot;,
+    &quot;other&quot;: &quot;ind_ASW_1_56_others&quot;,
+}
+ACCOUNT_LINES = {
+    &quot;receipts&quot;: &quot;TR&quot;, &quot;compensation&quot;: &quot;COMP&quot;, &quot;goods&quot;: &quot;COST_SOLD&quot;, &quot;opex&quot;: &quot;OE&quot;, &quot;surplus&quot;: &quot;GS&quot;,
+}
+COSTS = (&quot;compensation&quot;, &quot;goods&quot;, &quot;opex&quot;)
+BASES = {&quot;2018&quot;: (2018,), &quot;2017avg&quot;: (2017, 2018), &quot;2019&quot;: (2019,)}
+COMPARISONS = {f&quot;{name}_2025&quot;: (years, 2025) for name, years in BASES.items()}
+COMPARISONS.update({
+    &quot;2018_2019&quot;: ((2018,), 2019),
+    &quot;2022_2023&quot;: ((2022,), 2023),
+    &quot;2023_2025&quot;: ((2023,), 2025),
+})
+
+
+def _read(rows):
+    &quot;&quot;&quot;Identify annual observations by statistical coordinates, independent of row order.&quot;&quot;&quot;
+    cells = {}
+    for row in rows:
+        source = row[&quot;source_id&quot;]
+        if source not in {&quot;625-68003&quot;, &quot;215-16010&quot;, &quot;625-76101&quot;}:
+            continue
+        dimension = &quot;REST_GRP&quot; if source == &quot;625-68003&quot; else &quot;IND&quot;
+        codes = json.loads(row[&quot;dimension_codes&quot;])
+        if set(codes) != {dimension}:
+            raise ValueError(f&quot;Unexpected dimensions for {source}&quot;)
+        stat = row[&quot;statistic&quot;]
+        key = (source, int(row[&quot;source_period&quot;]), stat, codes[dimension])
+        unit = {&quot;EST&quot;: &quot;No.&quot;, &quot;VOL_IDX_RR&quot;: &quot;Index&quot;}.get(stat, &quot;HK$ million&quot;)
+        if (key in cells or row[&quot;source_frequency&quot;] != &quot;Y&quot; or row[&quot;unit&quot;] != unit
+                or row[&quot;source_flag&quot;] or row[&quot;revision_status&quot;] != &quot;unmarked&quot;):
+            raise ValueError(f&quot;Duplicate or ineligible annual cell {key}&quot;)
+        value = Fraction(row[&quot;value&quot;])
+        if value &lt;= 0 and stat != &quot;GS&quot;:
+            raise ValueError(f&quot;Expected a positive observation at {key}&quot;)
+        cells[key] = value
+    return cells
+
+
+def _put(output, prefix, metrics):
+    for name, value in metrics.items():
+        output[f&quot;{prefix}.{name}&quot;] = value
+
+
+def _growth(current, reference):
+    return 100 * (current / reference - 1)
+
+
+def _trading(cells, output):
+    levels = {}
+    for year in YEARS:
+        stock = {
+            group: sum(cells[&quot;215-16010&quot;, year, &quot;EST&quot;, &quot;ind_&quot; + code] for code in codes)
+            for group, (_, codes) in FORMATS.items()
+        }
+        stock[&quot;total&quot;] = sum(stock.values())
+        for group, units in stock.items():
+            code = &quot;&quot; if group == &quot;total&quot; else FORMATS[group][0]
+            nominal = cells[&quot;625-68003&quot;, year, &quot;VAL_RR&quot;, code]
+            volume = cells[&quot;625-68003&quot;, year, &quot;VOL_IDX_RR&quot;, code]
+            levels[group, year] = dict(nominal=nominal, volume=volume, units=units, per_unit=volume / units)
+        # Five rounded format amounts and one rounded total each allow half a million.
+        nominal_sum = sum(levels[group, year][&quot;nominal&quot;] for group in FORMATS)
+        if abs(nominal_sum - levels[&quot;total&quot;, year][&quot;nominal&quot;]) &gt; 3:
+            raise ValueError(f&quot;Restaurant receipts do not reconcile in {year}&quot;)
+
+    spans = {**COMPARISONS, &quot;2023_2024&quot;: ((2023,), 2024), &quot;2024_2025&quot;: ((2024,), 2025)}
+    for group in (&quot;total&quot;, *FORMATS):
+        reference = levels[group, 2018]
+        for year in YEARS:
+            values = levels[group, year]
+            prefix = f&quot;trade.{group}.{year}&quot;
+            _put(output, prefix, {key: values[key] for key in (&quot;nominal&quot;, &quot;volume&quot;, &quot;units&quot;)})
+            _put(output, prefix, {f&quot;{key}_index&quot;: 100 * value / reference[key]
+                                  for key, value in values.items()})
+        for span, (years, end) in spans.items():
+            for key, value in levels[group, end].items():
+                # Average annual per-unit ratios, without pooling two years of stocks.
+                base = mean(levels[group, year][key] for year in years)
+                output[f&quot;trade.{group}.{span}.{key}_pct&quot;] = _growth(value, base)
+
+    # Both series start at 100 in 2018. The industry comparator includes fast food.
+    for metric in (&quot;volume&quot;, &quot;per_unit&quot;):
+        gaps = {}
+        for year in (2019, 2025):
+            suffix = f&quot;{year}.{metric}_index&quot;
+            gaps[year] = output[f&quot;trade.fast_food.{suffix}&quot;] - output[f&quot;trade.total.{suffix}&quot;]
+        if not gaps[2025]:
+            raise ValueError(f&quot;Undefined ratio of {metric} gaps&quot;)
+        _put(output, f&quot;trade.lead.{metric}&quot;, {**gaps, &quot;ratio_pct&quot;: 100 * gaps[2019] / gaps[2025]})
+
+
+def _account(cells, year, code):
+    amounts = {line: cells[&quot;625-76101&quot;, year, stat, code] for line, stat in ACCOUNT_LINES.items()}
+    receipts = amounts[&quot;receipts&quot;]
+    amounts[&quot;costs&quot;] = sum(amounts[key] for key in COSTS)
+    # Keep the published surplus. The five rounded lines can differ by up to HK$2.5m.
+    amounts[&quot;residual&quot;] = amounts[&quot;surplus&quot;] - receipts + amounts[&quot;costs&quot;]
+    if abs(amounts[&quot;residual&quot;]) &gt; Fraction(5, 2):
+        raise ValueError(f&quot;Gross surplus does not reconcile for {code} in {year}&quot;)
+    amounts[&quot;margin&quot;] = 100 * amounts[&quot;surplus&quot;] / receipts
+    for key in COSTS:
+        amounts[f&quot;{key}_share&quot;] = 100 * amounts[key] / receipts
+    return amounts
+
+
+def _bridge(bases, end):
+    &quot;&quot;&quot;An increase in a cost category makes a negative contribution to surplus.&quot;&quot;&quot;
+    start = {key: mean(row[key] for row in bases) for key in end}
+    effects = {&quot;receipts&quot;: end[&quot;receipts&quot;] - start[&quot;receipts&quot;],
+               &quot;residual&quot;: end[&quot;residual&quot;] - start[&quot;residual&quot;]}
+    effects.update({key: start[key] - end[key] for key in COSTS})
+    change = end[&quot;surplus&quot;] - start[&quot;surplus&quot;]
+    if sum(effects.values()) != change:
+        raise ValueError(&quot;Contributions do not reconcile to the change in gross surplus&quot;)
+    return dict(effects, opening=start[&quot;surplus&quot;], closing=end[&quot;surplus&quot;], surplus_change=change,
+                cost_increase=end[&quot;costs&quot;] - start[&quot;costs&quot;], margin_change_pp=end[&quot;margin&quot;] - start[&quot;margin&quot;],
+                receipts_pct=_growth(end[&quot;receipts&quot;], start[&quot;receipts&quot;]),
+                costs_pct=_growth(end[&quot;costs&quot;], start[&quot;costs&quot;]))
+
+
+def _expense_share(bases, end):
+    &quot;&quot;&quot;Average both orders of changing operating expenses and total receipts.&quot;&quot;&quot;
+    expense, receipts = end[&quot;opex&quot;], end[&quot;receipts&quot;]
+    amount = mean(50 * (expense - row[&quot;opex&quot;]) * (1 / receipts + 1 / row[&quot;receipts&quot;])
+                  for row in bases)
+    denominator = mean(50 * (expense + row[&quot;opex&quot;]) * (1 / receipts - 1 / row[&quot;receipts&quot;])
+                       for row in bases)
+    change = end[&quot;opex_share&quot;] - mean(row[&quot;opex_share&quot;] for row in bases)
+    if amount + denominator != change:
+        raise ValueError(&quot;Operating expense share does not reconcile&quot;)
+    return dict(amount_pp=amount, denominator_pp=denominator, change_pp=change)
+
+
+def _accounts(cells, output):
+    levels = {}
+    for year in YEARS:
+        levels[&quot;total&quot;, year] = _account(cells, year, &quot;ind_ASW_56&quot;)
+        if year == 2025:  # Only the aggregate is available for this year.
+            continue
+        for group, code in FINANCIAL_GROUPS.items():
+            levels[group, year] = _account(cells, year, code)
+        for line in ACCOUNT_LINES:
+            amount = sum(levels[group, year][line] for group in FINANCIAL_GROUPS)
+            if abs(amount - levels[&quot;total&quot;, year][line]) &gt; 2:
+                raise ValueError(f&quot;Financial groups do not reconcile for {line} in {year}&quot;)
+
+    for (group, year), account in levels.items():
+        _put(output, f&quot;accounts.{group}.{year}&quot;, account)
+    for span, (years, end) in COMPARISONS.items():
+        bases = [levels[&quot;total&quot;, year] for year in years]
+        _put(output, f&quot;bridge.total.{span}&quot;, _bridge(bases, levels[&quot;total&quot;, end]))
+    for name, years in BASES.items():
+        bases = [levels[&quot;total&quot;, year] for year in years]
+        _put(output, f&quot;expense.{name}&quot;, _expense_share(bases, levels[&quot;total&quot;, 2025]))
+    for group in FINANCIAL_GROUPS:
+        _put(output, f&quot;bridge.{group}.2018_2024&quot;, _bridge([levels[group, 2018]], levels[group, 2024]))
+
+
+def calculate(rows) -&gt; dict[str, float | int]:
+    &quot;&quot;&quot;Use exact ratios through the final comparison, then convert for display.&quot;&quot;&quot;
+    cells = _read(rows)
+    output = {}
+    try:
+        _trading(cells, output)
+        _accounts(cells, output)
+    except KeyError as error:
+        raise ValueError(f&quot;Missing annual cell {error.args[0]}&quot;) from error
+    if len(cells) != 352 + 205:
+        raise ValueError(&quot;Unexpected trading or account observations&quot;)
+    return {key: int(value) if value.denominator == 1 else float(value)
+            for key, value in output.items()}
+</code></pre></details><details id="demand"><summary>src/demand.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Household budgets, pay, employment and wider spending in Hong Kong.
+
+All ratios use exact reported levels until export. Changes and shares are
+percentages. HES years refer to October of the starting year through September
+of the next year. Pay refers to May–June. Other annual series use calendar years.
+&quot;&quot;&quot;
+
+import json
+from fractions import Fraction
+from statistics import mean
+
+
+YEARS = range(2015, 2026)
+PAY_YEARS = range(2019, 2026)
+PERCENTILES = (5, 10, 15, 20, 25, 50, 75, 90)
+FOOD = &quot;ind_AEHS_Ver2_9&quot;
+INDUSTRIES = {
+    &quot;food&quot;: FOOD,
+    &quot;tea_cafes&quot;: &quot;ind_AEHS_9.1&quot;,
+    &quot;chinese&quot;: &quot;ind_AEHS_9.2&quot;,
+    &quot;non_chinese&quot;: &quot;ind_AEHS_9.3&quot;,
+    &quot;fast_food&quot;: &quot;ind_AEHS_9.4&quot;,
+    &quot;other&quot;: &quot;ind_AEHS_9.5&quot;,
+}
+OCCUPATIONS = {&quot;services&quot;: &quot;occ_new_9_5&quot;, &quot;others&quot;: &quot;occ_new_12&quot;}
+SOURCES = {
+    &quot;cpi-e501&quot;, &quot;510-60001&quot;, &quot;130-06606&quot;, &quot;HES&quot;,
+    &quot;220-23025&quot;, &quot;220-23004&quot;, &quot;220-23015&quot;, &quot;220-23034&quot;, &quot;215-16003&quot;,
+    &quot;310-31012&quot;, &quot;310-31011&quot;, &quot;420-57001&quot;, &quot;420-57002&quot;,
+}
+UNITS = {
+    &quot;CPI&quot;: &quot;Index (2019-10 to 2020-09 = 100)&quot;, &quot;CC_CM_1920&quot;: &quot;Index&quot;,
+    &quot;MED_DH_INC&quot;: &quot;HK$&quot;, &quot;households&quot;: &quot;households&quot;, &quot;dining_household&quot;: &quot;HK$ per household per month&quot;,
+    &quot;EE&quot;: &quot;Number (&#x27;000)&quot;, &quot;MW&quot;: &quot;50th percentile (HK$)&quot;, &quot;WWH&quot;: &quot;50th percentile (Hours)&quot;,
+    &quot;PE&quot;: &quot;No.&quot;, &quot;VAC&quot;: &quot;No.&quot;, &quot;CUR&quot;: &quot;HK$ million&quot;, &quot;CON&quot;: &quot;HK$ million&quot;, &quot;MS&quot;: &quot;HK$ million&quot;,
+}
+REVISIONS = {(&quot;310-31011&quot;, &quot;2024&quot;), (&quot;310-31011&quot;, &quot;2025&quot;), (&quot;310-31012&quot;, &quot;2025&quot;)}
+
+
+class Observations:
+    &quot;&quot;&quot;Look up one positive observation by its public table and dimensions.&quot;&quot;&quot;
+
+    def __init__(self, rows):
+        self.values = {}
+        self.used = set()
+        for row in rows:
+            source = row[&quot;source_id&quot;]
+            if source not in SOURCES:
+                continue
+            period, statistic = row[&quot;source_period&quot;], row[&quot;statistic&quot;]
+            dimensions = json.loads(row[&quot;dimension_codes&quot;])
+            # The hourly wage table encodes the percentile in the unit field.
+            unit = row[&quot;unit&quot;] if statistic == &quot;HW&quot; else None
+            frequency = &quot;S&quot; if source == &quot;HES&quot; else &quot;M&quot; if len(period) == 6 else &quot;Y&quot;
+            flags = (&quot;r&quot;, &quot;revised&quot;) if (source, period) in REVISIONS else (&quot;&quot;, &quot;unmarked&quot;)
+            if (row[&quot;source_frequency&quot;] != frequency or row[&quot;unit&quot;] != UNITS.get(statistic, unit)
+                    or (row[&quot;source_flag&quot;], row[&quot;revision_status&quot;]) != flags):
+                raise ValueError(f&quot;Unexpected frequency, unit or revision in {source} for {period}&quot;)
+            key = (source, period, statistic, unit, tuple(sorted(dimensions.items())))
+            value = Fraction(row[&quot;value&quot;])
+            if value &lt;= 0 or key in self.values:
+                raise ValueError(f&quot;Nonpositive or duplicate observation {key}&quot;)
+            self.values[key] = value
+
+    def __call__(self, source, period, statistic, unit=None, **dimensions):
+        key = (source, str(period), statistic, unit, tuple(sorted(dimensions.items())))
+        if key not in self.values:
+            raise ValueError(f&quot;Missing observation {key}&quot;)
+        self.used.add(key)
+        return self.values[key]
+
+    def price(self, period, section):
+        &quot;&quot;&quot;Composite CPI for all items (0) or meals out and takeaway food (1.1).&quot;&quot;&quot;
+        value = self(&quot;cpi-e501&quot;, period, &quot;CPI&quot;, basket=&quot;composite&quot;, section=section)
+        if section == &quot;0&quot; and value != self(&quot;510-60001&quot;, period, &quot;CC_CM_1920&quot;):
+            raise ValueError(f&quot;All-items CPI series disagree for {period}&quot;)
+        return value
+
+
+def change(start, end):
+    &quot;&quot;&quot;Signed percentage change in a positive level.&quot;&quot;&quot;
+    return 100 * (end / start - 1)
+
+
+def affordability(data, out):
+    &quot;&quot;&quot;Compare a common price index with each independently published median.&quot;&quot;&quot;
+    dining = {y: data.price(y, &quot;1.1&quot;) for y in YEARS}
+    general = {y: data.price(y, &quot;0&quot;) for y in YEARS}
+    for code in (&quot;&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6_and_over&quot;):
+        size = &quot;6+&quot; if code == &quot;6_and_over&quot; else code or &quot;pooled&quot;
+        key = f&quot;affordability.{size}&quot;
+        income = {y: data(&quot;130-06606&quot;, y, &quot;MED_DH_INC&quot;, HHSIZE=code) for y in YEARS}
+        ratio = {y: dining[y] / income[y] for y in YEARS}
+        for y in YEARS:
+            out[f&quot;{key}.{y}.income&quot;] = income[y]
+            out[f&quot;{key}.{y}.index&quot;] = 100 * ratio[y] / ratio[2018]
+            if y &gt; 2015:
+                out[f&quot;{key}.{y}.yoy&quot;] = change(ratio[y - 1], ratio[y])
+        out[f&quot;{key}.change&quot;] = change(ratio[2018], ratio[2025])
+        if size == &quot;pooled&quot;:
+            # Use the ratio of two mean levels for the two-year reference.
+            base = mean([dining[2017], dining[2018]]) / mean([income[2017], income[2018]])
+            out[f&quot;{key}.avg_2017_2018.change&quot;] = change(base, ratio[2025])
+            out[f&quot;{key}.2019.change&quot;] = change(ratio[2019], ratio[2025])
+            levels = {
+                &quot;dining&quot;: dining, &quot;general&quot;: general, &quot;income&quot;: income,
+                &quot;relative_price&quot;: {y: dining[y] / general[y] for y in YEARS},
+                &quot;real_income&quot;: {y: income[y] / general[y] for y in YEARS},
+            }
+            for name, series in levels.items():
+                out[f&quot;affordability.{name}.change&quot;] = change(series[2018], series[2025])
+                for y in YEARS:
+                    out[f&quot;affordability.{name}.{y}.index&quot;] = 100 * series[y] / series[2018]
+
+
+def survey(data, period, sizes):
+    &quot;&quot;&quot;Check the HES counts and HK$ monthly means against the published totals.&quot;&quot;&quot;
+    counts = {s: data(&quot;HES&quot;, period, &quot;households&quot;, size=s) for s in sizes}
+    amounts = {s: data(&quot;HES&quot;, period, &quot;dining_household&quot;, size=s) for s in sizes}
+    total = data(&quot;HES&quot;, period, &quot;households&quot;, size=&quot;overall&quot;)
+    overall = data(&quot;HES&quot;, period, &quot;dining_household&quot;, size=&quot;overall&quot;)
+    n = sum(counts.values())
+    weighted = sum(counts[s] * amounts[s] for s in sizes) / n
+    # Counts are rounded to 1,000 and monthly means to HK$1. Bound the
+    # reweighting error using the largest possible deviation in each count.
+    distance = sum(abs(value - weighted) for value in amounts.values())
+    tolerance = 1 + 500 * distance / (n - 500 * len(sizes))
+    if abs(n - total) &gt; 500 * (1 + len(sizes)) or abs(weighted - overall) &gt; tolerance:
+        raise ValueError(f&quot;Inconsistent household expenditure controls in {period}&quot;)
+    if &quot;6+&quot; in sizes:
+        counts[&quot;5+&quot;] = counts[&quot;5&quot;] + counts[&quot;6+&quot;]
+        amounts[&quot;5+&quot;] = sum(counts[s] * amounts[s] for s in (&quot;5&quot;, &quot;6+&quot;)) / counts[&quot;5+&quot;]
+        for s in (&quot;5&quot;, &quot;6+&quot;):
+            del counts[s], amounts[s]
+    # Normalize each profile on the sum of its printed group counts.
+    weights = {s: count / n for s, count in counts.items()}
+    return weights, {**amounts, &quot;overall&quot;: overall}
+
+
+def expenditure(data, out):
+    &quot;&quot;&quot;Deflate each survey window, then hold each size profile fixed in turn.&quot;&quot;&quot;
+    sizes = (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;)
+    weights, amounts, prices = {}, {}, {}
+    weights[2019], amounts[2019] = survey(data, &quot;2019/20&quot;, (*sizes, &quot;5&quot;, &quot;6+&quot;))
+    weights[2024], amounts[2024] = survey(data, &quot;2024/25&quot;, (*sizes, &quot;5+&quot;))
+    for start in (2019, 2024):
+        months = [start * 100 + m for m in (10, 11, 12)]
+        months.extend((start + 1) * 100 + m for m in range(1, 10))
+        prices[start] = mean(data.price(m, &quot;1.1&quot;) for m in months)
+        out[f&quot;hes.{start}.price&quot;] = prices[start]
+        for size, amount in amounts[start].items():
+            key = f&quot;hes.{size}.{start}&quot;
+            out[f&quot;{key}.nominal&quot;] = amount
+            out[f&quot;{key}.real&quot;] = amount * prices[2019] / prices[start]
+            if size != &quot;overall&quot;:
+                out[f&quot;{key}.weight&quot;] = 100 * weights[start][size]
+    for size in amounts[2019]:
+        out[f&quot;hes.{size}.change&quot;] = change(out[f&quot;hes.{size}.2019.real&quot;], out[f&quot;hes.{size}.2024.real&quot;])
+    for profile, shares in weights.items():
+        fixed = {}
+        for y in (2019, 2024):
+            fixed[y] = sum(w * out[f&quot;hes.{s}.{y}.real&quot;] for s, w in shares.items())
+            out[f&quot;hes.fixed.{profile}.{y}.real&quot;] = fixed[y]
+        out[f&quot;hes.fixed.{profile}.change&quot;] = change(fixed[2019], fixed[2024])
+
+
+def earnings(data, out):
+    &quot;&quot;&quot;Track hourly pay at reported percentiles using the matching two-month CPI.&quot;&quot;&quot;
+    def wage(y, percentile=50, industry=FOOD, occupation=&quot;&quot;):
+        return data(&quot;220-23025&quot;, y, &quot;HW&quot;, f&quot;{percentile}th percentile (HK$)&quot;, IND=industry, OCC=occupation)
+
+    def pay_prices(section):
+        return {y: mean(data.price(y * 100 + m, section) for m in (5, 6)) for y in PAY_YEARS}
+
+    general, dining = pay_prices(&quot;0&quot;), pay_prices(&quot;1.1&quot;)
+    for p in PERCENTILES:
+        key = f&quot;wage.p{p}&quot;
+        pay = {y: wage(y, p) for y in PAY_YEARS}
+        for y in PAY_YEARS:
+            out[f&quot;{key}.{y}.nominal&quot;] = pay[y]
+            for name, prices in ((&quot;real&quot;, general), (&quot;dining&quot;, dining)):
+                out[f&quot;{key}.{y}.{name}_index&quot;] = 100 * (pay[y] / pay[2019]) * (prices[2019] / prices[y])
+            if y &gt; 2019:
+                out[f&quot;{key}.{y}.real_yoy&quot;] = change(pay[y - 1] / general[y - 1], pay[y] / general[y])
+        out[f&quot;{key}.nominal_change&quot;] = change(pay[2019], pay[2025])
+        for name in (&quot;real&quot;, &quot;dining&quot;):
+            out[f&quot;{key}.{name}_change&quot;] = out[f&quot;{key}.2025.{name}_index&quot;] - 100
+    for y in PAY_YEARS:
+        for p, q in zip(PERCENTILES, PERCENTILES[1:]):
+            if out[f&quot;wage.p{p}.{y}.nominal&quot;] &gt; out[f&quot;wage.p{q}.{y}.nominal&quot;]:
+                raise ValueError(f&quot;Hourly wage percentiles out of order in {y}&quot;)
+
+    # Counts are published in thousands. Occupation shares use the published
+    # industry denominator because rounded subgroup counts may not add to it.
+    for y in (2019, 2025):
+        for name, industry in INDUSTRIES.items():
+            out[f&quot;work.{name}.{y}.nominal&quot;] = wage(y, industry=industry)
+            count = data(&quot;220-23004&quot;, y, &quot;EE&quot;, IND=industry, EMP_NATURE=&quot;&quot;)
+            out[f&quot;work.{name}.{y}.employees&quot;] = 1000 * count
+        total = out[f&quot;work.food.{y}.employees&quot;]
+        for name, occupation in OCCUPATIONS.items():
+            out[f&quot;work.{name}.{y}.nominal&quot;] = wage(y, occupation=occupation)
+            count = data(&quot;220-23025&quot;, y, &quot;EE&quot;, IND=FOOD, OCC=occupation)
+            out[f&quot;work.{name}.{y}.employees&quot;] = 1000 * count
+            out[f&quot;work.{name}.{y}.share&quot;] = 100 * 1000 * count / total
+        for groups in (set(INDUSTRIES) - {&quot;food&quot;}, OCCUPATIONS):
+            subtotal = sum(out[f&quot;work.{g}.{y}.employees&quot;] for g in groups)
+            if abs(subtotal - total) &gt; 50 * (len(groups) + 1):
+                raise ValueError(f&quot;Employee counts do not reconcile in {y}&quot;)
+    for group in (*INDUSTRIES, *OCCUPATIONS):
+        key = f&quot;work.{group}&quot;
+        out[f&quot;{key}.employees_change&quot;] = change(out[f&quot;{key}.2019.employees&quot;], out[f&quot;{key}.2025.employees&quot;])
+        out[f&quot;{key}.real_change&quot;] = change(
+            out[f&quot;{key}.2019.nominal&quot;] / general[2019], out[f&quot;{key}.2025.nominal&quot;] / general[2025]
+        )
+    for name, industry in ((&quot;food&quot;, FOOD), (&quot;retail&quot;, &quot;ind_AEHS_6&quot;)):
+        out[f&quot;work.{name}.2025.hours&quot;] = data(&quot;220-23034&quot;, 2025, &quot;WWH&quot;, IND=industry, EMP_NATURE=&quot;1&quot;)
+        out[f&quot;work.{name}.2025.monthly&quot;] = data(&quot;220-23015&quot;, 2025, &quot;MW&quot;, IND=industry, EMP_NATURE=&quot;1&quot;)
+
+
+def employment(data, out):
+    &quot;&quot;&quot;Average four quarter-end stocks for Division 56, then calculate the rate.&quot;&quot;&quot;
+    for y in YEARS:
+        periods = [y * 100 + month for month in (3, 6, 9, 12)]
+        engaged = mean(data(&quot;215-16003&quot;, p, &quot;PE&quot;, IND=&quot;ind_56&quot;, SEX=&quot;&quot;) for p in periods)
+        vacancies = mean(data(&quot;215-16003&quot;, p, &quot;VAC&quot;, IND=&quot;ind_56&quot;) for p in periods)
+        out[f&quot;jobs.{y}.engaged&quot;] = engaged
+        out[f&quot;jobs.{y}.vacancies&quot;] = vacancies
+        out[f&quot;jobs.{y}.rate&quot;] = 100 * vacancies / (engaged + vacancies)
+    for series in (&quot;engaged&quot;, &quot;vacancies&quot;):
+        levels = {y: out[f&quot;jobs.{y}.{series}&quot;] for y in YEARS}
+        out[f&quot;jobs.{series}.change&quot;] = change(levels[2018], levels[2025])
+        out[f&quot;jobs.{series}.2019.change&quot;] = change(levels[2019], levels[2025])
+        out[f&quot;jobs.{series}.avg_2017_2018.change&quot;] = change(mean([levels[2017], levels[2018]]), levels[2025])
+
+
+def consumption(data, out):
+    &quot;&quot;&quot;Separate chained domestic consumption from current-price spending abroad.&quot;&quot;&quot;
+    for y in (2018, 2023, 2025):
+        out[f&quot;domestic.{y}.level&quot;] = data(&quot;310-31012&quot;, y, &quot;CON&quot;, GDP_COMPONENT=&quot;CXDM&quot;)
+    for y in (2018, 2023):
+        out[f&quot;domestic.{y}.change&quot;] = change(out[f&quot;domestic.{y}.level&quot;], out[&quot;domestic.2025.level&quot;])
+    for y in YEARS:
+        abroad = data(&quot;310-31011&quot;, y, &quot;CUR&quot;, GDP_COMPONENT=&quot;REA&quot;)
+        private = data(&quot;310-31011&quot;, y, &quot;CUR&quot;, GDP_COMPONENT=&quot;PCE&quot;)
+        out[f&quot;abroad.{y}.share&quot;] = 100 * abroad / private
+    reference = [out[f&quot;abroad.{y}.share&quot;] for y in range(2015, 2019)]
+    out[&quot;abroad.min&quot;], out[&quot;abroad.max&quot;] = min(reference), max(reference)
+
+
+def travel(data, out):
+    &quot;&quot;&quot;Bound Mainland shares of travel imports outside study, in current HK$ million.&quot;&quot;&quot;
+    half = Fraction(1, 2)
+    for y in (2018, 2024):
+        total = data(&quot;420-57001&quot;, y, &quot;MS&quot;, EBOPS=&quot;4&quot;)
+        nonstudy = data(&quot;420-57001&quot;, y, &quot;MS&quot;, EBOPS=&quot;040101_MS&quot;)
+        study = data(&quot;420-57001&quot;, y, &quot;MS&quot;, EBOPS=&quot;040102_MS&quot;)
+        mainland = data(&quot;420-57002&quot;, y, &quot;MS&quot;, EBOPS=&quot;4&quot;, PARTNER=&quot;PCN&quot;)
+        if abs(nonstudy + study - total) &gt; 3 * half or mainland &gt; total or nonstudy &lt;= half:
+            raise ValueError(f&quot;Inconsistent travel components in {y}&quot;)
+        out[f&quot;travel.{y}.share&quot;] = 100 * mainland / total
+        # Assign all or none of the study amount to the Mainland, allowing
+        # each printed component half a million of rounding uncertainty.
+        out[f&quot;travel.{y}.low&quot;] = 100 * max(0, mainland - half - (study + half)) / (nonstudy + half)
+        out[f&quot;travel.{y}.high&quot;] = min(100, 100 * (mainland + half) / (nonstudy - half))
+
+
+def calculate(rows):
+    &quot;&quot;&quot;Return named, unrounded public results from the supplied observation rows.&quot;&quot;&quot;
+    data, out = Observations(rows), {}
+    affordability(data, out)
+    expenditure(data, out)
+    earnings(data, out)
+    employment(data, out)
+    consumption(data, out)
+    travel(data, out)
+    if data.used != data.values.keys():
+        raise ValueError(&quot;Unexpected observations in the household, worker or spending tables&quot;)
+    return {key: float(value) for key, value in out.items()}
+</code></pre></details><details id="extension"><summary>src/extension.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Additional tables for the historical analysis and the separate interim update.
+
+Inputs retain the unit and reporting period of each source. A year-quarter is
+stored as YYYYMM with its closing month, as in the statistical tables. Changes
+are percentages, differences between two shares are percentage points.
+&quot;&quot;&quot;
+
+import csv
+import json
+from decimal import Decimal, localcontext
+from fractions import Fraction
+from pathlib import Path
+from statistics import mean
+
+from . import demand, trading
+
+
+INPUTS = (&quot;data/extension.csv&quot;, &quot;data/extension.json&quot;)
+COUNT = 858
+REFERENCES = {
+    &quot;quarterly&quot;: &quot;625-68003&quot;,
+    &quot;mix&quot;: &quot;625-68003 / 215-16010&quot;,
+    &quot;margin_mix&quot;: &quot;625-76101&quot;,
+    &quot;companies&quot;: &quot;625-76101 / 625-76102&quot;,
+    &quot;activity&quot;: &quot;625-68003 / 215-16010 / 225-27001&quot;,
+    &quot;baskets&quot;: &quot;E501-1&quot;,
+    &quot;purchasing&quot;: &quot;E501-1 / 130-06606&quot;,
+    &quot;budgets&quot;: &quot;140-09004 / 140-09005 / 140-09006&quot;,
+    &quot;spending&quot;: &quot;HES Tables 9–10, 7–8, 3.5–3.6 / E501-1&quot;,
+    &quot;history&quot;: &quot;AEHS reports 2015 and 2019 / 220-23025 / 220-23015 / E501-1&quot;,
+    &quot;peers&quot;: &quot;220-23025&quot;,
+    &quot;conditions&quot;: &quot;220-23015 / 220-23034 / 220-23025&quot;,
+    &quot;staffing&quot;: &quot;220-23004&quot;,
+    &quot;payroll&quot;: &quot;ASEA 2018 and 2021 reports, Table 1 / 625-76101&quot;,
+    &quot;labour&quot;: &quot;220-19024 / 210-06405 / 215-16003&quot;,
+    &quot;interim&quot;: &quot;625-68003 / 625-68004 / 215-16003 / Q3 2026 Tables 1–4&quot;,
+    &quot;monitor&quot;: &quot;130-06606 / E501-1 / 215-16003 / 210-06405 / 220-19024 / 310-31012&quot;,
+    &quot;imports&quot;: &quot;410-51031&quot;,
+    &quot;rent&quot;: &quot;RVD Table 3.2&quot;,
+    &quot;departures&quot;: &quot;LCQ9, 17 June 2020 / 650-80006&quot;,
+    &quot;overseas&quot;: &quot;310-31012&quot;,
+    &quot;travel_values&quot;: &quot;420-57001 / 420-57002&quot;,
+}
+GOV = &quot;© Government of the Hong Kong Special Administrative Region&quot;
+CREDITS = {
+    &quot;interim&quot;: f&quot;Census and Statistics Department website and Government release of 3 November 2026 · {GOV}&quot;,
+    &quot;rent&quot;: f&quot;Rating and Valuation Department, DATA.GOV.HK · {GOV}&quot;,
+    &quot;departures&quot;: f&quot;Security Bureau and Immigration Department, Census and Statistics Department website · {GOV}&quot;,
+}
+CREDITS = {key: f&quot;{credit} · Weida Feng, matched series and calculations&quot; for key, credit in CREDITS.items()}
+CPI_UNIT = &quot;Index (2019-10 to 2020-09 = 100)&quot;
+HKM = &quot;HK$ million&quot;
+PAY = &quot;50th percentile (HK$)&quot;
+RATE = &quot;Year-on-year % change&quot;
+FOOD = demand.FOOD
+RETAIL = &quot;ind_AEHS_6&quot;
+OCC = &quot;occ_new_9_5&quot;
+FORMATS = {name: item[0] for name, item in trading.FORMATS.items()} | {&quot;total&quot;: &quot;&quot;}
+
+
+def read_extra():
+    &quot;&quot;&quot;Validate the supplemental row count, credits and published statuses.&quot;&quot;&quot;
+    with Path(INPUTS[0]).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+        rows = list(csv.DictReader(source))
+    cards = json.loads(Path(INPUTS[1]).read_bytes())[&quot;sources&quot;]
+    if len(rows) != COUNT or {r[&quot;source_id&quot;] for r in rows} != cards.keys():
+        raise ValueError(&quot;Incomplete additional series or source notes&quot;)
+    flags = {&quot;&quot;: &quot;unmarked&quot;, &quot;r&quot;: &quot;revised&quot;, &quot;p&quot;: &quot;provisional&quot;, &quot;P&quot;: &quot;provisional&quot;}
+    for row in rows:
+        card = cards[row[&quot;source_id&quot;]]
+        if (not row[&quot;source_locator&quot;] or row[&quot;credit&quot;] != card[&quot;credit&quot;]
+                or flags.get(row[&quot;source_flag&quot;]) != row[&quot;revision_status&quot;]
+                or row[&quot;source_frequency&quot;] not in card[&quot;frequencies&quot;]):
+            raise ValueError(f&quot;Inconsistent source details in {row[&#x27;source_id&#x27;]}&quot;)
+    return rows
+
+
+def coordinate(source, period, statistic, unit, codes):
+    return source, str(period), statistic, unit, tuple(sorted(codes.items()))
+
+
+class Cells:
+    &quot;&quot;&quot;Read exact fractions by table, source period, measure, unit and dimensions.&quot;&quot;&quot;
+
+    def __init__(self, rows):
+        self.cells, self.used = {}, set()
+        for row in rows:
+            key = coordinate(row[&quot;source_id&quot;], row[&quot;source_period&quot;], row[&quot;statistic&quot;],
+                             row[&quot;unit&quot;], json.loads(row[&quot;dimension_codes&quot;]))
+            if key in self.cells:
+                raise ValueError(f&quot;Duplicate observation {key}&quot;)
+            self.cells[key] = Fraction(row[&quot;value&quot;])
+
+    def __call__(self, source, period, statistic, unit, **codes):
+        key = coordinate(source, period, statistic, unit, codes)
+        if key not in self.cells:
+            raise ValueError(f&quot;Missing observation {key}&quot;)
+        self.used.add(key)
+        return self.cells[key]
+
+    def price(self, period, section, basket=&quot;composite&quot;):
+        return self(&quot;cpi-e501&quot;, period, &quot;CPI&quot;, CPI_UNIT, basket=basket, section=section)
+
+
+def pct(first, last):
+    return 100 * (last / first - 1)
+
+
+def put(out, prefix, **metrics):
+    for name, value in metrics.items():
+        out[f&quot;{prefix}.{name}&quot;] = value
+
+
+def bridge(first, last):
+    &quot;&quot;&quot;Split a change in a weighted average using symmetric endpoint weights.
+
+    Rows are pairs of weights and levels. The weights must sum to one in
+    each period. This identity also applies to part-time and surplus shares.
+    &quot;&quot;&quot;
+    if first.keys() != last.keys() or any(sum(w for w, x in rows.values()) != 1 for rows in (first, last)):
+        raise ValueError(&quot;Incompatible partitions for the decomposition&quot;)
+    effects = {}
+    for g, (w0, x0) in first.items():
+        w1, x1 = last[g]
+        effects[g] = ((w1 + w0) * (x1 - x0) / 2, (x1 + x0) * (w1 - w0) / 2)
+    within, mix = map(sum, zip(*effects.values()))
+    start, end = (sum(w * x for w, x in rows.values()) for rows in (first, last))
+    if within + mix != end - start:
+        raise ValueError(&quot;Decomposition does not close&quot;)
+    return start, end, within, mix, effects
+
+
+def quarterly(data, out):
+    levels = {(y, q): data(&quot;625-68003&quot;, y * 100 + 3 * q, &quot;VOL_IDX_RR&quot;, &quot;Index&quot;, REST_GRP=&quot;&quot;)
+              for y in trading.YEARS for q in range(1, 5)}
+    for (y, q), level in levels.items():
+        key = f&quot;quarterly.{y}.q{q}&quot;
+        put(out, key, volume=level, index=100 * level / levels[2018, q])
+        if y &gt; 2015:
+            put(out, key, yoy=pct(levels[y - 1, q], level))
+
+
+def composition(data, out):
+    &quot;&quot;&quot;Keep nominal receipts per reporting unit separate from financial margins.&quot;&quot;&quot;
+    partition, published = {}, {}
+    for y in trading.YEARS:
+        units = {g: sum(data(&quot;215-16010&quot;, y, &quot;EST&quot;, &quot;No.&quot;, IND=&quot;ind_&quot; + code) for code in codes)
+                 for g, (_, codes) in trading.FORMATS.items()}
+        receipts = {g: data(&quot;625-68003&quot;, y, &quot;VAL_RR&quot;, HKM, REST_GRP=c) * 1_000_000 for g, c in FORMATS.items()}
+        total = sum(units.values())
+        partition[y] = {g: (n / total, receipts[g] / n) for g, n in units.items()}
+        published[y] = receipts[&quot;total&quot;] / total
+    stages = [(2018, 2019), (2019, 2022), (2022, 2023), (2023, 2025)]
+    parts = {}
+    for a, b in [*stages, (2018, 2025)]:
+        start, end, within, mix, effects = bridge(partition[a], partition[b])
+        key = f&quot;mix.{a}_{b}&quot;
+        actual = published[b] - published[a]
+        put(out, key, within=within, mix=mix, total=end-start, published=actual, residual=actual-(end-start))
+        for name, (w, m) in effects.items():
+            put(out, key + &quot;.&quot; + name, within=w, mix=m)
+        parts[a, b] = mix
+    total = out[&quot;mix.2018_2025.total&quot;]
+    put(out, &quot;mix&quot;, direct_share=100 * parts[2018, 2025] / total,
+        accumulated_share=100 * sum(parts[stage] for stage in stages) / total)
+    for y, groups in partition.items():
+        fixed = sum(partition[2018][g][0] * value for g, (_, value) in groups.items())
+        put(out, f&quot;mix.{y}&quot;, fixed_2018=fixed, published=published[y])
+
+    for y in range(2015, 2025):
+        codes = trading.FINANCIAL_GROUPS | {&quot;total&quot;: &quot;ind_ASW_56&quot;}
+        sales = {g: data(&quot;625-76101&quot;, y, &quot;TR&quot;, HKM, IND=code) for g, code in codes.items()}
+        margins = {g: 100 * data(&quot;625-76101&quot;, y, &quot;GS&quot;, HKM, IND=code) / sales[g] for g, code in codes.items()}
+        denominator = sum(sales[g] for g in trading.FINANCIAL_GROUPS)
+        partition[y] = {g: (sales[g] / denominator, margins[g]) for g in trading.FINANCIAL_GROUPS}
+        published[y] = margins[&quot;total&quot;]
+    for a, b in [(2018, 2024), (2018, 2019), (2019, 2022), (2022, 2023), (2023, 2024)]:
+        start, end, within, mix, effects = bridge(partition[a], partition[b])
+        key = f&quot;margin_mix.{a}_{b}&quot;
+        fixed = sum(partition[2018][g][0] * (partition[b][g][1] - partition[a][g][1]) for g in effects)
+        put(out, key, within=within, mix=mix, fixed_2018=fixed, total=end-start,
+            residual=published[b]-published[a]-(end-start))
+        for name, (w, m) in effects.items():
+            put(out, key + &quot;.&quot; + name, within=w, mix=m)
+
+
+def companies(data, out):
+    &quot;&quot;&quot;Read company counts and persons engaged in the same ASEA population.&quot;&quot;&quot;
+    codes = {&quot;food&quot;: &quot;ind_ASW_56&quot;, &quot;chinese&quot;: trading.FINANCIAL_GROUPS[&quot;chinese&quot;],
+             &quot;fast_food&quot;: trading.FINANCIAL_GROUPS[&quot;fast_food&quot;]}
+    bands = {&quot;all&quot;: &quot;&quot;, &quot;under10&quot;: &quot;&lt;10&quot;, &quot;10_49&quot;: &quot;10-49&quot;, &quot;50_99&quot;: &quot;50-99&quot;,
+             &quot;100_199&quot;: &quot;100-199&quot;, &quot;200_499&quot;: &quot;200-499&quot;, &quot;500plus&quot;: &quot;500_and_over&quot;}
+    for group, industry in codes.items():
+        for band, code in bands.items():
+            key = f&quot;companies.{group}.{band}&quot;
+            for y in (2018, 2024):
+                counts = {}
+                for name, stat in ((&quot;count&quot;, &quot;HC&quot;), (&quot;persons&quot;, &quot;PE_ASEA&quot;)):
+                    counts[name] = data(&quot;625-76102&quot;, y, stat, &quot;Number&quot;, IND=industry, PE_GRP=code)
+                    if not code and counts[name] != data(&quot;625-76101&quot;, y, stat, &quot;Number&quot;, IND=industry):
+                        raise ValueError(f&quot;Company controls disagree in {y}&quot;)
+                put(out, f&quot;{key}.{y}&quot;, **counts, average=counts[&quot;persons&quot;] / counts[&quot;count&quot;])
+            for metric in (&quot;count&quot;, &quot;persons&quot;, &quot;average&quot;):
+                a, b = (out[f&quot;{key}.{y}.{metric}&quot;] for y in (2018, 2024))
+                put(out, f&quot;{key}.{metric}&quot;, change=pct(a, b), difference=b-a)
+
+
+def household_prices(data, out):
+    for basket in (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;composite&quot;):
+        relative = {}
+        for y in (2018, 2025):
+            dining, general = (data.price(y, section, basket) for section in (&quot;1.1&quot;, &quot;0&quot;))
+            put(out, f&quot;baskets.{basket}.{y}&quot;, dining=dining, general=general)
+            relative[y] = dining / general
+        put(out, f&quot;baskets.{basket}&quot;, relative_index=100 * relative[2025] / relative[2018],
+            change=pct(relative[2018], relative[2025]))
+    for name, section in ((&quot;dining&quot;, &quot;1.1&quot;), (&quot;general&quot;, &quot;0&quot;)):
+        rate = data(&quot;cpi-e501&quot;, 2025, &quot;CPI&quot;, RATE, basket=&quot;composite&quot;, section=section)
+        put(out, &quot;baskets.&quot; + name, published_2025=rate)
+    price = {y: data.price(y, &quot;1.1&quot;) / data.price(y, &quot;0&quot;) for y in trading.YEARS}
+    income = {y: data(&quot;130-06606&quot;, y, &quot;MED_DH_INC&quot;, &quot;HK$&quot;, HHSIZE=&quot;&quot;) / data.price(y, &quot;0&quot;) for y in trading.YEARS}
+    out[&quot;baskets.relative_since_2020&quot;] = pct(price[2020], price[2025])
+    # The log of a ratio is the difference of the logs. Calculate the terms
+    # before rounding to avoid losing the identity in displayed percentages.
+    def log_points(ratio):
+        with localcontext() as context:
+            context.prec = 36
+            return (Decimal(ratio.numerator) / Decimal(ratio.denominator)).ln() * 100
+    for a, b in ((2015, 2018), (2018, 2019), (2019, 2022), (2022, 2023), (2023, 2025), (2018, 2025)):
+        p, i = log_points(price[b] / price[a]), log_points(income[a] / income[b])
+        put(out, f&quot;purchasing.{a}_{b}&quot;, prices=p, income=i, total=p+i, price_share=100*p/(p+i), income_share=100*i/(p+i))
+
+
+def budgets(data, out):
+    &quot;&quot;&quot;HES amounts in monthly HK$ and shares of the published budget.&quot;&quot;&quot;
+    housing = {&quot;all&quot;: &quot;&quot;, &quot;public&quot;: &quot;1&quot;, &quot;subsidised&quot;: &quot;2&quot;, &quot;private&quot;: &quot;3_temp&quot;}
+    for y, table in ((2014, &quot;140-09004&quot;), (2019, &quot;140-09005&quot;), (2024, &quot;140-09006&quot;)):
+        for group, code in housing.items():
+            if y == 2014 and code:
+                continue
+            total = data(table, y, &quot;AVG_HOUSE_EXPD&quot;, &quot;HK$&quot;, GROUP=&quot;&quot;, LQTYPE=code)
+            for item, section in ((&quot;dining&quot;, f&quot;{y}_1&quot;), (&quot;housing&quot;, &quot;S2&quot;)):
+                dims = dict(GROUP=section, LQTYPE=code)
+                amount = data(table, y, &quot;AVG_HOUSE_EXPD&quot;, &quot;HK$&quot;, **dims)
+                share = data(table, y, &quot;AVG_HOUSE_EXPD&quot;, &quot;%&quot;, **dims)
+                put(out, f&quot;budgets.{y}.{group}.{item}&quot;, amount=amount, share=share, total=total)
+    # This older classification stays outside the two-round expenditure bridge.
+    put(out, &quot;budgets.2014.all&quot;, households=data(&quot;HES-2014&quot;, &quot;2014/15&quot;, &quot;households&quot;, &quot;households&quot;, size=&quot;overall&quot;))
+
+
+def spending(data, out):
+    &quot;&quot;&quot;Use the same two survey windows and size pooling as the household module.&quot;&quot;&quot;
+    for size in (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6+&quot;, &quot;overall&quot;):
+        count = data(&quot;HES-2014&quot;, &quot;2014/15&quot;, &quot;households&quot;, &quot;households&quot;, size=size)
+        household = data(&quot;HES-2014&quot;, &quot;2014/15&quot;, &quot;dining_household&quot;, &quot;HK$ per household per month&quot;, size=size)
+        member = data(&quot;HES-2014&quot;, &quot;2014/15&quot;, &quot;dining_member&quot;, &quot;HK$ per member per month&quot;, size=size)
+        put(out, f&quot;spending.2014.{size}&quot;, count=count, household=household, member=member)
+    profiles, n, nominal = {}, {}, {}
+    for y, wave, sizes in ((2019, &quot;2019/20&quot;, (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6+&quot;)),
+                           (2024, &quot;2024/25&quot;, (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5+&quot;))):
+        counts = {s: data(&quot;HES&quot;, wave, &quot;households&quot;, &quot;households&quot;, size=s) for s in sizes}
+        amounts = {s: data(&quot;HES&quot;, wave, &quot;dining_household&quot;, &quot;HK$ per household per month&quot;, size=s) for s in sizes}
+        n[y] = data(&quot;HES&quot;, wave, &quot;households&quot;, &quot;households&quot;, size=&quot;overall&quot;)
+        months = [y*100 + m for m in (10, 11, 12)] + [(y+1)*100 + m for m in range(1, 10)]
+        prices = mean(data.price(m, &quot;1.1&quot;) for m in months)
+        members = {s: data(f&quot;HES-{y}&quot;, wave, &quot;dining_member&quot;, &quot;HK$ per member per month&quot;, size=s)
+                   for s in (*sizes, &quot;overall&quot;)}
+        put(out, f&quot;spending.{y}.overall&quot;, count=n[y], member=members[&quot;overall&quot;])
+        if y == 2019:
+            reference = prices
+            # Impute mean size for 6+ from the all-expenditure ratio.
+            # Pool spending over members separately from the household weights.
+            size6 = (data(&quot;HES-2019&quot;, wave, &quot;all_household&quot;, &quot;HK$ per household per month&quot;, size=&quot;6+&quot;)
+                     / data(&quot;HES-2019&quot;, wave, &quot;all_member&quot;, &quot;HK$ per member per month&quot;, size=&quot;6+&quot;))
+            persons = 5 * counts[&quot;5&quot;] + size6 * counts[&quot;6+&quot;]
+            members[&quot;5+&quot;] = sum(counts[s] * amounts[s] for s in (&quot;5&quot;, &quot;6+&quot;)) / persons
+            for size in (&quot;5&quot;, &quot;6+&quot;):
+                put(out, f&quot;spending.2019.{size}&quot;, member=members[size], household=amounts[size], count=counts[size])
+            amounts[&quot;5+&quot;] = sum(counts[s] * amounts[s] for s in (&quot;5&quot;, &quot;6+&quot;)) / (counts[&quot;5&quot;] + counts[&quot;6+&quot;])
+            counts[&quot;5+&quot;] = counts.pop(&quot;5&quot;) + counts.pop(&quot;6+&quot;)
+            mean_size = persons / counts[&quot;5+&quot;]
+        else:
+            mean_size = (data(&quot;HES-2024&quot;, wave, &quot;all_household&quot;, &quot;HK$ per household per month&quot;, size=&quot;5+&quot;)
+                         / data(&quot;HES-2024&quot;, wave, &quot;all_member&quot;, &quot;HK$ per member per month&quot;, size=&quot;5+&quot;))
+        out[f&quot;spending.{y}.5+.mean_size&quot;] = mean_size
+        profiles[y] = {s: (c / sum(counts.values()), amounts[s] * reference / prices) for s, c in counts.items()}
+        nominal[y] = sum(w * amounts[s] for s, (w, _) in profiles[y].items()) * n[y]
+        for s in counts:
+            put(out, f&quot;spending.{y}.{s}&quot;, count=counts[s], household=amounts[s], member=members[s],
+                real_member=members[s] * reference / prices)
+    first, last, within, mix, effects = bridge(profiles[2019], profiles[2024])
+    for s, (w, m) in effects.items():
+        put(out, &quot;spending.size.&quot; + s, within=w, composition=m)
+    put(out, &quot;spending.average&quot;, first=first, last=last, change=last-first, within=within, composition=mix,
+        within_share=100*within/(last-first), composition_share=100*mix/(last-first))
+    for y, profile in profiles.items():
+        out[f&quot;spending.{y}.fixed_change&quot;] = sum(
+            w * (profiles[2024][g][1] - profiles[2019][g][1]) for g, (w, _) in profile.items())
+    out[&quot;spending.aggregate.nominal_change&quot;] = nominal[2024] - nominal[2019]
+    change = last*n[2024] - first*n[2019]
+    count = (n[2024] - n[2019]) * (first + last) / 2
+    components = dict(count=count, within=within*mean(n.values()), composition=mix*mean(n.values()))
+    if sum(components.values()) != change:
+        raise ValueError(&quot;Aggregate expenditure bridge does not close&quot;)
+    put(out, &quot;spending.aggregate&quot;, first=first*n[2019], last=last*n[2024], change=change, **components)
+    for component, value in components.items():
+        out[f&quot;spending.aggregate.{component}_share&quot;] = 100 * value / change
+
+
+def pay_history(data, out):
+    &quot;&quot;&quot;Use May–June prices. Preserve the two distinct observations for 2018.&quot;&quot;&quot;
+    prices = {}
+    for y in trading.YEARS:
+        prices[y] = {name: mean(data.price(100*y + m, code) for m in (5, 6))
+                     for name, code in ((&quot;real&quot;, &quot;0&quot;), (&quot;dining&quot;, &quot;1.1&quot;))}
+        put(out, f&quot;history.prices.{y}&quot;, general=prices[y][&quot;real&quot;], dining=prices[y][&quot;dining&quot;])
+    for group, years in ((&quot;legacy&quot;, range(2015, 2019)), (&quot;expanded&quot;, range(2018, 2026))):
+        key = &quot;history.&quot; + group
+        for y in years:
+            if y == 2015:
+                hourly = data(&quot;AEHS-2015&quot;, y, &quot;HW&quot;, PAY, industry=&quot;restaurants&quot;)
+            elif group == &quot;expanded&quot; and y == 2018:
+                hourly = data(&quot;AEHS-2019&quot;, y, &quot;HW&quot;, PAY, industry=&quot;food_services&quot;)
+            else:
+                hourly = data(&quot;220-23025&quot;, y, &quot;HW&quot;, PAY, IND=FOOD, OCC=&quot;&quot;)
+            if group == &quot;expanded&quot; and y == 2018:
+                monthly = data(&quot;AEHS-2019&quot;, y, &quot;MW&quot;, PAY, industry=&quot;food_services&quot;)
+            else:
+                monthly = data(&quot;220-23015&quot;, y, &quot;MW&quot;, PAY, IND=FOOD, EMP_NATURE=&quot;&quot;)
+            put(out, f&quot;{key}.{y}&quot;, hourly=hourly, monthly=monthly,
+                real_monthly=monthly * prices[2015][&quot;real&quot;] / prices[y][&quot;real&quot;])
+            for name, deflator in prices[y].items():
+                out[f&quot;{key}.{y}.{name}&quot;] = hourly * prices[2015][name] / deflator
+        intervals = [(2015, 2018)] if group == &quot;legacy&quot; else [
+            (2018, 2019), (2018, 2025), (2019, 2025), (2019, 2022), (2022, 2023), (2023, 2025), (2024, 2025)]
+        for a, b in intervals:
+            for name in (&quot;hourly&quot;, &quot;real&quot;, &quot;dining&quot;, &quot;real_monthly&quot;):
+                out[f&quot;{key}.{a}_{b}.{name}&quot;] = pct(out[f&quot;{key}.{a}.{name}&quot;], out[f&quot;{key}.{b}.{name}&quot;])
+
+
+    # The joint comparison uses published six-decimal real wage levels.
+    # The core wage series keeps the ratios at full precision instead.
+    for y in (2020, 2021, 2023):
+        a, b = (round(out[f&quot;history.expanded.{t}.real&quot;], 6) for t in (y-1, y))
+        out[f&quot;history.expanded.{y}.level_based_change&quot;] = pct(a, b)
+    for y in (2019, 2025):
+        p10, p90 = (data(&quot;220-23025&quot;, y, &quot;HW&quot;, f&quot;{p}th percentile (HK$)&quot;, IND=FOOD, OCC=&quot;&quot;) for p in (10, 90))
+        out[f&quot;history.{y}.dispersion&quot;] = p90 / p10
+
+
+def compensation(data, out):
+    &quot;&quot;&quot;Decompose the matched ASEA annual compensation bill in HK$ million.&quot;&quot;&quot;
+    employees, bill, per_employee = {}, {}, {}
+    for y in (2018, 2021):
+        source = f&quot;ASEA-{y}&quot;
+        employees[y] = data(source, y, &quot;employees&quot;, &quot;Number&quot;, IND=&quot;ind_ASW_56&quot;)
+        bill[y] = data(source, y, &quot;COMP&quot;, HKM, IND=&quot;ind_ASW_56&quot;)
+        engaged = data(source, y, &quot;PE_ASEA&quot;, &quot;Number&quot;, IND=&quot;ind_ASW_56&quot;)
+        if (engaged != data(&quot;625-76101&quot;, y, &quot;PE_ASEA&quot;, &quot;Number&quot;, IND=&quot;ind_ASW_56&quot;)
+                or abs(bill[y] - data(&quot;625-76101&quot;, y, &quot;COMP&quot;, HKM, IND=&quot;ind_ASW_56&quot;)) &gt; Fraction(1, 2)
+                or employees[y] &gt; engaged):
+            raise ValueError(f&quot;ASEA employee comparison failed for {y}&quot;)
+        per_employee[y] = bill[y] / employees[y]
+        put(out, f&quot;payroll.{y}&quot;, employees=employees[y], bill=bill[y], persons_engaged=engaged,
+            per_employee=per_employee[y]*1_000_000)
+    headcount = mean(per_employee.values()) * (employees[2021] - employees[2018])
+    average = mean(employees.values()) * (per_employee[2021] - per_employee[2018])
+    if headcount + average != bill[2021] - bill[2018]:
+        raise ValueError(&quot;Compensation contributions do not reconcile&quot;)
+    put(out, &quot;payroll&quot;, headcount=headcount, average=average, change=headcount+average,
+        headcount_pct=pct(employees[2018], employees[2021]), average_pct=pct(per_employee[2018], per_employee[2021]))
+
+
+def pay_comparisons(data, out):
+    peer_codes = {&quot;retail&quot;: RETAIL, &quot;cleaning&quot;: &quot;ind_AEHS_14.3&quot;, &quot;security&quot;: &quot;ind_AEHS_14.2&quot;, &quot;all_industries&quot;: &quot;&quot;}
+    for y in demand.PAY_YEARS:
+        food = data(&quot;220-23025&quot;, y, &quot;HW&quot;, PAY, IND=FOOD, OCC=OCC)
+        for name, industry in peer_codes.items():
+            peer = data(&quot;220-23025&quot;, y, &quot;HW&quot;, PAY, IND=industry, OCC=OCC)
+            put(out, f&quot;peers.{y}.{name}&quot;, food=food, wage=peer, gap=pct(peer, food), difference=food-peer)
+    for group, industry in (demand.INDUSTRIES | {&quot;retail&quot;: RETAIL}).items():
+        for y in (2019, 2025):
+            if group == &quot;other&quot;:
+                continue
+            key = f&quot;conditions.{group}.{y}&quot;
+            pay = data(&quot;220-23025&quot;, y, &quot;HW&quot;, PAY, IND=industry, OCC=&quot;&quot;)
+            selected = data(&quot;220-23025&quot;, y, &quot;HW&quot;, PAY, IND=industry, OCC=OCC)
+            put(out, key, hourly=pay, occupation=selected, retail_gap=pct(out[f&quot;peers.{y}.retail.wage&quot;], selected))
+            for name, nature in ((&quot;all&quot;, &quot;&quot;), (&quot;full_time&quot;, &quot;1&quot;)):
+                args = dict(IND=industry, EMP_NATURE=nature)
+                monthly = data(&quot;220-23015&quot;, y, &quot;MW&quot;, PAY, **args)
+                hours = data(&quot;220-23034&quot;, y, &quot;WWH&quot;, &quot;50th percentile (Hours)&quot;, **args)
+                put(out, f&quot;{key}.{name}&quot;, monthly=monthly, hours=hours)
+
+
+def staffing(data, out):
+    &quot;&quot;&quot;Decompose the part-time percentage using counts in thousands.&quot;&quot;&quot;
+    profiles, sensitivity, sector = {}, {}, {}
+    for y in demand.PAY_YEARS:
+        groups = {}
+        for g, industry in demand.INDUSTRIES.items():
+            total, full, part = (data(&quot;220-23004&quot;, y, &quot;EE&quot;, &quot;Number (&#x27;000)&quot;, IND=industry, EMP_NATURE=code)
+                                 for code in (&quot;&quot;, &quot;1&quot;, &quot;2&quot;))
+            if abs(full+part-total) &gt; Fraction(3, 20):
+                raise ValueError(f&quot;Employment counts disagree in {y}, {g}&quot;)
+            put(out, f&quot;staffing.{g}.{y}&quot;, full=full, part=part, printed=total, printed_share=100*part/total)
+            if g == &quot;food&quot;:
+                sector[y] = full, part
+            else:
+                groups[g] = total, full + part, 100 * part / (full + part)
+        n = sum(row[1] for row in groups.values())
+        printed = sum(row[0] for row in groups.values())
+        profiles[y] = {g: (ft_pt / n, share) for g, (_, ft_pt, share) in groups.items()}
+        sensitivity[y] = {g: (count / printed, share) for g, (count, _, share) in groups.items()}
+    for a, b in ((2019, 2025), (2019, 2020), (2019, 2022), (2022, 2023), (2023, 2025), (2024, 2025)):
+        key = f&quot;staffing.{a}_{b}&quot;
+        put(out, key, full_time=sector[b][0]-sector[a][0], part_time=sector[b][1]-sector[a][1])
+        for partition, suffix in ((profiles, &quot;&quot;), (sensitivity, &quot;.printed&quot;)):
+            start, end, within, mix, effects = bridge(partition[a], partition[b])
+            put(out, key+suffix, start=start, end=end, within=within, between=mix, change=end-start)
+            if not suffix:
+                for name, (w, m) in effects.items():
+                    put(out, f&quot;{key}.{name}&quot;, within=w, between=m, start=partition[a][name][1],
+                        end=partition[b][name][1], start_weight=100*partition[a][name][0],
+                        end_weight=100*partition[b][name][0])
+
+
+def labour(data, out):
+    for y in trading.YEARS:
+        periods = [y*100 + k for k in (3, 6, 9, 12)]
+        for name, ind, previous in ((&quot;food&quot;, &quot;ind_56&quot;, &quot;4.2.2&quot;), (&quot;retail&quot;, &quot;ind_47&quot;, &quot;4.1&quot;)):
+            if name == &quot;retail&quot; and y not in (2019, 2025):
+                continue
+            engaged = mean(data(&quot;215-16003&quot;, p, &quot;PE&quot;, &quot;No.&quot;, IND=ind, SEX=&quot;&quot;) for p in periods)
+            vacancies = mean(data(&quot;215-16003&quot;, p, &quot;VAC&quot;, &quot;No.&quot;, IND=ind) for p in periods)
+            unemployment = data(&quot;210-06405&quot;, y, &quot;UR&quot;, &quot;(%)&quot;, PIND=previous)
+            put(out, f&quot;labour.{name}.{y}&quot;, engaged=engaged, vacancies=vacancies,
+                rate=100*vacancies/(vacancies+engaged), unemployment=unemployment)
+        out[f&quot;labour.food.{y}.payroll&quot;] = mean(
+            data(&quot;220-19024&quot;, p, &quot;RIPCP&quot;, &quot;Index&quot;, IND=&quot;ind_WAGE_payroll_56&quot;) for p in periods)
+    for y in trading.YEARS:
+        for field in (&quot;engaged&quot;, &quot;vacancies&quot;):
+            level = out[f&quot;labour.food.{y}.{field}&quot;]
+            out[f&quot;labour.food.{y}.{field}_index&quot;] = 100 * level / out[f&quot;labour.food.2018.{field}&quot;]
+    for name, years in ((&quot;2015&quot;, [2015]), *trading.BASES.items()):
+        for series in (&quot;engaged&quot;, &quot;vacancies&quot;, &quot;rate&quot;, &quot;payroll&quot;):
+            a = mean(out[f&quot;labour.food.{y}.{series}&quot;] for y in years)
+            b = out[f&quot;labour.food.2025.{series}&quot;]
+            out[f&quot;labour.food.vs_{name}.{series}&quot;] = b-a if series == &quot;rate&quot; else pct(a, b)
+
+
+def activity(data, out):
+    &quot;&quot;&quot;Restaurant trading per person and official value added per hour differ in scope.&quot;&quot;&quot;
+    for y in (2022, 2023):
+        pe = sum(data(&quot;215-16010&quot;, y, &quot;PE&quot;, &quot;No.&quot;, IND=&quot;ind_&quot; + code)
+                 for _, codes in trading.FORMATS.values() for code in codes)
+        volume = data(&quot;625-68003&quot;, y, &quot;VOL_IDX_RR&quot;, &quot;Index&quot;, REST_GRP=&quot;&quot;)
+        lpi = data(&quot;225-27001&quot;, y, &quot;LPI&quot;, &quot;Index&quot;, ECON_ACT=&quot;5&quot;)
+        put(out, f&quot;activity.{y}&quot;, persons=pe, per_person=volume/pe, productivity=lpi)
+    for metric in (&quot;per_person&quot;, &quot;productivity&quot;):
+        out[f&quot;activity.{metric}.change&quot;] = pct(out[f&quot;activity.2022.{metric}&quot;], out[f&quot;activity.2023.{metric}&quot;])
+    for y in (2023, 2025):
+        out[f&quot;rent.{y}&quot;] = mean(data(&quot;rvd-3.2m&quot;, y*100+m, &quot;rent_index&quot;, &quot;Index (1999 = 100)&quot;)
+                                for m in range(1, 13))
+        out[f&quot;imports.{y}&quot;] = data(&quot;410-51031&quot;, y, &quot;UVI_IM&quot;, &quot;Index&quot;, EUC=&quot;1&quot;)
+    for series in (&quot;rent&quot;, &quot;imports&quot;):
+        out[f&quot;{series}.change&quot;] = pct(out[f&quot;{series}.2023&quot;], out[f&quot;{series}.2025&quot;])
+
+
+def overseas(data, out):
+    &quot;&quot;&quot;Use only designated land and rail points for the Mainland subtotal.&quot;&quot;&quot;
+    common = (&quot;LWCP&quot;, &quot;LMCSLCP&quot;, &quot;ERLWKCP&quot;, &quot;LMCCP&quot;, &quot;MKTCP&quot;, &quot;SBCP&quot;)
+    for y, table, additional in ((2018, &quot;LCQ9&quot;, (&quot;HUNG_HOM&quot;, &quot;STKCP&quot;)), (2025, &quot;650-80006&quot;, (&quot;HYWBCP&quot;, &quot;STKCP&quot;))):
+        def count(code):
+            return data(table, y, &quot;HKPASS_DEP&quot;, &quot;Number&quot;, CONTROL_P=code)
+        mainland = sum(count(code) for code in common + additional)
+        put(out, f&quot;departures.{y}&quot;, all_points=count(&quot;&quot;), mainland_land_rail=mainland,
+            airport=count(&quot;AIRPORT&quot;), mixed_bridge=count(&quot;HKZMBCP&quot;))
+    for y in (2018, 2024):
+        total = data(&quot;420-57001&quot;, y, &quot;MS&quot;, HKM, EBOPS=&quot;4&quot;)
+        mainland = data(&quot;420-57002&quot;, y, &quot;MS&quot;, HKM, EBOPS=&quot;4&quot;, PARTNER=&quot;PCN&quot;)
+        put(out, f&quot;travel_values.{y}&quot;, mainland=mainland, elsewhere=total-mainland, total=total)
+    for region in (&quot;mainland&quot;, &quot;elsewhere&quot;, &quot;total&quot;):
+        a, b = (out[f&quot;travel_values.{y}.{region}&quot;] for y in (2018, 2024))
+        put(out, &quot;travel_values.&quot; + region, difference=b-a, change=pct(a, b))
+    for y in (2015, 2018, 2019, 2023, 2024, 2025):
+        out[f&quot;overseas.{y}.level&quot;] = data(&quot;310-31012&quot;, y, &quot;CON&quot;, HKM, GDP_COMPONENT=&quot;REA&quot;)
+    out[&quot;overseas.2015_2018.change&quot;] = pct(out[&quot;overseas.2015.level&quot;], out[&quot;overseas.2018.level&quot;])
+    for y in (2018, 2019, 2023, 2024):
+        out[f&quot;overseas.{y}.change&quot;] = pct(out[f&quot;overseas.{y}.level&quot;], out[&quot;overseas.2025.level&quot;])
+
+
+def interim(data, out):
+    &quot;&quot;&quot;Compare original QSR levels with like windows, retaining reported rates.&quot;&quot;&quot;
+    windows = {&quot;q4_2025&quot;: 202512, &quot;q1&quot;: 202603, &quot;q2&quot;: 202606, &quot;q3&quot;: 202609}
+    breadth = dict.fromkeys((*windows, &quot;ytd&quot;), 0)
+    for group, code in FORMATS.items():
+        def quarter(period, unit=&quot;Index&quot;):
+            return data(&quot;625-68003&quot;, period, &quot;VOL_IDX_RR&quot;, unit, REST_GRP=code)
+
+        def press(stat, unit):
+            return data(&quot;QSR-2026&quot;, &quot;2026Q1-Q3&quot;, stat, unit, REST_GRP=code)
+
+        key = &quot;interim.&quot; + group
+        for window, period in windows.items():
+            current, prior = quarter(period), quarter(period-100)
+            # Q4 is calculated from the earlier printed levels. For Q1–Q3
+            # the November release supplies its own year-on-year rates.
+            rate = pct(prior, current) if period == 202512 else quarter(period, RATE)
+            put(out, f&quot;{key}.{window}&quot;, level=current, prior=prior, growth=rate)
+            if group != &quot;total&quot; and rate &gt; 0:
+                breadth[window] += 1
+        out[f&quot;{key}.q4_2025.published&quot;] = quarter(202512, RATE)
+        ytd = press(&quot;VOL_IDX_RR&quot;, &quot;Index&quot;)
+        rate = press(&quot;VOL_IDX_RR&quot;, RATE)
+        means = {y: mean(quarter(100*y + k) for k in (3, 6, 9)) for y in (2017, 2018, 2019, 2025, 2026)}
+        if abs(means[2026] - ytd) &gt; Fraction(1, 10):
+            raise ValueError(f&quot;Quarterly and nine-month volume disagree for {group}&quot;)
+        put(out, key + &quot;.ytd&quot;, level=ytd, prior=means[2025], growth=rate,
+            vs_2018=pct(means[2018], ytd), vs_2019=pct(means[2019], ytd),
+            vs_2017avg=pct(mean((means[2017], means[2018])), ytd))
+        nominal = press(&quot;VAL_RR&quot;, HKM)
+        nominal_yoy = press(&quot;VAL_IDX_RR&quot;, RATE)
+        prior = sum(data(&quot;625-68003&quot;, p, &quot;VAL_RR&quot;, HKM, REST_GRP=code) for p in (202503, 202506, 202509))
+        put(out, key + &quot;.ytd&quot;, nominal=nominal, nominal_growth=nominal_yoy, prior_nominal=prior)
+        if group != &quot;total&quot; and rate &gt; 0:
+            breadth[&quot;ytd&quot;] += 1
+        if group in (&quot;chinese&quot;, &quot;total&quot;, &quot;non_chinese&quot;, &quot;fast_food&quot;):
+            def month(period, unit=&quot;Index&quot;):
+                return data(&quot;625-68004&quot;, period, &quot;VOL_IDX_RR&quot;, unit, REST_GRP=code)
+            before, after = (mean(month(100*y+m) for m in (7, 8)) for y in (2025, 2026))
+            put(out, key + &quot;.jul_aug&quot;, prior=before, level=after, growth=pct(before, after))
+            put(out, key + &quot;.sep&quot;, prior=month(202509), level=month(202609), growth=month(202609, RATE))
+    put(out, &quot;interim.breadth&quot;, **breadth)
+    out[&quot;interim.total.q3.seasonal&quot;] = data(&quot;QSR-2026&quot;, &quot;2026Q3&quot;, &quot;VOL_IDX_RR&quot;, &quot;Seasonally adjusted % change&quot;,
+                                               REST_GRP=&quot;&quot;)
+    # The coverage weight excludes the published industry aggregate.
+    values = {g: out[f&quot;interim.{g}.ytd.prior_nominal&quot;] for g in trading.FORMATS}
+    growing = sum(v for g, v in values.items() if out[f&quot;interim.{g}.ytd.growth&quot;] &gt; 0)
+    out[&quot;interim.breadth.nominal_share&quot;] = 100 * growing / sum(values.values())
+
+    for y in (2017, 2018, 2019, 2025, 2026):
+        periods = (y*100+3, y*100+6)
+        stock = mean(data(&quot;215-16003&quot;, p, &quot;EST&quot;, &quot;No.&quot;, IND=&quot;ind_56&quot;) for p in periods)
+        volume = mean(data(&quot;625-68003&quot;, p, &quot;VOL_IDX_RR&quot;, &quot;Index&quot;, REST_GRP=&quot;&quot;) for p in periods)
+        put(out, f&quot;interim.h1.{y}&quot;, stock=stock, volume=volume, per_unit=100*volume/stock)
+    for metric in (&quot;stock&quot;, &quot;volume&quot;, &quot;per_unit&quot;):
+        for name, years in (trading.BASES | {&quot;2025&quot;: (2025,)}).items():
+            base = mean(out[f&quot;interim.h1.{y}.{metric}&quot;] for y in years)
+            out[f&quot;interim.h1.{metric}.vs_{name}&quot;] = pct(base, out[f&quot;interim.h1.2026.{metric}&quot;])
+
+
+def monitoring(data, out):
+    &quot;&quot;&quot;Preserve separate reference windows for each interim indicator.&quot;&quot;&quot;
+    for y in (2025, 2026):
+        price, general = (mean(data.price(y*100+m, section) for m in (7, 8, 9)) for section in (&quot;1.1&quot;, &quot;0&quot;))
+        income = data(&quot;130-06606&quot;, y*100 + 9, &quot;MED_DH_INC&quot;, &quot;HK$&quot;, HHSIZE=&quot;&quot;)
+        put(out, f&quot;monitor.q3.{y}&quot;, dining=price, general=general, income=income, real_income=income/general,
+            affordability=price/income)
+        engaged = data(&quot;215-16003&quot;, y*100+6, &quot;PE&quot;, &quot;No.&quot;, IND=&quot;ind_56&quot;, SEX=&quot;&quot;)
+        vacancies = data(&quot;215-16003&quot;, y*100+6, &quot;VAC&quot;, &quot;No.&quot;, IND=&quot;ind_56&quot;)
+        put(out, f&quot;monitor.june.{y}&quot;, engaged=engaged, vacancies=vacancies, rate=100*vacancies/(engaged+vacancies))
+        unemployment = data(&quot;210-06405&quot;, y*100+10, &quot;UR&quot;, &quot;(%)&quot;, PIND=&quot;4.2.2&quot;)
+        count = data(&quot;210-06405&quot;, y*100+10, &quot;UE&quot;, &quot;No. (&#x27;000)&quot;, PIND=&quot;4.2.2&quot;)
+        put(out, f&quot;monitor.aug_oct.{y}&quot;, unemployment=unemployment, thousands=count)
+    for period, fields in ((&quot;q3&quot;, (&quot;dining&quot;, &quot;general&quot;, &quot;income&quot;, &quot;real_income&quot;, &quot;affordability&quot;)),
+                           (&quot;june&quot;, (&quot;engaged&quot;, &quot;vacancies&quot;, &quot;rate&quot;)), (&quot;aug_oct&quot;, (&quot;unemployment&quot;, &quot;thousands&quot;))):
+        for name in fields:
+            a, b = (out[f&quot;monitor.{period}.{y}.{name}&quot;] for y in (2025, 2026))
+            out[f&quot;monitor.{period}.{name}&quot;] = b-a if name in (&quot;unemployment&quot;, &quot;rate&quot;) else pct(a, b)
+    out[&quot;monitor.q2.payroll&quot;] = data(&quot;220-19024&quot;, 202606, &quot;RIPCP&quot;, RATE, IND=&quot;ind_WAGE_payroll_56&quot;)
+    for name, component in ((&quot;domestic&quot;, &quot;CXDM&quot;), (&quot;abroad&quot;, &quot;REA&quot;)):
+        out[f&quot;monitor.q3.{name}&quot;] = data(&quot;310-31012&quot;, 202609, &quot;CON&quot;, RATE, GDP_COMPONENT=component)
+
+
+def metrics(data):
+    out = {}
+    for section in (quarterly, composition, companies, household_prices, budgets, spending,
+                    pay_history, compensation, pay_comparisons, staffing, labour, activity, overseas, interim, monitoring):
+        section(data, out)
+    return {name: float(value) for name, value in out.items()}
+
+
+def evaluate(core, extra):
+    &quot;&quot;&quot;Keep the core sample fixed and reject unused supplemental inputs.&quot;&quot;&quot;
+    if len(core) != 966 or len(extra) != COUNT:
+        raise ValueError(&quot;Unexpected input count&quot;)
+    data = Cells(core + extra)
+    result = metrics(data)
+    if set(data.cells) - data.used - set(Cells(core).cells):
+        raise ValueError(&quot;Supplement contains unused rows&quot;)
+    return result
+
+
+def calculate(rows):
+    return evaluate(rows, read_extra())
+</code></pre></details><details id="figure_values"><summary>src/figure_values.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Convert the analytical series to the units and coordinates of the report figures.&quot;&quot;&quot;
+import csv
+import io
+
+from . import extension as e, demand, trading
+
+
+def calculate(core, v):
+    &quot;&quot;&quot;Keep the published rounding sequence for the E03 leads and E23 pay changes.&quot;&quot;&quot;
+    data = e.Cells(core + e.read_extra())
+    def price(y, section, basket=&#x27;composite&#x27;):
+        return float(data.price(y, section, basket))
+    known = {}
+    for y in range(2015, 2026):
+        for q in range(1, 5):
+            for tail, variable in ((&#x27;&#x27;, &#x27;index&#x27;), (&#x27;-year-on-year&#x27;, &#x27;yoy&#x27;)):
+                if variable == &#x27;yoy&#x27; and y == 2015:
+                    continue
+                known[f&#x27;E02-{y}-Q{q}{tail}&#x27;] = v[f&#x27;quarterly.{y}.q{q}.{variable}&#x27;]
+        for name, section in ((&#x27;general&#x27;, &#x27;0&#x27;), (&#x27;dining&#x27;, &#x27;1.1&#x27;)):
+            known[f&#x27;E10-{y}-{name}_price_index&#x27;] = v[f&#x27;affordability.{name}.{y}.index&#x27;]
+            known[f&#x27;E10-{y}-{name}_cpi_published&#x27;] = price(y, section)
+            known[f&#x27;E10-{name}-annual-rate&#x27;] = v[f&#x27;baskets.{name}.published_2025&#x27;]
+            known[f&#x27;E10-{name}-change&#x27;] = v[f&#x27;affordability.{name}.change&#x27;]
+        for display, key in [(&#x27;dining_to_income&#x27;, &#x27;pooled&#x27;), (&#x27;relative_dining_price&#x27;, &#x27;relative_price&#x27;), (&#x27;real_income&#x27;, &#x27;real_income&#x27;)]:
+            known[f&#x27;E11-{y}-{display}_index&#x27;] = v[f&#x27;affordability.{key}.{y}.index&#x27;]
+        known[f&#x27;E11-{y}-median_monthly_household_income_hkd&#x27;] = v[f&#x27;affordability.pooled.{y}.income&#x27;]
+        for group in (&#x27;legacy&#x27;, &#x27;expanded&#x27;):
+            if f&#x27;history.{group}.{y}.real&#x27; in v:
+                known[f&#x27;E23-{group}_hourly-{y}&#x27;] = v[f&#x27;history.{group}.{y}.real&#x27;]
+                known[f&#x27;E23-{group}_hourly-{y}-nominal&#x27;] = v[f&#x27;history.{group}.{y}.hourly&#x27;]
+        known[f&#x27;E23-affordability-{y}&#x27;] = v[f&#x27;affordability.pooled.{y}.index&#x27;]
+        known[f&#x27;E23-margin-{y}&#x27;] = v[f&#x27;accounts.total.{y}.margin&#x27;]
+        known[f&#x27;E23-all-items-cpi-{y}&#x27;] = v[f&#x27;history.prices.{y}.general&#x27;]
+        known[f&#x27;E23-dining_cpi_published-{y}&#x27;] = price(y, &#x27;1.1&#x27;)
+        known[f&#x27;E23-median_monthly_household_income_hkd-{y}&#x27;] = v[f&#x27;affordability.pooled.{y}.income&#x27;]
+        for m in (&#x27;receipts&#x27;, &#x27;surplus&#x27;):
+            known[f&#x27;E23-margin-{y}-{m}_hkd_million&#x27;] = v[f&#x27;accounts.total.{y}.{m}&#x27;]
+        for name, key in [(&#x27;persons_engaged&#x27;, &#x27;engaged&#x27;), (&#x27;vacancies&#x27;, &#x27;vacancies&#x27;)]:
+            known[f&#x27;E23-{name}-{y}&#x27;] = v[f&#x27;labour.food.{y}.{key}_index&#x27;]
+            known[f&#x27;E23-{name}-{y}-level&#x27;] = v[f&#x27;labour.food.{y}.{key}&#x27;]
+    for b in (2020, 2021, 2023):
+        for m in (&#x27;affordability&#x27;, &#x27;expanded_hourly&#x27;, &#x27;margin&#x27;, &#x27;persons_engaged&#x27;, &#x27;vacancies&#x27;):
+            x, y = [known[f&#x27;E23-{m}-{i}&#x27;] for i in (b - 1, b)]
+            known[f&#x27;E23-change-{b - 1}-{b}-{m}&#x27;] = y - x if m == &#x27;margin&#x27; else (y / x - 1) * 100
+    known.update({&#x27;N01-level&#x27;: v[&#x27;quarterly.2023.q1.index&#x27;], &#x27;E10-2020-sensitivity&#x27;: v[&#x27;baskets.relative_since_2020&#x27;], &#x27;E10-cumulative-gap&#x27;: v[&#x27;affordability.dining.change&#x27;] - v[&#x27;affordability.general.change&#x27;], &#x27;E10-relative-change&#x27;: v[&#x27;affordability.relative_price.change&#x27;]})
+    for c in &#x27;ABC&#x27;:
+        known[&#x27;E10-basket-&#x27; + c] = v[f&#x27;baskets.{c}.change&#x27;]
+        for y in (2018, 2025):
+            known[f&#x27;E10-CPI-{c}-{y}-relative_dining_price_index_2018&#x27;] = 100 if y == 2018 else v[f&#x27;baskets.{c}.relative_index&#x27;]
+            for n, s in [(&#x27;all_items&#x27;, &#x27;0&#x27;), (&#x27;dining&#x27;, &#x27;1.1&#x27;)]:
+                known[f&#x27;E10-CPI-{c}-{y}-{n}_cpi_published&#x27;] = price(y, s, c)
+    for name, key in [(&#x27;relative&#x27;, &#x27;relative_price&#x27;), (&#x27;income&#x27;, &#x27;real_income&#x27;), (&#x27;proxy&#x27;, &#x27;pooled&#x27;)]:
+        known[f&#x27;E11-{name}-change&#x27;] = v[f&#x27;affordability.{key}.change&#x27;]
+    for n, k in [(&#x27;relative_price_contribution_log_points&#x27;, &#x27;prices&#x27;), (&#x27;real_income_contribution_log_points&#x27;, &#x27;income&#x27;), (&#x27;dining_to_income_log_points&#x27;, &#x27;total&#x27;), (&#x27;prices-share&#x27;, &#x27;price_share&#x27;), (&#x27;income-share&#x27;, &#x27;income_share&#x27;)]:
+        known[&#x27;E11-N02-&#x27; + n] = v[&#x27;purchasing.2018_2025.&#x27; + k]
+    for a, b in [(2018, 2025), (2018, 2019), (2019, 2022), (2022, 2023), (2023, 2025)]:
+        for name, key in [(&#x27;within&#x27;, &#x27;within&#x27;), (&#x27;mix&#x27;, &#x27;mix&#x27;), (&#x27;type-sum&#x27;, &#x27;total&#x27;), (&#x27;published&#x27;, &#x27;published&#x27;), (&#x27;residual&#x27;, &#x27;residual&#x27;)]:
+            known[&#x27;E05-&#x27; + (&#x27;&#x27; if (a, b) == (2018, 2025) else f&#x27;{a}-{b}-&#x27;) + name] = v[f&#x27;mix.{a}_{b}.{key}&#x27;]
+    for s in [&#x27;direct&#x27;, &#x27;accumulated&#x27;]:
+        known[f&#x27;E05-{s}-share&#x27;] = v[f&#x27;mix.{s}_share&#x27;]
+    for y in range(2019, 2026):
+        for peer in (&#x27;retail&#x27;, &#x27;cleaning&#x27;, &#x27;security&#x27;, &#x27;all_industries&#x27;):
+            for n, k in [(&#x27;&#x27;, &#x27;gap&#x27;), (&#x27;-peer_hourly_hkd&#x27;, &#x27;wage&#x27;), (&#x27;-food_hourly_hkd&#x27;, &#x27;food&#x27;)]:
+                known[f&#x27;E14-{y}-{peer}{n}&#x27;] = v[f&#x27;peers.{y}.{peer}.{k}&#x27;]
+    for a, b in ((2019, 2025), (2022, 2023)):
+        for g in (&#x27;&#x27;, &#x27;tea_cafes&#x27;, &#x27;chinese&#x27;, &#x27;non_chinese&#x27;, &#x27;fast_food&#x27;, &#x27;other&#x27;):
+            prefix = f&#x27;E17-{a}–{b}-&#x27; + (g + &#x27;-&#x27; if g else &#x27;&#x27;)
+            key = f&#x27;staffing.{a}_{b}.&#x27; + (g + &#x27;.&#x27; if g else &#x27;&#x27;)
+            fields = {&#x27;start_weight_pct&#x27;: &#x27;start_weight&#x27;, &#x27;end_weight_pct&#x27;: &#x27;end_weight&#x27;, &#x27;start_part_time_share_pct&#x27;: &#x27;start&#x27;, &#x27;end_part_time_share_pct&#x27;: &#x27;end&#x27;} if g else {&#x27;start_share_pct&#x27;: &#x27;start&#x27;, &#x27;end_share_pct&#x27;: &#x27;end&#x27;, &#x27;full_time&#x27;: &#x27;full_time&#x27;, &#x27;part_time&#x27;: &#x27;part_time&#x27;, &#x27;change_pp&#x27;: &#x27;change&#x27;}
+            fields.update(within_format_pp=&#x27;within&#x27;, between_format_pp=&#x27;between&#x27;)
+            for n, k in fields.items():
+                known[prefix + n] = v[key + k]
+            if not g:
+                known[prefix + &#x27;residual_pp&#x27;] = v[key + &#x27;change&#x27;] - v[key + &#x27;within&#x27;] - v[key + &#x27;between&#x27;]
+    for y, label in ((2019, &#x27;2019-20&#x27;), (2024, &#x27;2024-25&#x27;)):
+        known[&#x27;E20-&#x27; + label + &#x27;-count&#x27;] = v[f&#x27;spending.{y}.overall.count&#x27;]
+        known[&#x27;E20-&#x27; + label + &#x27;-fixed&#x27;] = v[f&#x27;spending.{y}.fixed_change&#x27;]
+    known[&#x27;E20-nominal&#x27;] = v[&#x27;spending.aggregate.nominal_change&#x27;]
+    for mode in (&#x27;average&#x27;, &#x27;aggregate&#x27;):
+        for n, k in [(&#x27;start&#x27;, &#x27;first&#x27;), (&#x27;end&#x27;, &#x27;last&#x27;), (&#x27;change&#x27;, &#x27;change&#x27;), (&#x27;composition&#x27;, &#x27;composition&#x27;), (&#x27;within_size&#x27;, &#x27;within&#x27;), (&#x27;household_count&#x27;, &#x27;count&#x27;)]:
+            for suffix in (&#x27;&#x27;, &#x27;_share&#x27;):
+                key = f&#x27;spending.{mode}.{k}&#x27; + suffix
+                if key in v:
+                    known[f&#x27;E20-{mode}-{n}&#x27; + suffix.replace(&#x27;_&#x27;, &#x27;-&#x27;)] = v[key]
+        components = [v[f&#x27;spending.{mode}.{k}&#x27;] for k in [&#x27;within&#x27;, &#x27;composition&#x27;] + ([&#x27;count&#x27;] if mode == &#x27;aggregate&#x27; else [])]
+        known[f&#x27;E20-{mode}-residual&#x27;] = v[f&#x27;spending.{mode}.change&#x27;] - sum(components)
+    known[&#x27;E20-display-difference&#x27;] = sum((round(c / 1000000.0, 2) for c in components)) - round(v[&#x27;spending.aggregate.change&#x27;] / 1000000.0, 2)
+    for n, k in [(&#x27;ytd&#x27;, &#x27;ytd.growth&#x27;), (&#x27;year-on-year&#x27;, &#x27;q3.growth&#x27;), (&#x27;2018&#x27;, &#x27;ytd.vs_2018&#x27;), (&#x27;2017-2018&#x27;, &#x27;ytd.vs_2017avg&#x27;), (&#x27;2019&#x27;, &#x27;ytd.vs_2019&#x27;), (&#x27;seasonal&#x27;, &#x27;q3.seasonal&#x27;)]:
+        known[&#x27;E24-&#x27; + n] = v[&#x27;interim.total.&#x27; + k]
+        if n == &#x27;seasonal&#x27;:
+            continue
+        x = v[&#x27;interim.total.&#x27; + k.split(&#x27;.&#x27;)[0] + &#x27;.level&#x27;]
+        known[&#x27;E24-&#x27; + n + &#x27;-current_value&#x27;] = x
+        known[&#x27;E24-&#x27; + n + &#x27;-reference_value&#x27;] = x / (1 + known[&#x27;E24-&#x27; + n] / 100) if n[0] == &#x27;2&#x27; else v[&#x27;interim.total.&#x27; + k.split(&#x27;.&#x27;)[0] + &#x27;.prior&#x27;]
+    for n, k in [(&#x27;2025-q4&#x27;, &#x27;q4_2025&#x27;), (&#x27;2026-q1&#x27;, &#x27;q1&#x27;), (&#x27;2026-q2&#x27;, &#x27;q2&#x27;), (&#x27;2026-q3&#x27;, &#x27;q3&#x27;), (&#x27;2026-ytd&#x27;, &#x27;ytd&#x27;), (&#x27;N06-july-august&#x27;, &#x27;jul_aug&#x27;), (&#x27;N06-september&#x27;, &#x27;sep&#x27;)]:
+        if not n.startswith(&#x27;N06&#x27;):
+            known[&#x27;E25-breadth-&#x27; + n] = v[&#x27;interim.breadth.&#x27; + k]
+        for g in e.FORMATS:
+            if n.startswith(&#x27;N06&#x27;) and g != &#x27;chinese&#x27;:
+                continue
+            for a, b in [(&#x27;&#x27;, &#x27;growth&#x27;), (&#x27;-current_value&#x27;, &#x27;level&#x27;), (&#x27;-reference_value&#x27;, &#x27;prior&#x27;)]:
+                known[&#x27;E25-&#x27; + n + (&#x27;&#x27; if n.startswith(&#x27;N06&#x27;) else &#x27;-&#x27; + g) + a] = v[f&#x27;interim.{g}.{k}.{b}&#x27;]
+    for b in (2020, 2021, 2023):
+        known[f&#x27;E23-change-{b - 1}-{b}-expanded_hourly&#x27;] = v[f&#x27;history.expanded.{b}.level_based_change&#x27;]
+    for g in e.FORMATS:
+        known[&#x27;E25-2025-q4-&#x27; + g + &#x27;-published-rate&#x27;] = v[f&#x27;interim.{g}.q4_2025.published&#x27;]
+    from statistics import mean
+    for y in trading.YEARS:
+        for label, z in [(&#x27;nominal_receipts&#x27;, &#x27;nominal&#x27;), (&#x27;real_receipts&#x27;, &#x27;volume&#x27;), (&#x27;establishment_count&#x27;, &#x27;units&#x27;), (&#x27;real_receipts_per_establishment&#x27;, &#x27;per_unit&#x27;)]:
+            known[f&#x27;E01-{y}-{label}&#x27;] = v[f&#x27;trade.total.{y}.{z}_index&#x27;]
+        for g in e.FORMATS:
+            level = v[f&#x27;trade.{g}.{y}.per_unit_index&#x27;]
+            known[f&#x27;E03-{y}-{g}&#x27;] = level
+            known[f&#x27;E03-{y}-{g}-gap&#x27;] = round(level, 6) - round(v[f&#x27;trade.total.{y}.per_unit_index&#x27;], 6)
+            for n, m in [(&#x27;receipts&#x27;, &#x27;volume&#x27;), (&#x27;stock&#x27;, &#x27;units&#x27;), (&#x27;per-unit&#x27;, &#x27;per_unit&#x27;)]:
+                known[f&#x27;E04-{g}-{n}&#x27;] = v[f&#x27;trade.{g}.2023_2025.{m}_pct&#x27;]
+        known[f&#x27;E03-{y}-gap&#x27;] = known[f&#x27;E03-{y}-fast_food-gap&#x27;]
+        if y == 2025:
+            known[&#x27;E03-lead-share&#x27;] = 100 * known[&#x27;E03-2019-fast_food-gap&#x27;] / known[&#x27;E03-2025-fast_food-gap&#x27;]
+        for n, m in [(&#x27;compensation&#x27;, &#x27;compensation&#x27;), (&#x27;goods_sold&#x27;, &#x27;goods&#x27;), (&#x27;operating_expenses&#x27;, &#x27;opex&#x27;), (&#x27;surplus&#x27;, &#x27;surplus&#x27;), (&#x27;surplus_identity_residual&#x27;, &#x27;residual&#x27;), (&#x27;receipts&#x27;, &#x27;receipts&#x27;)]:
+            amount = v[f&#x27;accounts.total.{y}.{m}&#x27;]
+            known[f&#x27;E06-{y}-{n}-amount&#x27;] = amount
+            known[f&#x27;E06-{y}-{n}&#x27;] = 100 * amount / v[f&#x27;accounts.total.{y}.receipts&#x27;]
+        known[f&#x27;E06-{y}-unallocated&#x27;] = -known[f&#x27;E06-{y}-surplus_identity_residual&#x27;]
+        for m, key, stat, dims in [(&#x27;persons_engaged&#x27;, &#x27;engaged&#x27;, &#x27;PE&#x27;, {&#x27;SEX&#x27;: &#x27;&#x27;}), (&#x27;vacancies&#x27;, &#x27;vacancies&#x27;, &#x27;VAC&#x27;, {})]:
+            known[f&#x27;E16-{y}-{m}&#x27;] = v[f&#x27;labour.food.{y}.{key}_index&#x27;]
+            known[f&#x27;E16-{y}-{m}-stock&#x27;] = v[f&#x27;jobs.{y}.{key}&#x27;]
+            known[f&#x27;E16-{m}-change&#x27;] = v[f&#x27;jobs.{key}.change&#x27;]
+            for q in range(1, 5):
+                known[f&#x27;E16-{y}-Q{q}-{m}&#x27;] = float(data(&#x27;215-16003&#x27;, y * 100 + 3 * q, stat, &#x27;No.&#x27;, IND=&#x27;ind_56&#x27;, **dims))
+        known[f&#x27;E21-budget-{y}&#x27;] = v[f&#x27;abroad.{y}.share&#x27;]
+        for n, g in ((&#x27;abroad&#x27;, &#x27;REA&#x27;), (&#x27;pce&#x27;, &#x27;PCE&#x27;)):
+            known[f&#x27;E21-nominal_{n}-{y}&#x27;] = float(data(&#x27;310-31011&#x27;, y, &#x27;CUR&#x27;, e.HKM, GDP_COMPONENT=g))
+    known[&#x27;E06-margin-change&#x27;] = v[&#x27;accounts.total.2025.margin&#x27;] - v[&#x27;accounts.total.2018.margin&#x27;]
+    known[&#x27;E16-vacancies-2019-change&#x27;] = known[&#x27;E16-2019-vacancies&#x27;] - 100
+    for a, b in ((2018, 2019), (2022, 2023)):
+        for n, k in [(&#x27;base_surplus&#x27;, &#x27;opening&#x27;), (&#x27;receipts_change&#x27;, &#x27;receipts&#x27;), (&#x27;compensation_contribution&#x27;, &#x27;compensation&#x27;), (&#x27;goods_sold_contribution&#x27;, &#x27;goods&#x27;), (&#x27;opex_contribution&#x27;, &#x27;opex&#x27;), (&#x27;identity_residual_change&#x27;, &#x27;residual&#x27;), (&#x27;end_surplus&#x27;, &#x27;closing&#x27;), (&#x27;surplus_change&#x27;, &#x27;surplus_change&#x27;)]:
+            known[f&#x27;E07-{a}-{b}-{n}_hkd_million&#x27;] = v[f&#x27;bridge.total.{a}_{b}.{k}&#x27;]
+    for name, years in trading.BASES.items():
+        label = &#x27;2017-2018&#x27; if name == &#x27;2017avg&#x27; else name
+        prefix = &#x27;E08-&#x27; + label + &#x27;-&#x27;
+        for n, k in [(&#x27;cost_amount_effect_pp&#x27;, &#x27;amount_pp&#x27;), (&#x27;receipts_denominator_effect_pp&#x27;, &#x27;denominator_pp&#x27;), (&#x27;cost_share_change_pp&#x27;, &#x27;change_pp&#x27;)]:
+            known[prefix + n] = v[f&#x27;expense.{name}.{k}&#x27;]
+        for n, k in [(&#x27;hkd_million&#x27;, &#x27;opex&#x27;), (&#x27;per_100&#x27;, &#x27;opex_share&#x27;)]:
+            known[prefix + &#x27;base_cost_&#x27; + n] = mean((v[f&#x27;accounts.total.{y}.{k}&#x27;] for y in years))
+            known[prefix + &#x27;end_cost_&#x27; + n] = v[f&#x27;accounts.total.2025.{k}&#x27;]
+        known[prefix + &#x27;cost_change_hkd_million&#x27;] = known[prefix + &#x27;end_cost_hkd_million&#x27;] - known[prefix + &#x27;base_cost_hkd_million&#x27;]
+    for g in (&#x27;chinese&#x27;, &#x27;fast_food&#x27;):
+        for n, k in [(&#x27;receipts_change&#x27;, &#x27;receipts&#x27;), (&#x27;cost_change&#x27;, &#x27;opex&#x27;), (&#x27;surplus_change&#x27;, &#x27;surplus&#x27;), (&#x27;opex_contribution&#x27;, &#x27;opex&#x27;)]:
+            known[f&#x27;E09-{g}-{n}_hkd_million&#x27;] = (v[f&#x27;accounts.{g}.2024.{k}&#x27;] - v[f&#x27;accounts.{g}.2018.{k}&#x27;]) * (-1 if n == &#x27;opex_contribution&#x27; else 1)
+        for n, y in [(&#x27;base&#x27;, 2018), (&#x27;end&#x27;, 2024)]:
+            known[f&#x27;E09-{g}-{n}_surplus_margin_pct&#x27;] = v[f&#x27;accounts.{g}.{y}.margin&#x27;]
+    for n in (&#x27;pooled&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;6_and_over&#x27;):
+        k = &#x27;6+&#x27; if n == &#x27;6_and_over&#x27; else n
+        known[&#x27;E12-&#x27; + n] = v[f&#x27;affordability.{k}.change&#x27;]
+        for y in (2018, 2025):
+            known[f&#x27;E12-{n}-{y}-median&#x27;] = v[f&#x27;affordability.{k}.{y}.income&#x27;]
+    for y in demand.PAY_YEARS:
+        for n, k in [(&#x27;nominal_hourly_index_2019&#x27;, &#x27;nominal&#x27;), (&#x27;real_hourly_index_2019&#x27;, &#x27;real&#x27;), (&#x27;dining_purchasing_power_index_2019&#x27;, &#x27;dining&#x27;)]:
+            known[f&#x27;E13-{y}-{n}&#x27;] = v[f&#x27;wage.p50.{y}.{k}_index&#x27;] if k != &#x27;nominal&#x27; else 100 * v[f&#x27;wage.p50.{y}.nominal&#x27;] / v[&#x27;wage.p50.2019.nominal&#x27;]
+            known[f&#x27;E13-change-{n}&#x27;] = v[f&#x27;wage.p50.{k}_change&#x27;]
+        known[f&#x27;E13-{y}-nominal-hourly-wage&#x27;] = v[f&#x27;wage.p50.{y}.nominal&#x27;]
+        for n, s in [(&#x27;all_items&#x27;, &#x27;0&#x27;), (&#x27;dining&#x27;, &#x27;1.1&#x27;)]:
+            known[f&#x27;E13-{y}-mean_{n}_cpi&#x27;] = mean((price(100 * y + m, s) for m in (5, 6)))
+            for l, m in [(&#x27;may&#x27;, 5), (&#x27;june&#x27;, 6)]:
+                known[f&#x27;E13-{y}-{l}_{n}_cpi&#x27;] = price(100 * y + m, s)
+    for cutoff in demand.PERCENTILES:
+        for n, key in [(&#x27;real_wage&#x27;, &#x27;real&#x27;), (&#x27;dining_purchasing_power&#x27;, &#x27;dining&#x27;)]:
+            known[f&#x27;E15-{cutoff}-{n}_change_pct&#x27;] = v[f&#x27;wage.p{cutoff}.{key}_change&#x27;]
+        for y in (2019, 2025):
+            known[f&#x27;E15-{cutoff}-hourly_wage_{y}_hkd&#x27;] = v[f&#x27;wage.p{cutoff}.{y}.nominal&#x27;]
+            known[f&#x27;E15-{y}-dispersion&#x27;] = v[f&#x27;history.{y}.dispersion&#x27;]
+    for n, y in [(&#x27;historical&#x27;, 2018), (&#x27;reopening&#x27;, 2023)]:
+        known[f&#x27;E18-{n}-domestic&#x27;] = v[f&#x27;domestic.{y}.change&#x27;]
+        known[f&#x27;E18-{n}-trade&#x27;] = v[f&#x27;trade.total.{y}_2025.volume_pct&#x27;]
+        known[f&#x27;E18-{n}-domestic-reference_value&#x27;] = v[f&#x27;domestic.{y}.level&#x27;]
+        known[f&#x27;E18-{n}-domestic-end_value&#x27;] = v[&#x27;domestic.2025.level&#x27;]
+    known[&#x27;E18-trade-2019&#x27;] = v[&#x27;trade.total.2018_2019.volume_pct&#x27;]
+    for y, label in [(2019, &#x27;2019-20&#x27;), (2024, &#x27;2024-25&#x27;)]:
+        prefix = &#x27;E19-&#x27; + label + &#x27;-&#x27;
+        for s in (&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;5+&#x27;):
+            known[prefix + &#x27;normalised_share-&#x27; + s] = v[f&#x27;hes.{s}.{y}.weight&#x27;] / 100
+            known[prefix + &#x27;real_per_household-&#x27; + s] = v[f&#x27;hes.{s}.{y}.real&#x27;]
+            for n, k in [(&#x27;households&#x27;, &#x27;count&#x27;), (&#x27;nominal_per_household&#x27;, &#x27;household&#x27;), (&#x27;nominal_per_member&#x27;, &#x27;member&#x27;), (&#x27;real_per_member&#x27;, &#x27;real_member&#x27;)]:
+                known[prefix + n + &#x27;-&#x27; + s] = v[f&#x27;spending.{y}.{s}.{k}&#x27;]
+            if s != &#x27;5+&#x27;:
+                known[prefix + &#x27;mean_size-&#x27; + s] = int(s)
+            elif y == 2019:
+                known[prefix + &#x27;mean_size-&#x27; + s] = known[prefix + &#x27;nominal_per_household-&#x27; + s] / known[prefix + &#x27;nominal_per_member-&#x27; + s]
+            elif &#x27;spending.2024.5+.mean_size&#x27; in v:
+                known[prefix + &#x27;mean_size-&#x27; + s] = v[&#x27;spending.2024.5+.mean_size&#x27;]
+        known[prefix + &#x27;small_share&#x27;] = sum((v[f&#x27;hes.{s}.{y}.weight&#x27;] for s in (&#x27;1&#x27;, &#x27;2&#x27;)))
+        for i in range(12):
+            known[prefix + &#x27;cpi-&#x27; + str(i + 1)] = price((y + (i + 9) // 12) * 100 + (i + 9) % 12 + 1, &#x27;1.1&#x27;)
+    for y in (2018, 2024):
+        known[&#x27;E21-mainland-&#x27; + str(y)] = v[f&#x27;travel.{y}.share&#x27;]
+        for n, k in [(&#x27;all_travel&#x27;, &#x27;total&#x27;), (&#x27;mainland&#x27;, &#x27;mainland&#x27;), (&#x27;other_destinations&#x27;, &#x27;elsewhere&#x27;)]:
+            known[f&#x27;E21-imports-{y}-{n}_hkd_mn&#x27;] = v[f&#x27;travel_values.{y}.{k}&#x27;]
+            known[f&#x27;E21-mix-{n}_hkd_mn&#x27;] = v[f&#x27;travel_values.{k}.difference&#x27;]
+        for n, s in [(&#x27;study&#x27;, &#x27;040102_MS&#x27;), (&#x27;nonstudy&#x27;, &#x27;040101_MS&#x27;)]:
+            known[f&#x27;E21-imports-{y}-{n}_hkd_mn&#x27;] = float(data(&#x27;420-57001&#x27;, y, &#x27;MS&#x27;, e.HKM, EBOPS=s))
+    for key in (&#x27;min&#x27;, &#x27;max&#x27;):
+        known[&#x27;E21-range-&#x27; + key] = v[&#x27;abroad.&#x27; + key]
+    known[&#x27;E21-early-overseas&#x27;] = v[&#x27;overseas.2015_2018.change&#x27;]
+    known[&#x27;E21-early-trade&#x27;] = 100 * (v[&#x27;trade.total.2018.volume&#x27;] / v[&#x27;trade.total.2015.volume&#x27;] - 1)
+    table = io.StringIO()
+    writer = csv.writer(table, lineterminator=&quot;\n&quot;)
+    writer.writerow([&quot;exhibit&quot;, &quot;row&quot;, &quot;measure_id&quot;, &quot;value&quot;, &quot;source_and_changes&quot;])
+    with open(&quot;data/figure-rows.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as guide:
+        for r in csv.DictReader(guide):
+            key = r[&quot;measure_id&quot;]
+            value = float(known[key])
+            writer.writerow([r[&quot;exhibit&quot;], r[&quot;row&quot;], key, format(value, &quot;.15g&quot;),
+                             r[&quot;source_and_changes&quot;]])
+    return table.getvalue().encode()
+</code></pre></details><details id="charts"><summary>src/charts.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Generate self-contained vector figures from the calculated series, with no network or font dependency.&quot;&quot;&quot;
+
+from html import escape
+
+INK = &quot;#1F2933&quot;
+BLUE = &quot;#23557C&quot;
+RUST = &quot;#9B4938&quot;
+SLATE = &quot;#506578&quot;
+RULE = &quot;#D7DFE5&quot;
+PAPER = &quot;#FFFFFF&quot;
+YEARS = range(2015, 2026)
+Numbers = dict[str, float | int]
+
+
+def number(value: float, places: int = 2, signed: bool = False) -&gt; str:
+    &quot;&quot;&quot;Round only for display, using a true minus.&quot;&quot;&quot;
+    sign = &quot;+&quot; if signed else &quot;&quot;
+    return format(value, f&quot;{sign},.{places}f&quot;).replace(&quot;-&quot;, &quot;−&quot;)
+
+
+class Figure:
+    &quot;&quot;&quot;Drawing primitives in one fixed view box, shared by print and web.&quot;&quot;&quot;
+
+    def __init__(self, key: str, title: str, description: str, units: str):
+        self.zh = key.endswith(&quot;-zh&quot;)
+        font = &quot;Source Han Sans HK, PingFang HK&quot; if self.zh else &quot;Source Sans 3&quot;
+        marker = f&quot;chart-{key}&quot;
+        self.elements = [
+            &#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;700&quot; height=&quot;312&quot; viewBox=&quot;0 0 700 312&quot;&#x27;
+            f&#x27; role=&quot;img&quot; aria-labelledby=&quot;{marker}-title {marker}-desc&quot;&#x27;
+            f&#x27; lang=&quot;{&quot;zh-HK&quot; if self.zh else &quot;en&quot;}&quot; font-family=&quot;{font}, Arial, sans-serif&quot;&gt;&#x27;,
+            f&#x27;&lt;title id=&quot;{marker}-title&quot;&gt;{escape(title)}&lt;/title&gt;&#x27;,
+            f&#x27;&lt;desc id=&quot;{marker}-desc&quot;&gt;{escape(description)}&lt;/desc&gt;&#x27;,
+        ]
+        self.text(8, 18, units, size=15, bold=True)
+
+    def text(self, x, y, label, *, anchor=&quot;start&quot;, size=15, fill=INK, bold=False):
+        weight = (500 if self.zh else 600) if bold else 400
+        self.elements.append(
+            f&#x27;&lt;text x=&quot;{x:.2f}&quot; y=&quot;{y:.2f}&quot; text-anchor=&quot;{anchor}&quot; fill=&quot;{fill}&quot;&#x27;
+            f&#x27; font-size=&quot;{size}&quot; font-weight=&quot;{weight}&quot;&gt;{escape(str(label))}&lt;/text&gt;&#x27;
+        )
+
+    def line(self, x1, y1, x2, y2, *, color=RULE, width=1, dashed=False):
+        dash = &#x27; stroke-dasharray=&quot;5 4&quot;&#x27; if dashed else &quot;&quot;
+        self.elements.append(
+            f&#x27;&lt;line x1=&quot;{x1:.2f}&quot; y1=&quot;{y1:.2f}&quot; x2=&quot;{x2:.2f}&quot; y2=&quot;{y2:.2f}&quot;&#x27;
+            f&#x27; stroke=&quot;{color}&quot; stroke-width=&quot;{width}&quot;{dash}/&gt;&#x27;
+        )
+
+    def box(self, x, y, width, height, color):
+        self.elements.append(
+            f&#x27;&lt;rect x=&quot;{x:.2f}&quot; y=&quot;{y:.2f}&quot; width=&quot;{width:.2f}&quot; height=&quot;{height:.2f}&quot; fill=&quot;{color}&quot;/&gt;&#x27;
+        )
+
+    def dot(self, x, y, color, radius=4):
+        self.elements.append(
+            f&#x27;&lt;circle cx=&quot;{x:.2f}&quot; cy=&quot;{y:.2f}&quot; r=&quot;{radius}&quot; fill=&quot;{color}&quot;/&gt;&#x27;
+        )
+
+    def finish(self, sources: str, method: str) -&gt; str:
+        self.line(8, 276, 692, 276)
+        self.text(8, 291, f&quot;Census and Statistics Department website · {sources}&quot;, size=12, fill=SLATE)
+        credit = &quot;Original statistics © Government of the Hong Kong Special Administrative Region&quot;
+        self.text(8, 306, f&quot;{credit} · {method}&quot;, size=11.5, fill=SLATE)
+        return &quot;\n&quot;.join([*self.elements, &quot;&lt;/svg&gt;&quot;, &quot;&quot;])
+
+
+def annual_series(values: Numbers, key: str) -&gt; str:
+    &quot;&quot;&quot;Annual level paths, with a common 2018 reference only for trading.&quot;&quot;&quot;
+    zh = key == &quot;trade-zh&quot;
+    margin = key == &quot;costs&quot;
+    if margin:
+        series = [(&quot;Gross surplus margin&quot;, BLUE, [values[f&quot;accounts.total.{y}.margin&quot;] for y in YEARS])]
+        title = &quot;Food services gross surplus as a share of total receipts&quot;
+        units, lower, upper, step = &quot;Food services gross surplus margin (%)  ·  2015–2025&quot;, 0, 8, 2
+        desc = &quot; &quot;.join(f&quot;{y} {number(v)}%.&quot; for y, v in zip(YEARS, series[0][2]))
+        desc += &quot; First release for 2025.&quot;
+    else:
+        names = (&quot;填報單位數目&quot;, &quot;食肆實質收益&quot;) if zh else (&quot;Reporting units&quot;, &quot;Real receipts&quot;)
+        series = [
+            (names[0], RUST, [values[f&quot;trade.total.{y}.units_index&quot;] for y in YEARS]),
+            (names[1], BLUE, [values[f&quot;trade.total.{y}.volume_index&quot;] for y in YEARS]),
+        ]
+        title = &quot;食肆實質收益及填報單位數目&quot; if zh else &quot;Real restaurant receipts and reporting units&quot;
+        units = &quot;全年指數（2018年＝100） ·  縱軸由60起&quot; if zh else &quot;Annual index, 2018 = 100  ·  Scale starts at 60&quot;
+        lower, upper, step = 60, 110, 10
+        desc = &quot; &quot;.join(f&quot;{y} {series[0][2][i]:.1f} / {series[1][2][i]:.1f}.&quot; for i, y in enumerate(YEARS))
+        desc = f&quot;{names[0]} / {names[1]} — {desc}&quot;
+    fig = Figure(key, title, desc, units)
+    right = 520 if margin else 545
+
+    def vertical(value):
+        return 233 - (value - lower) * 192 / (upper - lower)
+
+    for tick in range(lower, upper + 1, step):
+        y = vertical(tick)
+        fig.text(36, y + 5, tick, size=14, anchor=&quot;end&quot;, fill=SLATE)
+        fig.line(45, y, right, y, color=SLATE if tick == 100 else RULE, dashed=tick == 100)
+    xs = [45 + (y - 2015) * (right - 45) / 10 for y in YEARS]
+    for x, year in zip(xs, YEARS):
+        fig.text(x, 256, year, size=13, anchor=&quot;middle&quot;, fill=SLATE)
+    for order, (name, color, data) in enumerate(series):
+        points = list(zip(xs, map(vertical, data)))
+        for (x, y), (nx, ny) in zip(points, points[1:]):
+            fig.line(x, y, nx, ny, color=color, width=3)
+        for i, (x, y) in enumerate(points):
+            if order:
+                fig.box(x - 3.5, y - 3.5, 7, 7, color)
+            else:
+                fig.dot(x, y, color)
+            if margin and YEARS[i] in {2018, 2020, 2021, 2023}:
+                offset = 22 if YEARS[i] in {2021, 2023} else -12
+                fig.text(x, y + offset, f&quot;{data[i]:.2f}%&quot;, anchor=&quot;middle&quot;, fill=color, bold=True)
+        end = f&quot;{data[-1]:.2f}%&quot; if margin else f&quot;{data[-1]:.1f}&quot;
+        fig.text(right + 13, points[-1][1] - 3, name, fill=color, bold=True, size=14)
+        fig.text(right + 13, points[-1][1] + 21, end, fill=color, bold=True, size=21)
+    if margin:
+        fig.text(right + 13, points[-1][1] + 42, &quot;2025 first release&quot;, fill=SLATE, size=13)
+        return fig.finish(&quot;625-76101&quot;, &quot;Study ratio of surplus to receipts&quot;)
+    return fig.finish(&quot;625-68003, 215-16010&quot;, &quot;研究按2018年基期換算&quot; if zh else &quot;Study matched units and rebased indices&quot;)
+
+
+def bridge(values: Numbers, key: str) -&gt; str:
+    &quot;&quot;&quot;Signed components of the change in food services gross surplus.&quot;&quot;&quot;
+    zh = key == &quot;bridge-zh&quot;
+    divisor, places = (100, 2) if zh else (1000, 3)
+    fields = [&quot;opening&quot;, &quot;receipts&quot;, &quot;compensation&quot;, &quot;goods&quot;, &quot;opex&quot;, &quot;residual&quot;, &quot;closing&quot;]
+    amounts = [values[f&quot;bridge.total.2022_2023.{field}&quot;] / divisor for field in fields]
+    labels = (
+        [(&quot;2022年&quot;, &quot;盈餘總額&quot;), (&quot;總收益&quot;, &quot;增加&quot;), (&quot;僱員薪酬&quot;, &quot;增加&quot;), (&quot;貨品成本&quot;, &quot;增加&quot;),
+         (&quot;營運開支&quot;, &quot;增加&quot;), (&quot;四捨五入&quot;, &quot;調整&quot;), (&quot;2023年&quot;, &quot;盈餘總額&quot;)]
+        if zh else
+        [(&quot;2022 gross&quot;, &quot;surplus&quot;), (&quot;Higher&quot;, &quot;receipts&quot;), (&quot;Employee&quot;, &quot;compensation&quot;), (&quot;Cost of&quot;, &quot;goods sold&quot;),
+         (&quot;Operating&quot;, &quot;expenses&quot;), (&quot;Source&quot;, &quot;rounding&quot;), (&quot;2023 gross&quot;, &quot;surplus&quot;)]
+    )
+    title = &quot;盈餘總額變動&quot; if zh else &quot;The change in food services gross surplus&quot;
+    units = &quot;按當時價格計算，億港元  ·  2022至2023年&quot; if zh else &quot;Current HK$ billion  ·  2022 to 2023&quot;
+    labels_num = [number(x, places, 0 &lt; i &lt; 6) for i, x in enumerate(amounts)]
+    desc = units + &quot; · &quot; + &quot; · &quot;.join(f&quot;{a} {b} {val}&quot; for (a, b), val in zip(labels, labels_num))
+    fig = Figure(key, title, desc, units)
+    fig.line(8, 209, 692, 209, color=SLATE)
+    balance = 0
+    for i, (amount, value, label) in enumerate(zip(amounts, labels_num, labels)):
+        total = i in {0, 6}
+        start = 0 if total else balance
+        balance = start + amount
+        x = 56 + i * 98
+        top = 209 - max(start, balance) * divisor * .00535
+        height = abs(amount) * divisor * .00535
+        if height &lt; 1:
+            fig.line(x - 35, top, x + 35, top, color=RUST if amount &lt; 0 else BLUE)
+        else:
+            fig.box(x - 35, top, 70, height, INK if total else BLUE if amount &gt; 0 else RUST)
+        if i &lt; 6:
+            level = 209 - balance * divisor * .00535
+            fig.line(x + 35, level, x + 63, level, color=SLATE, dashed=True)
+        inside = not total and amount &lt; 0 and height &gt; 24
+        fig.text(x, top + height / 2 + 5 if inside else top - 9, value, anchor=&quot;middle&quot;,
+                 size=15, fill=PAPER if inside else INK, bold=True)
+        for row, line in enumerate(label):
+            fig.text(x, 228 + row * 17, line, anchor=&quot;middle&quot;, size=14 if zh else 13)
+    note = &quot;2022年總收益包括疫情援助款項。&quot; if zh else &quot;The 2022 receipts base includes pandemic support.&quot;
+    fig.text(8, 267, note, size=13, fill=SLATE)
+    return fig.finish(&quot;625-76101&quot;, &quot;研究按盈餘變動分項計算&quot; if zh else &quot;Study reconciliation of signed changes&quot;)
+
+
+def change_bars(values: Numbers, key: str) -&gt; str:
+    &quot;&quot;&quot;Use the same signed, zero-based geometry for both sets of changes.&quot;&quot;&quot;
+    if key == &quot;formats&quot;:
+        labels = [
+            (&quot;fast_food&quot;, &quot;Fast food shops&quot;),
+            (&quot;non_chinese&quot;, &quot;Non-Chinese restaurants&quot;),
+            (&quot;miscellaneous&quot;, &quot;Miscellaneous eating\nand drinking places&quot;),
+            (&quot;chinese&quot;, &quot;Chinese restaurants&quot;),
+            (&quot;bars&quot;, &quot;Bars&quot;),
+        ]
+        rows = [(name, values[f&quot;trade.{group}.2023_2025.volume_pct&quot;]) for group, name in labels]
+        units = &quot;Real restaurant receipts  ·  Change from 2023 to 2025 (%)&quot;
+        sources, method = &quot;625-68003&quot;, &quot;Study changes in receipt volume indices&quot;
+        zero, scale, spacing = 534, 19, 42
+    else:
+        groups = [&quot;pooled&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6+&quot;]
+        labels = [&quot;All households&quot;, &quot;1 person&quot;, &quot;2 people&quot;, &quot;3 people&quot;, &quot;4 people&quot;, &quot;5 people&quot;, &quot;6+ people&quot;]
+        rows = [(label, values[f&quot;affordability.{s}.change&quot;]) for label, s in zip(labels, groups)]
+        units = &quot;Dining prices relative to median household income  ·  Change from 2018 to 2025 (%)&quot;
+        sources, method = &quot;130-06606, E501-1&quot;, &quot;Study changes in price-to-income ratios&quot;
+        zero, scale, spacing = 353, 22.5, 30
+    desc = &quot; &quot;.join(f&quot;{name} {number(v, signed=True)}%.&quot; for name, v in rows)
+    fig = Figure(key, units, desc.replace(&quot;\n&quot;, &quot; &quot;), units)
+    fig.text(zero, 41, &quot;0&quot;, anchor=&quot;middle&quot;, size=13, fill=SLATE)
+    fig.line(zero, 47, zero, 259, color=SLATE)
+    for i, (label, value) in enumerate(rows):
+        y = 48 + (i + .5) * spacing
+        color = BLUE if value &gt; 0 else RUST
+        end = zero + value * scale
+        lines = label.split(&quot;\n&quot;)
+        bold = key == &quot;affordability&quot; and i == 0
+        if bold:
+            fig.line(8, y + spacing / 2, 692, y + spacing / 2)
+        for j, line in enumerate(lines):
+            fig.text(8, y + 5 + j * 16 - (len(lines) - 1) * 8, line, bold=bold)
+        fig.box(min(zero, end), y - 8, abs(end - zero), 16, color)
+        fig.text(end + (8 if value &gt; 0 else -8), y + 5, number(value, signed=True) + &quot;%&quot;,
+                 anchor=&quot;start&quot; if value &gt; 0 else &quot;end&quot;, fill=color, bold=True)
+    return fig.finish(sources, method)
+
+
+def paired_values(values: Numbers, key: str) -&gt; str:
+    &quot;&quot;&quot;Pairs of points share a scale. Two aligned columns repeat the exact display values.&quot;&quot;&quot;
+    if key == &quot;margins&quot;:
+        groups = [(&quot;chinese&quot;, &quot;Chinese restaurants&quot;), (&quot;fast_food&quot;, &quot;Fast food shops&quot;),
+                  (&quot;other&quot;, &quot;Other food services&quot;)]
+        rows = [(name, values[f&quot;accounts.{g}.2018.margin&quot;], values[f&quot;accounts.{g}.2024.margin&quot;])
+                for g, name in groups]
+        units = &quot;Food services gross surplus margin by financial group (%)&quot;
+        headers = &quot;Group&quot;, &quot;2018&quot;, &quot;2024&quot;
+        ticks = range(0, 13, 3)
+        sources, method = &quot;625-76101&quot;, &quot;Study ratios of gross surplus to receipts&quot;
+    elif key == &quot;spending&quot;:
+        rows = [(s + (&quot; person&quot; if s == &quot;1&quot; else &quot; people&quot;),
+                 values[f&quot;hes.{s}.2019.real&quot;], values[f&quot;hes.{s}.2024.real&quot;])
+                for s in [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5+&quot;]]
+        units = &quot;Monthly dining expenditure per household  ·  HK$ at 2019/20 prices&quot;
+        headers = &quot;Household size&quot;, &quot;2019/20&quot;, &quot;2024/25&quot;
+        ticks = range(0, 8001, 2000)
+        sources = &quot;HES 2019/20 Table 7 and 2024/25 Table 3.5, E501-1&quot;
+        method = &quot;Study pooling and price adjustment&quot;
+    else:
+        rows = [(f&quot;P{p}&quot;, values[f&quot;wage.p{p}.real_change&quot;], values[f&quot;wage.p{p}.dining_change&quot;])
+                for p in [5, 10, 15, 20, 25, 50, 75, 90]]
+        units = &quot;Hourly wage purchasing power  ·  May–June 2019 to May–June 2025, change (%)&quot;
+        headers = &quot;Percentile&quot;, &quot;All items&quot;, &quot;Dining&quot;
+        ticks = range(-8, 13, 4)
+        sources, method = &quot;220-23025, E501-1&quot;, &quot;Study wage changes at constant prices&quot;
+
+    def display(value):
+        if key == &quot;spending&quot;:
+            return number(value, 0)
+        return number(value, signed=key == &quot;pay&quot;) + &quot;%&quot;
+
+    def horizontal(value):
+        left = 120 if key == &quot;pay&quot; else 190
+        return left + (456 - left) * (value - ticks[0]) / (ticks[-1] - ticks[0])
+
+    desc = f&quot;{headers[1]} / {headers[2]}. &quot;
+    desc += &quot; &quot;.join(f&quot;{name} {display(a)} / {display(b)}.&quot; for name, a, b in rows)
+    fig = Figure(key, units, desc, units)
+    fig.text(8, 47, headers[0], size=14, fill=SLATE, bold=True)
+    fig.dot(509, 42, BLUE, 5)
+    fig.text(579, 47, headers[1], size=14, anchor=&quot;end&quot;, fill=BLUE, bold=True)
+    fig.box(611, 37, 10, 10, RUST)
+    fig.text(688, 47, headers[2], size=14, anchor=&quot;end&quot;, fill=RUST, bold=True)
+    for tick in ticks:
+        x = horizontal(tick)
+        fig.text(x, 47, number(tick, 0), size=13, anchor=&quot;middle&quot;, fill=SLATE)
+        fig.line(x, 56, x, 262, color=SLATE if tick == 0 else RULE)
+    for i, (label, first, second) in enumerate(rows):
+        y = 57 + (i + .5) * 204 / len(rows)
+        x0, x1 = horizontal(first), horizontal(second)
+        fig.line(x0, y, x1, y, color=SLATE, width=2)
+        fig.dot(x0, y, BLUE, 5)
+        fig.box(x1 - 5, y - 5, 10, 10, RUST)
+        fig.text(8, y + 5, label)
+        fig.text(579, y + 5, display(first), anchor=&quot;end&quot;, fill=BLUE, bold=True)
+        fig.text(688, y + 5, display(second), anchor=&quot;end&quot;, fill=RUST, bold=True)
+    return fig.finish(sources, method)
+
+
+def travel(values: Numbers) -&gt; str:
+    &quot;&quot;&quot;Distinguish the observed share from the range under alternative study allocations.&quot;&quot;&quot;
+    units = &quot;Mainland share of Hong Kong’s travel service imports (%)&quot;
+    rows = [(year, values[f&quot;travel.{year}.share&quot;], values[f&quot;travel.{year}.low&quot;],
+             values[f&quot;travel.{year}.high&quot;]) for year in (2018, 2024)]
+    desc = &quot; &quot;.join(f&quot;{y} all travel {share:.2f}%, excluding study {lo:.2f}% to {hi:.2f}%.&quot;
+                    for y, share, lo, hi in rows)
+    fig = Figure(&quot;travel&quot;, units, desc, units)
+
+    def horizontal(value):
+        return 210 + value * 8.3
+
+    for tick in range(0, 51, 10):
+        x = horizontal(tick)
+        fig.text(x, 46, tick, anchor=&quot;middle&quot;, size=13, fill=SLATE)
+        fig.line(x, 53, x, 230)
+    fig.line(8, 141, 692, 141)
+    for i, (year, share, low, high) in enumerate(rows):
+        y = 77 + i * 91
+        x, lo, hi = map(horizontal, (share, low, high))
+        fig.text(8, y + 23, year, bold=True, size=18)
+        fig.text(67, y + 5, &quot;All travel&quot;)
+        fig.dot(x, y, BLUE, 6)
+        fig.text(x + 12, y + 5, number(share) + &quot;%&quot;, fill=BLUE, bold=True)
+        fig.text(67, y + 41, &quot;Excluding study&quot;)
+        fig.line(lo, y + 36, hi, y + 36, color=RUST, width=4)
+        for endpoint in (lo, hi):
+            fig.line(endpoint, y + 29, endpoint, y + 43, color=RUST, width=2)
+        fig.text(lo - 8, y + 41, number(low) + &quot;%&quot;, anchor=&quot;end&quot;, fill=RUST, bold=True)
+        fig.text(hi + 8, y + 41, number(high) + &quot;%&quot;, fill=RUST, bold=True)
+    fig.text(8, 259, &quot;Ranges allow for all or none of the study spending going to the Mainland.&quot;,
+             size=14, fill=SLATE)
+    return fig.finish(&quot;420-57001, 420-57002&quot;, &quot;Study shares and allocation bounds&quot;)
+
+
+def render(values: Numbers) -&gt; dict[str, str]:
+    &quot;&quot;&quot;Render each chart from the same unrounded observations used for the published results.&quot;&quot;&quot;
+    return {
+        &quot;trade&quot;: annual_series(values, &quot;trade&quot;),
+        &quot;bridge&quot;: bridge(values, &quot;bridge&quot;),
+        &quot;trade-zh&quot;: annual_series(values, &quot;trade-zh&quot;),
+        &quot;bridge-zh&quot;: bridge(values, &quot;bridge-zh&quot;),
+        &quot;formats&quot;: change_bars(values, &quot;formats&quot;),
+        &quot;margins&quot;: paired_values(values, &quot;margins&quot;),
+        &quot;affordability&quot;: change_bars(values, &quot;affordability&quot;),
+        &quot;spending&quot;: paired_values(values, &quot;spending&quot;),
+        &quot;pay&quot;: paired_values(values, &quot;pay&quot;),
+        &quot;travel&quot;: travel(values),
+        &quot;costs&quot;: annual_series(values, &quot;costs&quot;),
+    }
+</code></pre></details><details id="test_trading"><summary>tests/test_trading.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Regression and data checks for the published trading and accounts series.&quot;&quot;&quot;
+
+import csv
+import unittest
+
+from src.trading import calculate
+
+
+class TradingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(&quot;data/observations.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as file:
+            cls.rows = list(csv.DictReader(file))
+        cls.results = calculate(cls.rows)
+
+    def check_values(self, prefix, **expected):
+        for name, target in expected.items():
+            key = f&quot;{prefix}.{name}&quot;
+            with self.subTest(key=key):
+                self.assertAlmostEqual(self.results[key], target, places=6)
+
+    def test_industry_and_all_five_formats(self):
+        counts = dict(chinese=4470, non_chinese=5940, fast_food=1820, bars=350,
+                      miscellaneous=4980, total=17560)
+        for group, units in counts.items():
+            self.check_values(f&quot;trade.{group}.2025&quot;, units=units)
+            self.check_values(f&quot;trade.{group}.2018&quot;, volume_index=100, nominal_index=100,
+                              units_index=100, per_unit_index=100)
+            for year in range(2015, 2026):
+                prefix = f&quot;trade.{group}.{year}.&quot;
+                self.assertAlmostEqual(
+                    self.results[prefix + &quot;per_unit_index&quot;] * self.results[prefix + &quot;units_index&quot;],
+                    100 * self.results[prefix + &quot;volume_index&quot;],
+                )
+        self.check_values(&quot;trade.total.2025&quot;, nominal=109633, volume=112.8)
+        self.check_values(&quot;trade.total.2018_2025&quot;, volume_pct=-21.229050, units_pct=-1.070423,
+                          per_unit_pct=-20.376745, nominal_pct=-8.299109)
+
+    def test_benchmarks_and_turning_points(self):
+        # The two-year base averages each year&#x27;s ratio separately.
+        self.check_values(&quot;trade.total.2017avg_2025&quot;, volume_pct=-20, per_unit_pct=-21.419042)
+        self.check_values(&quot;trade.total.2019_2025&quot;, volume_pct=-14.350797, per_unit_pct=-11.668163)
+        self.check_values(&quot;trade.total.2018_2019&quot;, volume_pct=-8.030726)
+        self.check_values(&quot;trade.total.2022_2023&quot;, volume_pct=21.689260)
+        self.check_values(&quot;trade.total.2023_2025&quot;, volume_pct=-3.341902, nominal_pct=0.086728)
+        self.check_values(&quot;trade.fast_food.2023_2025&quot;, volume_pct=3.577982, per_unit_pct=3.008872)
+        self.check_values(&quot;trade.chinese.2023_2025&quot;, volume_pct=-10.717373, per_unit_pct=-8.919736)
+
+    def test_fast_food_leads_over_industry(self):
+        for measure, early, late in [(&quot;volume&quot;, 8.114268, 15.548181),
+                                     (&quot;per_unit&quot;, 15.629046, 16.768824)]:
+            prefix = f&quot;trade.lead.{measure}.&quot;
+            self.assertAlmostEqual(self.results[prefix + &quot;2019&quot;], early, places=6)
+            self.assertAlmostEqual(self.results[prefix + &quot;2025&quot;], late, places=6)
+            self.assertAlmostEqual(self.results[prefix + &quot;ratio_pct&quot;], 100 * early / late, places=4)
+
+    def test_gross_surplus_bridges(self):
+        self.check_values(&quot;bridge.total.2018_2019&quot;, surplus_change=-1647, residual=1)
+        self.check_values(&quot;bridge.total.2022_2023&quot;, opening=3916, receipts=24678,
+                          compensation=-5533, goods=-9142, opex=-10994, residual=-1,
+                          cost_increase=25669, closing=2924, surplus_change=-992)
+        self.check_values(&quot;bridge.total.2023_2025&quot;, surplus_change=-504, residual=1)
+        self.check_values(&quot;accounts.total.2025&quot;, margin=1.723622, opex_share=33.903363)
+        self.check_values(&quot;bridge.total.2018_2025&quot;, margin_change_pp=-5.271782)
+        self.check_values(&quot;bridge.total.2017avg_2025&quot;, margin_change_pp=-5.370688)
+
+    def test_operating_expense_share(self):
+        self.check_values(&quot;expense.2018&quot;, change_pp=3.308944, amount_pp=-0.400742,
+                          denominator_pp=3.709686)
+        self.check_values(&quot;expense.2017avg&quot;, change_pp=2.984890, amount_pp=0.546560,
+                          denominator_pp=2.438330)
+        self.check_values(&quot;expense.2019&quot;, change_pp=3.007391, amount_pp=2.691245,
+                          denominator_pp=0.316147)
+
+    def test_financial_groups_stop_in_2024(self):
+        self.check_values(&quot;bridge.chinese.2018_2024&quot;, surplus_change=-2635, opex=3930)
+        self.check_values(&quot;bridge.fast_food.2018_2024&quot;, surplus_change=-2616, opex=-3148)
+        self.check_values(&quot;bridge.other.2018_2024&quot;, surplus_change=-3367, opex=343)
+        for group in (&quot;chinese&quot;, &quot;fast_food&quot;, &quot;other&quot;):
+            self.assertNotIn(f&quot;accounts.{group}.2025.margin&quot;, self.results)
+
+    def test_invalid_inputs_stop_calculation(self):
+        i = next(i for i, row in enumerate(self.rows) if row[&quot;statistic&quot;] == &quot;VOL_IDX_RR&quot;)
+        row = self.rows[i]
+        rest = self.rows[:i] + self.rows[i + 1:]
+        for replacement in [[], [row, row], [dict(row, value=&quot;0&quot;)], [dict(row, value=&quot;&quot;)],
+                            [dict(row, unit=&quot;No.&quot;)], [dict(row, source_flag=&quot;*&quot;)],
+                            [dict(row, source_frequency=&quot;Q&quot;)], [dict(row, revision_status=&quot;revised&quot;)]]:
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                calculate(rest + replacement)
+
+    def test_denominators_and_rounded_totals(self):
+        for stat, value in [(&quot;EST&quot;, &quot;0&quot;), (&quot;TR&quot;, &quot;0&quot;), (&quot;VAL_RR&quot;, &quot;1&quot;)]:
+            with self.subTest(stat=stat), self.assertRaises(ValueError):
+                rows = self.rows.copy()
+                i = next(i for i, row in enumerate(rows) if row[&quot;statistic&quot;] == stat)
+                rows[i] = dict(rows[i], value=value)
+                calculate(rows)
+
+    def test_accounts_must_reconcile(self):
+        rows = [dict(row, value=&quot;0&quot;) if row[&quot;statistic&quot;] == &quot;GS&quot; else row for row in self.rows]
+        with self.assertRaises(ValueError):
+            calculate(rows)
+</code></pre></details><details id="test_demand"><summary>tests/test_demand.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Checks on the household, employment and spending comparisons.&quot;&quot;&quot;
+
+import csv
+import json
+import unittest
+from pathlib import Path
+
+from src.demand import calculate
+
+
+class DemandTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with Path(&quot;data/observations.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+            cls.rows = list(csv.DictReader(source))
+        cls.metrics = calculate(cls.rows)
+
+    def check_percent(self, key, expected, places=2):
+        with self.subTest(metric=key):
+            self.assertAlmostEqual(self.metrics[key], expected, places=places)
+
+    def test_income_medians_and_price_benchmarks(self):
+        m = self.metrics
+        self.assertEqual(m[&quot;affordability.pooled.2018.income&quot;], 28500)
+        self.assertEqual(m[&quot;affordability.pooled.2025.income&quot;], 30000)
+        self.check_percent(&quot;affordability.dining.change&quot;, 17.08)
+        self.check_percent(&quot;affordability.general.change&quot;, 12.50)
+        self.check_percent(&quot;affordability.relative_price.change&quot;, 4.07)
+        self.check_percent(&quot;affordability.real_income.change&quot;, -6.43)
+        self.check_percent(&quot;affordability.pooled.change&quot;, 11.224280, 6)
+        self.check_percent(&quot;affordability.pooled.avg_2017_2018.change&quot;, 9.03)
+        self.check_percent(&quot;affordability.pooled.2019.change&quot;, 10.67)
+        groups = {s: m[f&quot;affordability.{s}.change&quot;] for s in (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6+&quot;)}
+        self.assertEqual(max(groups, key=groups.get), &quot;2&quot;)
+        self.check_percent(&quot;affordability.2.change&quot;, 5.95)
+        self.assertEqual(sum(x &lt; 0 for x in groups.values()), 4)
+        self.assertGreater(m[&quot;affordability.pooled.change&quot;], max(groups.values()))
+
+    def test_survey_size_pooling_and_two_fixed_profiles(self):
+        m = self.metrics
+        pooled = (196000 * 7089 + 80000 * 9246) / 276000
+        self.assertAlmostEqual(m[&quot;hes.5+.2019.real&quot;], pooled)
+        for size in (&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5+&quot;):
+            self.assertLess(m[f&quot;hes.{size}.change&quot;], 0)
+        self.check_percent(&quot;hes.fixed.2019.change&quot;, -11.33)
+        self.check_percent(&quot;hes.fixed.2024.change&quot;, -11.19)
+
+    def test_hourly_distribution_and_workforce_composition(self):
+        m = self.metrics
+        self.assertEqual(m[&quot;wage.p50.2019.nominal&quot;], 52.2)
+        self.assertEqual(m[&quot;wage.p50.2025.nominal&quot;], 62)
+        self.check_percent(&quot;wage.p50.real_change&quot;, 9.008698, 6)
+        self.check_percent(&quot;wage.p50.dining_change&quot;, 3.59)
+        self.check_percent(&quot;wage.p5.real_change&quot;, -0.85)
+        self.check_percent(&quot;wage.p5.dining_change&quot;, -5.78)
+        self.check_percent(&quot;wage.p10.dining_change&quot;, -4.06)
+        self.check_percent(&quot;wage.p15.dining_change&quot;, -1.79)
+        self.check_percent(&quot;work.others.2019.share&quot;, 10.91)
+        self.check_percent(&quot;work.others.2025.share&quot;, 9.67)
+        self.check_percent(&quot;work.others.real_change&quot;, 16.38)
+        self.check_percent(&quot;work.services.real_change&quot;, 9.32)
+
+    def test_employee_counts_and_full_time_comparisons(self):
+        m = self.metrics
+        self.assertEqual(m[&quot;work.food.2019.employees&quot;], 234600)
+        self.assertEqual(m[&quot;work.food.2025.employees&quot;], 193300)
+        for group in (&quot;tea_cafes&quot;, &quot;chinese&quot;, &quot;non_chinese&quot;, &quot;fast_food&quot;, &quot;other&quot;):
+            self.assertLess(m[f&quot;work.{group}.employees_change&quot;], 0)
+            self.assertGreater(m[f&quot;work.{group}.real_change&quot;], 0)
+        for group, hours, pay in ((&quot;food&quot;, 54, 17000), (&quot;retail&quot;, 48, 16000)):
+            self.assertEqual(m[f&quot;work.{group}.2025.hours&quot;], hours)
+            self.assertEqual(m[f&quot;work.{group}.2025.monthly&quot;], pay)
+
+    def test_quarter_end_means(self):
+        self.check_percent(&quot;jobs.vacancies.change&quot;, -66.43)
+        self.check_percent(&quot;jobs.engaged.change&quot;, -12.81)
+        self.check_percent(&quot;jobs.vacancies.2019.change&quot;, -47.26)
+        self.check_percent(&quot;jobs.engaged.avg_2017_2018.change&quot;, -11.61)
+        m = self.metrics
+        vacancies = m[&quot;jobs.2025.vacancies&quot;]
+        self.assertAlmostEqual(m[&quot;jobs.2025.rate&quot;], 100 * vacancies / (m[&quot;jobs.2025.engaged&quot;] + vacancies))
+
+    def test_signed_changes_including_small_moves(self):
+        # Divide the published hourly medians by their exact two-month CPI means.
+        for end, affordability, pay in (
+            (2020, 6.197183, -0.535218398),
+            (2021, 1.798202, -0.034106220),
+            (2023, -1.997154, 2.684542860),
+        ):
+            self.check_percent(f&quot;affordability.pooled.{end}.yoy&quot;, affordability, 6)
+            self.check_percent(f&quot;wage.p50.{end}.real_yoy&quot;, pay, 9)
+
+    def test_wider_spending_and_destination_bounds(self):
+        self.check_percent(&quot;domestic.2023.change&quot;, 0.68)
+        self.check_percent(&quot;abroad.2025.share&quot;, 8.79)
+        self.check_percent(&quot;abroad.min&quot;, 8.55)
+        self.check_percent(&quot;abroad.max&quot;, 9.08)
+        self.check_percent(&quot;travel.2018.share&quot;, 28.64)
+        self.check_percent(&quot;travel.2024.share&quot;, 41.23)
+        self.check_percent(&quot;travel.2018.high&quot;, 31.65668, 5)
+        self.check_percent(&quot;travel.2024.low&quot;, 34.41126, 5)
+        self.assertGreater(self.metrics[&quot;travel.2024.low&quot;], self.metrics[&quot;travel.2018.high&quot;])
+
+    def test_units_frequencies_and_revision_keys(self):
+        target = next(r for r in self.rows if r[&quot;source_flag&quot;] == &quot;r&quot; and r[&quot;source_id&quot;] == &quot;310-31011&quot;)
+        for field, wrong in ((&quot;unit&quot;, &quot;Index&quot;), (&quot;source_frequency&quot;, &quot;M&quot;), (&quot;revision_status&quot;, &quot;unmarked&quot;)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                calculate([{**r, field: wrong} if r is target else r for r in self.rows])
+
+    def test_missing_month_duplicate_observation_or_inconsistent_control(self):
+        month = next(r for r in self.rows if r[&quot;source_id&quot;] == &quot;cpi-e501&quot; and r[&quot;source_period&quot;] == &quot;201910&quot;)
+        with self.assertRaises(ValueError):
+            calculate([r for r in self.rows if r is not month])
+        with self.assertRaises(ValueError):
+            calculate(self.rows + [month])
+        for source, stat, dims in (
+            (&quot;510-60001&quot;, &quot;CC_CM_1920&quot;, {}),
+            (&quot;HES&quot;, &quot;dining_household&quot;, {&quot;size&quot;: &quot;overall&quot;}),
+            (&quot;420-57001&quot;, &quot;MS&quot;, {&quot;EBOPS&quot;: &quot;4&quot;}),
+        ):
+            target = next(r for r in self.rows if r[&quot;source_id&quot;] == source
+                          and r[&quot;statistic&quot;] == stat and json.loads(r[&quot;dimension_codes&quot;]) == dims)
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                calculate([{**r, &quot;value&quot;: &quot;1&quot;} if r is target else r for r in self.rows])
+</code></pre></details><details id="test_release"><summary>tests/test_release.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Cross-language and integrity checks for the statistical edition.&quot;&quot;&quot;
+import unittest
+from xml.etree import ElementTree as ET
+
+import reproduce
+
+
+class ReleaseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.values = reproduce.calculate(reproduce.read_inputs())
+
+    def test_translation_units(self):
+        v = self.values
+        base = &quot;bridge.total.2022_2023.&quot;
+        for name, expected in zip((&quot;opening&quot;, &quot;receipts&quot;, &quot;compensation&quot;, &quot;goods&quot;, &quot;opex&quot;,
+                                   &quot;residual&quot;, &quot;closing&quot;), (39.16, 246.78, -55.33, -91.42,
+                                                           -109.94, -0.01, 29.24), strict=True):
+            self.assertAlmostEqual(v[base + name + &quot;_yi&quot;], expected)
+            self.assertAlmostEqual(v[base + name + &quot;_billion&quot;] * 10, expected)
+
+    def test_joint_comparison(self):
+        v = self.values
+        years = [y for y in range(2020, 2026) if v[f&quot;affordability.pooled.{y}.yoy&quot;] &gt; 0
+                 and v[f&quot;accounts.total.{y}.margin_change_pp&quot;] &lt; 0
+                 and v[f&quot;wage.p50.{y}.real_yoy&quot;] &lt; 0]
+        self.assertEqual(years, [2020, 2021])
+        self.assertAlmostEqual(v[&quot;accounts.total.2020.margin_change_pp&quot;], -0.065, places=3)
+        self.assertAlmostEqual(v[&quot;wage.p50.2021.real_yoy&quot;], -0.034, places=3)
+
+    def test_figure_labels_and_credits(self):
+        figures = reproduce.charts.render(self.values)
+        self.assertEqual(len(figures), 11)
+        for name, xml in figures.items():
+            svg = ET.fromstring(xml)
+            for tag in (&quot;title&quot;, &quot;desc&quot;):
+                self.assertTrue(svg.find(&quot;{http://www.w3.org/2000/svg}&quot; + tag).text, name)
+            self.assertIn(&quot;Government of the Hong Kong Special Administrative Region&quot;, xml)
+            self.assertNotIn(&quot;href=&quot;, xml)
+
+    def test_modified_snapshot_fails(self):
+        with self.assertRaises(ValueError):
+            reproduce.verify({&quot;input&quot;: b&quot;changed&quot;}, {&quot;input&quot;: reproduce.digest(b&quot;original&quot;)})
+        with self.assertRaises(ValueError):
+            reproduce.verify({}, {&quot;input&quot;: reproduce.digest(b&quot;original&quot;)})
+</code></pre></details><details id="test_extension"><summary>tests/test_extension.py</summary><pre tabindex="0"><code>&quot;&quot;&quot;Checks on the extended tables and matched-period comparisons.&quot;&quot;&quot;
+
+import csv
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+from src import extension
+
+
+class ExtensionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with Path(&quot;data/observations.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+            cls.core = list(csv.DictReader(source))
+        cls.out = extension.calculate(cls.core)
+
+    def check(self, key, expected, places=6):
+        with self.subTest(series=key):
+            self.assertAlmostEqual(self.out[key], float(Fraction(str(expected))), places=places)
+
+    def test_historical_trading_and_composition(self):
+        self.check(&quot;quarterly.2015.q1.index&quot;, 93.618466)
+        self.check(&quot;quarterly.2025.q4.yoy&quot;, -0.174672)
+        self.check(&quot;mix.2018_2025.within&quot;, -340618.884317)
+        self.check(&quot;mix.2018_2025.mix&quot;, -151479.995981)
+        self.check(&quot;mix.2018_2025.residual&quot;, -56.947608)
+        self.check(&quot;mix.direct_share&quot;, 30.782431)
+        self.check(&quot;mix.accumulated_share&quot;, 25.023938)
+
+    def test_household_baskets_and_weights(self):
+        self.check(&quot;baskets.C.relative_index&quot;, 104.535549)
+        self.check(&quot;budgets.2019.public.dining.amount&quot;, 4268)
+        self.check(&quot;budgets.2019.public.dining.share&quot;, 28.4)
+        self.check(&quot;spending.average.change&quot;, &quot;-3359024410019/4674691714&quot;)
+        self.check(&quot;spending.aggregate.count&quot;, &quot;2026039527976418750/2337345857&quot;)
+        self.check(&quot;spending.aggregate.change&quot;, &quot;-2151747081984712500/2337345857&quot;)
+
+    def test_spending_controls_and_earlier_definition(self):
+        self.check(&quot;spending.2014.6+.member&quot;, 1271)
+        self.check(&quot;spending.2019.5+.mean_size&quot;, &quot;171724/31809&quot;)
+        self.check(&quot;spending.2024.5+.mean_size&quot;, &quot;59520/11077&quot;)
+        self.check(&quot;spending.2014.overall.count&quot;, 1892000)
+        self.check(&quot;spending.2014.overall.household&quot;, 4948)
+        self.check(&quot;spending.aggregate.nominal_change&quot;, &quot;201319290787500/343273&quot;)
+        self.check(&quot;spending.2019.fixed_change&quot;, &quot;-1553013047/2716791&quot;)
+        self.check(&quot;spending.2024.fixed_change&quot;, &quot;-220401987505/404202667&quot;)
+
+    def test_companies_and_context(self):
+        self.check(&quot;companies.chinese.all.count.difference&quot;, -632)
+        self.check(&quot;companies.chinese.all.persons.difference&quot;, -37118)
+        self.check(&quot;companies.fast_food.all.persons.difference&quot;, -818)
+        self.check(&quot;activity.per_person.change&quot;, 17.56, 2)
+        self.check(&quot;activity.productivity.change&quot;, 21.07, 2)
+        self.check(&quot;rent.change&quot;, -8.46, 2)
+        self.check(&quot;imports.change&quot;, 0.10)
+        self.check(&quot;departures.2018.mainland_land_rail&quot;, 71657891)
+        self.check(&quot;departures.2025.mainland_land_rail&quot;, 93067068)
+
+    def test_pay_definitions_and_peers(self):
+        self.check(&quot;history.legacy.2015.real&quot;, 42.3)
+        self.check(&quot;history.legacy.2018.real&quot;, 46.668135)
+        self.check(&quot;history.expanded.2018.real&quot;, 46.481088)
+        self.check(&quot;history.expanded.2025.real&quot;, 51.690531)
+        self.check(&quot;peers.2019.retail.gap&quot;, 0)
+        self.check(&quot;peers.2019.security.gap&quot;, 16.666667)
+        self.check(&quot;peers.2025.all_industries.wage&quot;, 60.2)
+
+    def test_part_time_identity(self):
+        self.check(&quot;staffing.2019_2025.full_time&quot;, -39.3)
+        self.check(&quot;staffing.2019_2025.part_time&quot;, -1.9)
+        self.check(&quot;staffing.2019_2025.within&quot;, &quot;2798550810069457123/1451528732766321864&quot;)
+        self.check(&quot;staffing.2019_2025.between&quot;, &quot;1049142011203704077/1451528732766321864&quot;)
+        self.check(&quot;staffing.2019_2025.change&quot;, &quot;751050/283331&quot;)
+
+    def test_matched_payroll_and_precise_publication_levels(self):
+        self.check(&quot;payroll.2018.employees&quot;, 259457)
+        self.check(&quot;payroll.2021.employees&quot;, 208055)
+        self.check(&quot;payroll.headcount&quot;, -9323.719809)
+        self.check(&quot;payroll.average&quot;, -2408.480191)
+        self.check(&quot;payroll.change&quot;, -11732.2)
+        self.check(&quot;history.expanded.2020.level_based_change&quot;, -0.535219)
+        self.check(&quot;history.expanded.2023.level_based_change&quot;, 2.684542)
+        self.check(&quot;overseas.2015_2018.change&quot;, 13.832489)
+        self.check(&quot;history.2025.dispersion&quot;, 2.008457)
+        self.check(&quot;interim.non_chinese.q4_2025.published&quot;, 3.5)
+        self.check(&quot;interim.non_chinese.q4_2025.growth&quot;, 3.550296)
+
+    def test_interim_windows_and_published_rates(self):
+        self.check(&quot;interim.total.ytd.growth&quot;, 0.7)
+        self.check(&quot;interim.total.q3.growth&quot;, 2.1)
+        self.check(&quot;interim.total.q3.seasonal&quot;, 1.6)
+        self.check(&quot;interim.total.ytd.vs_2018&quot;, -20.775882)
+        self.check(&quot;interim.total.ytd.vs_2017avg&quot;, -19.064104)
+        self.check(&quot;interim.total.ytd.vs_2019&quot;, -16.420118)
+        self.check(&quot;interim.breadth.q3&quot;, 4)
+        self.check(&quot;interim.breadth.ytd&quot;, 2)
+        self.check(&quot;interim.chinese.jul_aug.growth&quot;, -3.799318)
+        self.check(&quot;interim.chinese.sep.growth&quot;, 9.2)
+        self.check(&quot;interim.h1.per_unit.vs_2025&quot;, 0.022755)
+        self.check(&quot;monitor.q3.affordability&quot;, 0.936494)
+        self.check(&quot;monitor.june.vacancies&quot;, -13.702980)
+        self.check(&quot;monitor.june.engaged&quot;, 0.027523)
+
+    def test_reject_missing_and_duplicate_inputs(self):
+        extra = extension.read_extra()
+        self.assertEqual(len(extra), extension.COUNT)
+        for rows in (extra[1:], extra + [extra[0]], extra + [self.core[0]]):
+            with self.assertRaises(ValueError):
+                extension.evaluate(self.core, rows)
+</code></pre></details><details id="pyproject"><summary>pyproject.toml</summary><pre tabindex="0"><code>[project]
+name = &quot;hong-kong-restaurants&quot;
+version = &quot;1.0.0&quot;
+description = &quot;Hong Kong restaurant trading, finances and living standards, 2015–2025&quot;
+requires-python = &quot;==3.13.2&quot;
+dependencies = []
+
+[tool.uv]
+required-version = &quot;==0.13.7&quot;
+package = false
+</code></pre></details><details id="uv"><summary>uv.lock</summary><pre tabindex="0"><code>version = 1
+revision = 5
+requires-python = &quot;==3.13.2&quot;
+
+[[package]]
+name = &quot;hong-kong-restaurants&quot;
+version = &quot;1.0.0&quot;
+source = { virtual = &quot;.&quot; }
+</code></pre></details><details id="expected"><summary>expected.json</summary><pre tabindex="0"><code>{
+  &quot;inputs&quot;: {
+    &quot;data/extension.csv&quot;: &quot;de6bd88fed604a302650038dc4c12ee62734d2dcabe922c40a030e7cf9d0c746&quot;,
+    &quot;data/extension.json&quot;: &quot;ab47824d10073bf4b91116502e8ba8bae2c6ca01052353ec3b9e9883a5c645da&quot;,
+    &quot;data/figure-rows.csv&quot;: &quot;0f6b86943d7b582a849984c5dff3db95272a2907feb0a6edb93fbae6cfbd4ccb&quot;,
+    &quot;data/observations.csv&quot;: &quot;99320a77e02f46f1182f6260a42f63ba1be1c7405ddaaec9e8c3e87029377b08&quot;,
+    &quot;data/sources.json&quot;: &quot;b95270b32a35b88752433f8a5de5a6bffeeac58b849df500188a1c578fa3465c&quot;
+  },
+  &quot;results&quot;: {
+    &quot;results/affordability.svg&quot;: &quot;4365a134accf1a2b35f30ed50ec4c14024f8980a5c16567519d928629e22e992&quot;,
+    &quot;results/bridge-zh.svg&quot;: &quot;c87e4c2b3ef5061f0a94cfe03d84c7e774b61f1e35ef6b35e45266fbbeb1c694&quot;,
+    &quot;results/bridge.svg&quot;: &quot;6b70e40fdfa010658ccd8e7051ff09016a3565d474efc1a8d90bef4ce7c52871&quot;,
+    &quot;results/costs.svg&quot;: &quot;be4d7c4c868521b26ef81ff10c2c82c202dbb3bcf42e664e922ae2eff5a9b694&quot;,
+    &quot;results/figure-values.csv&quot;: &quot;1cc7cd4bcfd1bcc434819942dffda733bad4b914a8db3eabeb94011dc54eb192&quot;,
+    &quot;results/formats.svg&quot;: &quot;aac1472e62b02c05943fb2326fcfb1199a9ef017eb2f7321538cb5891c2cc8c3&quot;,
+    &quot;results/margins.svg&quot;: &quot;5297a11d0e3b2350764d99d8fbae286405c423394e065415cf7802a918514a41&quot;,
+    &quot;results/metrics.csv&quot;: &quot;38a6e981b9129bb063c2bb021b59096558305cd97ea3b90257dd46385492e409&quot;,
+    &quot;results/pay.svg&quot;: &quot;d633d3ec0216598f6fe2216b82b14182b47c3107d3c6fbc966a9b3da4f2f6d9e&quot;,
+    &quot;results/spending.svg&quot;: &quot;377fbb404d70a011e7a4ee1726c16525e425135e69f571c34cc5ff9d9eef03aa&quot;,
+    &quot;results/trade-zh.svg&quot;: &quot;fd1acfe31782bdfed0ca6ceae11a43a28227c7b3ed566da1f583b15574c00fba&quot;,
+    &quot;results/trade.svg&quot;: &quot;3b443c1f81658dadb7e1df65ae78b99dec4d6cedd540f16da62018fbf0a31bd3&quot;,
+    &quot;results/travel.svg&quot;: &quot;9aca502f119a7716a031b8ef3a77d064a51dd30ef1bd37c5cb515d1eca8776fe&quot;
+  },
+  &quot;tests&quot;: 31
+}
+</code></pre></details></section>
+     <section class="sheet" id="data"><h2>Survey guide</h2><p>Use the <a href="extension.json">additional source cards</a> for the extended comparisons. To match the report charts, open the <a href="figure-values.csv">calculated figure entries</a> and use the exhibit code and row number in the corresponding chart data file. Start at 1 after the header. The files E23, E24 and E25 correspond to Figures 22, 23 and 24.</p><p class="">The statistical snapshot uses 7 and 9 December 2026 records in Hong Kong. The core observations end in 2025 or earlier. Additional observations include matched 2026 periods. Read the status, source flag, period and unit together. A provisional rate can differ from a rate computed from rounded published levels. Source cards give the recorded release where available, the snapshot date and SHA-256 of the upstream response, selected E501-1 member or HES report. Online tables can change.</p><p class="">Read observations.csv as UTF-8. Identify each value by source_id, source_period, source_frequency, statistic, unit and the full dimension_codes JSON object. Y means a year, M a month (including quarter ends) and S a survey round. HES card names include the survey round. A blank dimension denotes an aggregate where applicable.</p><p class="">Use source_locator with the pinned source version. dataSet offsets start at zero. Spreadsheet coordinates and PDF pages start at one. Numeric values retain source units and published precision, without grouping separators. An empty source flag means unmarked. It does not guarantee finality. The r flag marks four current-price rows in 2024–25 and one 2025 volume row in the wider consumption tables.</p><p><a class="" href="sources.json">Source dates and SHA-256 records</a></p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=625-68003">625-68003</a></b> · Restaurant receipts. Annual totals and five formats, 2015–25. Current HK$ million and volume index. Rebase each series individually.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=215-16010">215-16010</a></b> · Annual average establishment stocks, 2015–25. Sum the 20 rounded subclasses in the trading crosswalk. Combined returns can include several outlets.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=625-76101">625-76101</a></b> · Food services accounts. Five current HK$ million lines, 2015–25 overall and 2015–24 by financial group. All five 2025 lines are first-release estimates. Total receipts include other income and support where recorded.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=130-06606">130-06606</a></b> · Annual median monthly domestic household cash income in HK$, 2015–25. Empty household size denotes the pooled median. Six sizes end at six or more.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/data/stat_report/product/D5600001/att/D5600001B2026MM10B.zip">cpi-e501</a></b> · E501-1, Composite CPI. All items (0) and meals out and takeaway food (1.1). Annual 2015–25, May and June 2019–25, plus dining months spanning both expenditure surveys. Linked categories, with takeaway coverage broadened at the 2019/20 rebasing.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=510-60001">510-60001</a></b> · All-items Composite CPI cross-check on annual and wage windows. Never average the two sources together.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/data/stat_report/product/B1060003/att/B10600082020XXXXB0100.pdf#page=131">HES 2019/20</a></b> · Household Expenditure Survey, Table 7, PDF page 131. Six size bands and overall. Monthly dining per household in HK$ and estimated households. Merge 5 and 6+ by count. October 2019 to September 2020 overlaps pandemic disruption.</p><p><b><a class="" href="https://www.censtatd.gov.hk/wbr/B1060003/B10600032025XXXX/att/en/B10600032025XXXX.pdf#page=14">HES 2024/25</a></b> · Household Expenditure Survey, Table 3.5, PDF page 14. Five bands and overall, October 2024 to September 2025. Same two measures. Both surveys cover land-based domestic households outside Comprehensive Social Security Assistance and exclude overseas spending. Actual outlays reflect applicable concessions.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=220-23025">220-23025</a></b> · Annual Earnings and Hours Survey. Food services hourly HK$ at eight percentiles each May–June, 2019–25. Endpoint medians for five activities and two broad occupations, plus occupation counts in thousands. Excludes employees with zero hours during the reference period.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=220-23004">220-23004</a></b> · Employees in thousands, May–June 2019 and 2025. Total and five activities. Convert to persons and retain printed totals despite rounding.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=220-23015">220-23015</a></b> · Full-time median monthly HK$, food services and retail, May–June 2025.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=220-23034">220-23034</a></b> · Full-time median weekly working hours, food services and retail, May–June 2025. Separate medians cannot identify the same worker.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=215-16003">215-16003</a></b> · Division 56 persons engaged and vacancies, four quarter ends each year in 2015–25. Average stocks before calculating the vacancy rate.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=310-31012">310-31012</a></b> · Consumption expenditure in the domestic market, chained volume measure in HK$ million, 2018, 2023 and 2025. Compare percentage changes.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=310-31011">310-31011</a></b> · Current HK$ million, resident expenditure abroad divided by private consumption expenditure, 2015–25.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=420-57001">420-57001</a></b> · Travel-service imports, all partners, 2018 and 2024, HK$ million. EBOPS 4 covers travel, 040101_MS travellers and 040102_MS students.</p><p><b><a class="" href="https://www.censtatd.gov.hk/en/web_table.html?id=420-57002">420-57002</a></b> · Mainland China (PCN), travel-service imports, same two years and units. Divide by all travel. Bound non-study allocation using both tables. No meal-specific split.</p></section>
+     <section class="sheet" id="rights"><h2>Credits and rights</h2><p>Private retail market rent indices come from the Rating and Valuation Department via DATA.GOV.HK. Resident crossing statistics are credited to the Security Bureau and Immigration Department. Original figures © Government of the Hong Kong Special Administrative Region. Weida Feng selected observations, matched periods and calculated changes. Individual journey counts can include repeat travellers. See the <a href="https://data.gov.hk/en/terms-and-conditions">portal terms</a> and <a href="https://www.censtatd.gov.hk/en/page_31.html">Census and Statistics Department notice</a>.</p><p>Weida Feng led this independent study, chose the benchmarks and directed the analysis. AI tools assisted with coding, validation, visualization, drafting, translation and editing.</p><p>Credit the Census and Statistics Department website. Original statistics © Government of the Hong Kong Special Administrative Region. Weida Feng selected and normalized the data and calculated all comparisons. Preserve the credits and identify changes when copying. See the <a class="" href="https://www.censtatd.gov.hk/en/page_31.html">Intellectual Property Rights Notice</a>. Travel data come directly from the Department and are also catalogued by DATA.GOV.HK. No official endorsement is implied.</p>
+     <p>Rights in the original writing, translations and chart designs are reserved. Only the project-owned Python source and tests carry the <a href="https://github.com/weida-feng/Hong-Kong-Restaurant-Industry/blob/main/LICENSE">MIT licence</a>. The licence excludes the statistical data, publications, artwork, fonts and films. Third-party terms remain separate.</p>
+     <p>Unmodified Adobe typefaces under the SIL Open Font License 1.1</p><p><a class="" href="fonts/SourceSerif4-LICENSE.md">Source Serif 4</a> · <a class="" href="fonts/SourceSans3-LICENSE.md">Source Sans 3</a> · <a class="" href="fonts/Serif-LICENSE.txt">Source Han Serif HK</a> · <a class="" href="fonts/Sans-LICENSE.txt">Source Han Sans HK</a></p></section></main>
+<footer class="wrap"><p>Data from the Census and Statistics Department website. Original statistics © Government of the Hong Kong Special Administrative Region. Weida Feng selected, aligned and transformed the series and drew the figures.</p><p><a class="" href="source.html#rights">Credits and rights</a> · <a class="" href="index.html">Study home</a> · <a class="" href="report.html">Full report</a> · <a class="" href="source.html">Code and data</a></p></footer></body></html>

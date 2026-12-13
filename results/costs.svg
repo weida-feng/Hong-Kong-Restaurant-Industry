@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-costs-title chart-costs-desc" lang="en" font-family="Source Sans 3, Arial, sans-serif">
+<title id="chart-costs-title">Food services gross surplus as a share of total receipts</title>
+<desc id="chart-costs-desc">2015 7.30%. 2016 7.35%. 2017 7.19%. 2018 7.00%. 2019 6.61%. 2020 6.55%. 2021 3.10%. 2022 3.34%. 2023 2.06%. 2024 1.72%. 2025 1.72%. First release for 2025.</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">Food services gross surplus margin (%)  ·  2015–2025</text>
+<text x="36.00" y="238.00" text-anchor="end" fill="#506578" font-size="14" font-weight="400">0</text>
+<line x1="45.00" y1="233.00" x2="520.00" y2="233.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="36.00" y="190.00" text-anchor="end" fill="#506578" font-size="14" font-weight="400">2</text>
+<line x1="45.00" y1="185.00" x2="520.00" y2="185.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="36.00" y="142.00" text-anchor="end" fill="#506578" font-size="14" font-weight="400">4</text>
+<line x1="45.00" y1="137.00" x2="520.00" y2="137.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="36.00" y="94.00" text-anchor="end" fill="#506578" font-size="14" font-weight="400">6</text>
+<line x1="45.00" y1="89.00" x2="520.00" y2="89.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="36.00" y="46.00" text-anchor="end" fill="#506578" font-size="14" font-weight="400">8</text>
+<line x1="45.00" y1="41.00" x2="520.00" y2="41.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="45.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2015</text>
+<text x="92.50" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2016</text>
+<text x="140.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2017</text>
+<text x="187.50" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2018</text>
+<text x="235.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2019</text>
+<text x="282.50" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2020</text>
+<text x="330.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2021</text>
+<text x="377.50" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2022</text>
+<text x="425.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2023</text>
+<text x="472.50" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2024</text>
+<text x="520.00" y="256.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">2025</text>
+<line x1="45.00" y1="57.72" x2="92.50" y2="56.51" stroke="#23557C" stroke-width="3"/>
+<line x1="92.50" y1="56.51" x2="140.00" y2="60.36" stroke="#23557C" stroke-width="3"/>
+<line x1="140.00" y1="60.36" x2="187.50" y2="65.11" stroke="#23557C" stroke-width="3"/>
+<line x1="187.50" y1="65.11" x2="235.00" y2="74.34" stroke="#23557C" stroke-width="3"/>
+<line x1="235.00" y1="74.34" x2="282.50" y2="75.89" stroke="#23557C" stroke-width="3"/>
+<line x1="282.50" y1="75.89" x2="330.00" y2="158.56" stroke="#23557C" stroke-width="3"/>
+<line x1="330.00" y1="158.56" x2="377.50" y2="152.95" stroke="#23557C" stroke-width="3"/>
+<line x1="377.50" y1="152.95" x2="425.00" y2="183.61" stroke="#23557C" stroke-width="3"/>
+<line x1="425.00" y1="183.61" x2="472.50" y2="191.75" stroke="#23557C" stroke-width="3"/>
+<line x1="472.50" y1="191.75" x2="520.00" y2="191.63" stroke="#23557C" stroke-width="3"/>
+<circle cx="45.00" cy="57.72" r="4" fill="#23557C"/>
+<circle cx="92.50" cy="56.51" r="4" fill="#23557C"/>
+<circle cx="140.00" cy="60.36" r="4" fill="#23557C"/>
+<circle cx="187.50" cy="65.11" r="4" fill="#23557C"/>
+<text x="187.50" y="53.11" text-anchor="middle" fill="#23557C" font-size="15" font-weight="600">7.00%</text>
+<circle cx="235.00" cy="74.34" r="4" fill="#23557C"/>
+<circle cx="282.50" cy="75.89" r="4" fill="#23557C"/>
+<text x="282.50" y="63.89" text-anchor="middle" fill="#23557C" font-size="15" font-weight="600">6.55%</text>
+<circle cx="330.00" cy="158.56" r="4" fill="#23557C"/>
+<text x="330.00" y="180.56" text-anchor="middle" fill="#23557C" font-size="15" font-weight="600">3.10%</text>
+<circle cx="377.50" cy="152.95" r="4" fill="#23557C"/>
+<circle cx="425.00" cy="183.61" r="4" fill="#23557C"/>
+<text x="425.00" y="205.61" text-anchor="middle" fill="#23557C" font-size="15" font-weight="600">2.06%</text>
+<circle cx="472.50" cy="191.75" r="4" fill="#23557C"/>
+<circle cx="520.00" cy="191.63" r="4" fill="#23557C"/>
+<text x="533.00" y="188.63" text-anchor="start" fill="#23557C" font-size="14" font-weight="600">Gross surplus margin</text>
+<text x="533.00" y="212.63" text-anchor="start" fill="#23557C" font-size="21" font-weight="600">1.72%</text>
+<text x="533.00" y="233.63" text-anchor="start" fill="#506578" font-size="13" font-weight="400">2025 first release</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 625-76101</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · Study ratio of surplus to receipts</text>
+</svg>

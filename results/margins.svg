@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="312" viewBox="0 0 700 312" role="img" aria-labelledby="chart-margins-title chart-margins-desc" lang="en" font-family="Source Sans 3, Arial, sans-serif">
+<title id="chart-margins-title">Food services gross surplus margin by financial group (%)</title>
+<desc id="chart-margins-desc">2018 / 2024. Chinese restaurants 4.33% / 0.66%. Fast food shops 11.81% / 2.18%. Other food services 7.82% / 2.38%.</desc>
+<text x="8.00" y="18.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="600">Food services gross surplus margin by financial group (%)</text>
+<text x="8.00" y="47.00" text-anchor="start" fill="#506578" font-size="14" font-weight="600">Group</text>
+<circle cx="509.00" cy="42.00" r="5" fill="#23557C"/>
+<text x="579.00" y="47.00" text-anchor="end" fill="#23557C" font-size="14" font-weight="600">2018</text>
+<rect x="611.00" y="37.00" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="688.00" y="47.00" text-anchor="end" fill="#9B4938" font-size="14" font-weight="600">2024</text>
+<text x="190.00" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">0</text>
+<line x1="190.00" y1="56.00" x2="190.00" y2="262.00" stroke="#506578" stroke-width="1"/>
+<text x="256.50" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">3</text>
+<line x1="256.50" y1="56.00" x2="256.50" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="323.00" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">6</text>
+<line x1="323.00" y1="56.00" x2="323.00" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="389.50" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">9</text>
+<line x1="389.50" y1="56.00" x2="389.50" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="456.00" y="47.00" text-anchor="middle" fill="#506578" font-size="13" font-weight="400">12</text>
+<line x1="456.00" y1="56.00" x2="456.00" y2="262.00" stroke="#D7DFE5" stroke-width="1"/>
+<line x1="285.90" y1="91.00" x2="204.65" y2="91.00" stroke="#506578" stroke-width="2"/>
+<circle cx="285.90" cy="91.00" r="5" fill="#23557C"/>
+<rect x="199.65" y="86.00" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="96.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">Chinese restaurants</text>
+<text x="579.00" y="96.00" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">4.33%</text>
+<text x="688.00" y="96.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">0.66%</text>
+<line x1="451.79" y1="159.00" x2="238.26" y2="159.00" stroke="#506578" stroke-width="2"/>
+<circle cx="451.79" cy="159.00" r="5" fill="#23557C"/>
+<rect x="233.26" y="154.00" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="164.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">Fast food shops</text>
+<text x="579.00" y="164.00" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">11.81%</text>
+<text x="688.00" y="164.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">2.18%</text>
+<line x1="363.25" y1="227.00" x2="242.81" y2="227.00" stroke="#506578" stroke-width="2"/>
+<circle cx="363.25" cy="227.00" r="5" fill="#23557C"/>
+<rect x="237.81" y="222.00" width="10.00" height="10.00" fill="#9B4938"/>
+<text x="8.00" y="232.00" text-anchor="start" fill="#1F2933" font-size="15" font-weight="400">Other food services</text>
+<text x="579.00" y="232.00" text-anchor="end" fill="#23557C" font-size="15" font-weight="600">7.82%</text>
+<text x="688.00" y="232.00" text-anchor="end" fill="#9B4938" font-size="15" font-weight="600">2.38%</text>
+<line x1="8.00" y1="276.00" x2="692.00" y2="276.00" stroke="#D7DFE5" stroke-width="1"/>
+<text x="8.00" y="291.00" text-anchor="start" fill="#506578" font-size="12" font-weight="400">Census and Statistics Department website · 625-76101</text>
+<text x="8.00" y="306.00" text-anchor="start" fill="#506578" font-size="11.5" font-weight="400">Original statistics © Government of the Hong Kong Special Administrative Region · Study ratios of gross surplus to receipts</text>
+</svg>

@@ -1,0 +1,3321 @@
+{
+  "assignment": "AT12",
+  "title": "AT12  Resident travel and access",
+  "sources": "Census and Statistics Department website. Original statistics © Government of the Hong Kong Special Administrative Region. Weida Feng selected and aligned the data and calculated the comparisons. Departure counts also credit the Immigration Department and Security Bureau, Government of the Hong Kong Special Administrative Region.",
+  "conventions": "Published precision and flags follow the source. Empty fields indicate unavailable or inapplicable values. Exact ratios may use numerator/denominator strings. See the corresponding Technical Appendix section for definitions and exceptions.",
+  "series": {
+    "e21-values": [
+      {
+        "result_id": "E21-budget-2015",
+        "window": "2015",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "14225500/1593091",
+        "exact_fraction": "14225500/1593091",
+        "unit": "percent",
+        "display": "8.93",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2016",
+        "window": "2016",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "14976700/1650101",
+        "exact_fraction": "14976700/1650101",
+        "unit": "percent",
+        "display": "9.08",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2017",
+        "window": "2017",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "629824/71375",
+        "exact_fraction": "629824/71375",
+        "unit": "percent",
+        "display": "8.82",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2018",
+        "window": "2018",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "16561000/1936427",
+        "exact_fraction": "16561000/1936427",
+        "unit": "percent",
+        "display": "8.55",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2019",
+        "window": "2019",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "427275/49343",
+        "exact_fraction": "427275/49343",
+        "unit": "percent",
+        "display": "8.66",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2020",
+        "window": "2020",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "145550/68277",
+        "exact_fraction": "145550/68277",
+        "unit": "percent",
+        "display": "2.13",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2021",
+        "window": "2021",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "588375/465881",
+        "exact_fraction": "588375/465881",
+        "unit": "percent",
+        "display": "1.26",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2022",
+        "window": "2022",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "7517/3727",
+        "exact_fraction": "7517/3727",
+        "unit": "percent",
+        "display": "2.02",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2023",
+        "window": "2023",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "14954300/2087569",
+        "exact_fraction": "14954300/2087569",
+        "unit": "percent",
+        "display": "7.16",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-budget-2024",
+        "window": "2024",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "741004/85779",
+        "exact_fraction": "741004/85779",
+        "unit": "percent",
+        "display": "8.64",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-budget-2025",
+        "window": "2025",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "19387100/2205779",
+        "exact_fraction": "19387100/2205779",
+        "unit": "percent",
+        "display": "8.79",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-range-min",
+        "window": "2015–2018",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "16561000/1936427",
+        "exact_fraction": "16561000/1936427",
+        "unit": "percent",
+        "display": "8.55",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-range-max",
+        "window": "2015–2018",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "14976700/1650101",
+        "exact_fraction": "14976700/1650101",
+        "unit": "percent",
+        "display": "9.08",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-mainland-2018",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "741775/25904",
+        "exact_fraction": "741775/25904",
+        "unit": "percent",
+        "display": "28.64",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2018-all_travel_hkd_mn",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "207232",
+        "exact_fraction": "207232",
+        "unit": "nominal HK$ million",
+        "display": "207,232",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2018-mainland_hkd_mn",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "59342",
+        "exact_fraction": "59342",
+        "unit": "nominal HK$ million",
+        "display": "59,342",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2018-other_destinations_hkd_mn",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "147890",
+        "exact_fraction": "147890",
+        "unit": "nominal HK$ million",
+        "display": "147,890",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-mainland-2024",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "9181300/222683",
+        "exact_fraction": "9181300/222683",
+        "unit": "percent",
+        "display": "41.23",
+        "display_unit": "percent",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2024-all_travel_hkd_mn",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "222683",
+        "exact_fraction": "222683",
+        "unit": "nominal HK$ million",
+        "display": "222,683",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2024-mainland_hkd_mn",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "91813",
+        "exact_fraction": "91813",
+        "unit": "nominal HK$ million",
+        "display": "91,813",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2024-other_destinations_hkd_mn",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "130870",
+        "exact_fraction": "130870",
+        "unit": "nominal HK$ million",
+        "display": "130,870",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-mix-mainland_hkd_mn",
+        "window": "2018–2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "32471",
+        "exact_fraction": "32471",
+        "unit": "nominal HK$ million",
+        "display": "+32,471",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-mix-other_destinations_hkd_mn",
+        "window": "2018–2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "-17020",
+        "exact_fraction": "-17020",
+        "unit": "nominal HK$ million",
+        "display": "−17,020",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-early-overseas",
+        "window": "2015–2018",
+        "population": "Hong Kong residents' overseas expenditure",
+        "reference": "",
+        "exact": "13.832489",
+        "exact_fraction": "13832489/1000000",
+        "unit": "percent change in real levels",
+        "display": "13.83",
+        "display_unit": "percent change in real levels",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-early-trade",
+        "window": "2015–2018",
+        "population": "Hong Kong restaurant receipts, all restaurant types",
+        "reference": "",
+        "exact": "5.294118",
+        "exact_fraction": "2647059/500000",
+        "unit": "percent change in real levels",
+        "display": "5.29",
+        "display_unit": "percent change in real levels",
+        "vintage": "2026-12-07",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2015",
+        "window": "2015",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "142255",
+        "exact_fraction": "142255",
+        "unit": "nominal HK$ million",
+        "display": "142,255",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2015",
+        "window": "2015",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1593091",
+        "exact_fraction": "1593091",
+        "unit": "nominal HK$ million",
+        "display": "1,593,091",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2016",
+        "window": "2016",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "149767",
+        "exact_fraction": "149767",
+        "unit": "nominal HK$ million",
+        "display": "149,767",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2016",
+        "window": "2016",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1650101",
+        "exact_fraction": "1650101",
+        "unit": "nominal HK$ million",
+        "display": "1,650,101",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2017",
+        "window": "2017",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "157456",
+        "exact_fraction": "157456",
+        "unit": "nominal HK$ million",
+        "display": "157,456",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2017",
+        "window": "2017",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1784375",
+        "exact_fraction": "1784375",
+        "unit": "nominal HK$ million",
+        "display": "1,784,375",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2018",
+        "window": "2018",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "165610",
+        "exact_fraction": "165610",
+        "unit": "nominal HK$ million",
+        "display": "165,610",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2018",
+        "window": "2018",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1936427",
+        "exact_fraction": "1936427",
+        "unit": "nominal HK$ million",
+        "display": "1,936,427",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2019",
+        "window": "2019",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "170910",
+        "exact_fraction": "170910",
+        "unit": "nominal HK$ million",
+        "display": "170,910",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2019",
+        "window": "2019",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1973720",
+        "exact_fraction": "1973720",
+        "unit": "nominal HK$ million",
+        "display": "1,973,720",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2020",
+        "window": "2020",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "37843",
+        "exact_fraction": "37843",
+        "unit": "nominal HK$ million",
+        "display": "37,843",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2020",
+        "window": "2020",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1775202",
+        "exact_fraction": "1775202",
+        "unit": "nominal HK$ million",
+        "display": "1,775,202",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2021",
+        "window": "2021",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "23535",
+        "exact_fraction": "23535",
+        "unit": "nominal HK$ million",
+        "display": "23,535",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2021",
+        "window": "2021",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1863524",
+        "exact_fraction": "1863524",
+        "unit": "nominal HK$ million",
+        "display": "1,863,524",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2022",
+        "window": "2022",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "37585",
+        "exact_fraction": "37585",
+        "unit": "nominal HK$ million",
+        "display": "37,585",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2022",
+        "window": "2022",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "1863500",
+        "exact_fraction": "1863500",
+        "unit": "nominal HK$ million",
+        "display": "1,863,500",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2023",
+        "window": "2023",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "149543",
+        "exact_fraction": "149543",
+        "unit": "nominal HK$ million",
+        "display": "149,543",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_pce-2023",
+        "window": "2023",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "2087569",
+        "exact_fraction": "2087569",
+        "unit": "nominal HK$ million",
+        "display": "2,087,569",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-nominal_abroad-2024",
+        "window": "2024",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "185251",
+        "exact_fraction": "185251",
+        "unit": "nominal HK$ million",
+        "display": "185,251",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-nominal_pce-2024",
+        "window": "2024",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "2144475",
+        "exact_fraction": "2144475",
+        "unit": "nominal HK$ million",
+        "display": "2,144,475",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-nominal_abroad-2025",
+        "window": "2025",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "193871",
+        "exact_fraction": "193871",
+        "unit": "nominal HK$ million",
+        "display": "193,871",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-nominal_pce-2025",
+        "window": "2025",
+        "population": "Hong Kong resident private consumption, current prices",
+        "reference": "",
+        "exact": "2205779",
+        "exact_fraction": "2205779",
+        "unit": "nominal HK$ million",
+        "display": "2,205,779",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": "r"
+      },
+      {
+        "result_id": "E21-imports-2018-study_hkd_mn",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "19775",
+        "exact_fraction": "19775",
+        "unit": "nominal HK$ million",
+        "display": "19,775",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2018-nonstudy_hkd_mn",
+        "window": "2018",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "187457",
+        "exact_fraction": "187457",
+        "unit": "nominal HK$ million",
+        "display": "187,457",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2024-study_hkd_mn",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "23150",
+        "exact_fraction": "23150",
+        "unit": "nominal HK$ million",
+        "display": "23,150",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      },
+      {
+        "result_id": "E21-imports-2024-nonstudy_hkd_mn",
+        "window": "2024",
+        "population": "Hong Kong nominal travel-service imports",
+        "reference": "",
+        "exact": "199533",
+        "exact_fraction": "199533",
+        "unit": "nominal HK$ million",
+        "display": "199,533",
+        "display_unit": "nominal HK$ million",
+        "vintage": "2026-12-09",
+        "status": "accepted",
+        "source_flags": ""
+      }
+    ],
+    "macro": {
+      "annual": {
+        "2015": {
+          "nominal_overseas_share_pct": "14225500/1593091",
+          "real_abroad_per_resident": "1519900000/72913",
+          "real_domestic_market": "2122198",
+          "real_household_income": "92563717/1000000",
+          "real_nonresident_domestic": "346104",
+          "real_private_consumption": "1938041",
+          "real_resident_abroad": "151990",
+          "real_restaurant_volume": "136",
+          "resident_population_thousands": "72913/10"
+        },
+        "2016": {
+          "nominal_overseas_share_pct": "14976700/1650101",
+          "real_abroad_per_resident": "804500000/36683",
+          "real_domestic_market": "2121526",
+          "real_household_income": "45918229/500000",
+          "real_nonresident_domestic": "316617",
+          "real_private_consumption": "1976893",
+          "real_resident_abroad": "160900",
+          "real_restaurant_volume": "1357/10",
+          "resident_population_thousands": "36683/5"
+        },
+        "2017": {
+          "nominal_overseas_share_pct": "629824/71375",
+          "real_abroad_per_resident": "139442500/6161",
+          "real_domestic_market": "2228541",
+          "real_household_income": "23875969/250000",
+          "real_nonresident_domestic": "321522",
+          "real_private_consumption": "2085577",
+          "real_resident_abroad": "167331",
+          "real_restaurant_volume": "694/5",
+          "resident_population_thousands": "36966/5"
+        },
+        "2018": {
+          "nominal_overseas_share_pct": "16561000/1936427",
+          "real_abroad_per_resident": "865070000/37263",
+          "real_domestic_market": "2360883",
+          "real_household_income": "100",
+          "real_nonresident_domestic": "349758",
+          "real_private_consumption": "2195919",
+          "real_resident_abroad": "173014",
+          "real_restaurant_volume": "716/5",
+          "resident_population_thousands": "37263/5"
+        },
+        "2019": {
+          "nominal_overseas_share_pct": "427275/49343",
+          "real_abroad_per_resident": "1801020000/75079",
+          "real_domestic_market": "2263904",
+          "real_household_income": "98893821/1000000",
+          "real_nonresident_domestic": "275551",
+          "real_private_consumption": "2178408",
+          "real_resident_abroad": "180102",
+          "real_restaurant_volume": "1317/10",
+          "resident_population_thousands": "75079/10"
+        },
+        "2020": {
+          "nominal_overseas_share_pct": "145550/68277",
+          "real_abroad_per_resident": "40033000/7481",
+          "real_domestic_market": "1947238",
+          "real_household_income": "46748503/500000",
+          "real_nonresident_domestic": "28642",
+          "real_private_consumption": "1947514",
+          "real_resident_abroad": "40033",
+          "real_restaurant_volume": "923/10",
+          "resident_population_thousands": "7481"
+        },
+        "2021": {
+          "nominal_overseas_share_pct": "588375/465881",
+          "real_abroad_per_resident": "237700000/74131",
+          "real_domestic_market": "2063349",
+          "real_household_income": "46056957/500000",
+          "real_nonresident_domestic": "17712",
+          "real_private_consumption": "2056034",
+          "real_resident_abroad": "23770",
+          "real_restaurant_volume": "1059/10",
+          "resident_population_thousands": "74131/10"
+        },
+        "2022": {
+          "nominal_overseas_share_pct": "7517/3727",
+          "real_abroad_per_resident": "367040000/73461",
+          "real_domestic_market": "2013522",
+          "real_household_income": "1861001/20000",
+          "real_nonresident_domestic": "27906",
+          "real_private_consumption": "2010747",
+          "real_resident_abroad": "36704",
+          "real_restaurant_volume": "959/10",
+          "resident_population_thousands": "73461/10"
+        },
+        "2023": {
+          "nominal_overseas_share_pct": "14954300/2087569",
+          "real_abroad_per_resident": "85660000/4433",
+          "real_domestic_market": "2171888",
+          "real_household_income": "96582689/1000000",
+          "real_nonresident_domestic": "167308",
+          "real_private_consumption": "2148173",
+          "real_resident_abroad": "145622",
+          "real_restaurant_volume": "1167/10",
+          "resident_population_thousands": "75361/10"
+        },
+        "2024": {
+          "nominal_overseas_share_pct": "741004/85779",
+          "real_abroad_per_resident": "1852510000/75241",
+          "real_domestic_market": "2138720",
+          "real_household_income": "23740619/250000",
+          "real_nonresident_domestic": "179496",
+          "real_private_consumption": "2144475",
+          "real_resident_abroad": "185251",
+          "real_restaurant_volume": "569/5",
+          "resident_population_thousands": "75241/10"
+        },
+        "2025": {
+          "nominal_overseas_share_pct": "19387100/2205779",
+          "real_abroad_per_resident": "1910860000/74989",
+          "real_domestic_market": "2186722",
+          "real_household_income": "93567251/1000000",
+          "real_nonresident_domestic": "197521",
+          "real_private_consumption": "2180287",
+          "real_resident_abroad": "191086",
+          "real_restaurant_volume": "564/5",
+          "resident_population_thousands": "74989/10"
+        }
+      },
+      "benchmarks": {
+        "2017–2018": {
+          "end_year": 2025,
+          "overseas_share_change_pp": "437170306400/4103633457379",
+          "overseas_share_reference_pct": "16153300/1860401",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "3522617815643300/315725951159551",
+            "real_domestic_market": "-1349875/286839",
+            "real_household_income": "-215311/50000",
+            "real_nonresident_domestic": "-690595/16782",
+            "real_private_consumption": "988475/535187",
+            "real_resident_abroad": "836540/68069",
+            "real_restaurant_volume": "-20"
+          },
+          "reference_years": [
+            2017,
+            2018
+          ]
+        },
+        "2018": {
+          "end_year": 2025,
+          "overseas_share_change_pp": "1011797872700/4271330011633",
+          "overseas_share_reference_pct": "16561000/1936427",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "63336419500/6487073423",
+            "real_domestic_market": "-17416100/2360883",
+            "real_household_income": "-6432749/1000000",
+            "real_nonresident_domestic": "-7611850/174879",
+            "real_private_consumption": "-1563200/2195919",
+            "real_resident_abroad": "903600/86507",
+            "real_restaurant_volume": "-3800/179"
+          },
+          "reference_years": [
+            2018
+          ]
+        },
+        "2019": {
+          "end_year": 2025,
+          "overseas_share_change_pp": "14143453075/108839753197",
+          "overseas_share_reference_pct": "427275/49343",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "42043845800/6752834439",
+            "real_domestic_market": "-964775/282988",
+            "real_household_income": "-107723/20000",
+            "real_nonresident_domestic": "-7803000/275551",
+            "real_private_consumption": "46975/544602",
+            "real_resident_abroad": "549200/90051",
+            "real_restaurant_volume": "-6300/439"
+          },
+          "reference_years": [
+            2019
+          ]
+        }
+      },
+      "intervals": {
+        "2015–2018": {
+          "end_year": 2018,
+          "overseas_share_change_pp": "-1163462237500/3084904425857",
+          "overseas_share_reference_pct": "14225500/1593091",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "6438815210/566360337",
+            "real_domestic_market": "11934250/1061099",
+            "real_household_income": "743628300/92563717",
+            "real_nonresident_domestic": "5075/4807",
+            "real_private_consumption": "25787800/1938041",
+            "real_resident_abroad": "210240/15199",
+            "real_restaurant_volume": "90/17"
+          },
+          "reference_years": [
+            2015
+          ]
+        },
+        "2018–2019": {
+          "end_year": 2019,
+          "overseas_share_change_pp": "10217423425/95549117461",
+          "overseas_share_reference_pct": "16561000/1936427",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "21628177300/6494859053",
+            "real_domestic_market": "-9697900/2360883",
+            "real_household_income": "-1106179/1000000",
+            "real_nonresident_domestic": "-3710350/174879",
+            "real_private_consumption": "-583700/731973",
+            "real_resident_abroad": "354400/86507",
+            "real_restaurant_volume": "-2875/358"
+          },
+          "reference_years": [
+            2018
+          ]
+        },
+        "2019–2022": {
+          "end_year": 2022,
+          "overseas_share_change_pp": "-1221542594/183901361",
+          "overseas_share_reference_pct": "427275/49343",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "-523738670300/6615236511",
+            "real_domestic_market": "-3129775/282988",
+            "real_household_income": "-584377100/98893821",
+            "real_nonresident_domestic": "-24764500/275551",
+            "real_private_consumption": "-1397175/181534",
+            "real_resident_abroad": "-7169900/90051",
+            "real_restaurant_volume": "-35800/1317"
+          },
+          "reference_years": [
+            2019
+          ]
+        },
+        "2022–2023": {
+          "end_year": 2023,
+          "overseas_share_change_pp": "40042419927/7780369663",
+          "overseas_share_reference_pct": "7517/3727",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "5831976175/20338604",
+            "real_domestic_market": "7918300/1006761",
+            "real_household_income": "7065278/1861001",
+            "real_nonresident_domestic": "6970100/13953",
+            "real_private_consumption": "13742600/2010747",
+            "real_resident_abroad": "1361475/4588",
+            "real_restaurant_volume": "20800/959"
+          },
+          "reference_years": [
+            2022
+          ]
+        },
+        "2023–2025": {
+          "end_year": 2025,
+          "overseas_share_change_pp": "7486028060200/4604715861251",
+          "overseas_share_reference_pct": "14954300/2087569",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "330207200/10360577",
+            "real_domestic_market": "185425/271486",
+            "real_household_income": "-301543800/96582689",
+            "real_nonresident_domestic": "755325/41827",
+            "real_private_consumption": "3211400/2148173",
+            "real_resident_abroad": "2273200/72811",
+            "real_restaurant_volume": "-1300/389"
+          },
+          "reference_years": [
+            2023
+          ]
+        },
+        "2024–2025": {
+          "end_year": 2025,
+          "overseas_share_change_pp": "28514988784/189209516841",
+          "overseas_share_reference_pct": "741004/85779",
+          "real_changes_pct": {
+            "real_abroad_per_resident": "48571448700/13891787239",
+            "real_domestic_market": "120005/53468",
+            "real_household_income": "-34880625/23740619",
+            "real_nonresident_domestic": "450625/44874",
+            "real_private_consumption": "143248/85779",
+            "real_resident_abroad": "583500/185251",
+            "real_restaurant_volume": "-500/569"
+          },
+          "reference_years": [
+            2024
+          ]
+        }
+      },
+      "nominal_overseas_share_pct": {
+        "2010": "5254200/545117",
+        "2011": "5705800/612201",
+        "2012": "12103900/1314969",
+        "2013": "6425700/706529",
+        "2014": "841025/93923",
+        "2015": "14225500/1593091",
+        "2016": "14976700/1650101",
+        "2017": "629824/71375",
+        "2018": "16561000/1936427",
+        "2019": "427275/49343",
+        "2020": "145550/68277",
+        "2021": "588375/465881",
+        "2022": "7517/3727",
+        "2023": "14954300/2087569",
+        "2024": "741004/85779",
+        "2025": "19387100/2205779"
+      },
+      "share_ranges": {
+        "2010–2019": {
+          "max": "5254200/545117",
+          "max_year": 2010,
+          "min": "16561000/1936427",
+          "min_year": 2018,
+          "years": [
+            2010,
+            2019
+          ]
+        },
+        "2015–2018": {
+          "max": "14976700/1650101",
+          "max_year": 2016,
+          "min": "16561000/1936427",
+          "min_year": 2018,
+          "years": [
+            2015,
+            2018
+          ]
+        }
+      },
+      "source_cells": {
+        "nominal_abroad": {
+          "2010": {
+            "locator": "dataSet/1768",
+            "period": "2010",
+            "source_flag": "",
+            "value": "105084"
+          },
+          "2011": {
+            "locator": "dataSet/1813",
+            "period": "2011",
+            "source_flag": "",
+            "value": "114116"
+          },
+          "2012": {
+            "locator": "dataSet/1858",
+            "period": "2012",
+            "source_flag": "",
+            "value": "121039"
+          },
+          "2013": {
+            "locator": "dataSet/1903",
+            "period": "2013",
+            "source_flag": "",
+            "value": "128514"
+          },
+          "2014": {
+            "locator": "dataSet/1948",
+            "period": "2014",
+            "source_flag": "",
+            "value": "134564"
+          },
+          "2015": {
+            "locator": "dataSet/1993",
+            "period": "2015",
+            "source_flag": "",
+            "value": "142255"
+          },
+          "2016": {
+            "locator": "dataSet/2038",
+            "period": "2016",
+            "source_flag": "",
+            "value": "149767"
+          },
+          "2017": {
+            "locator": "dataSet/2083",
+            "period": "2017",
+            "source_flag": "",
+            "value": "157456"
+          },
+          "2018": {
+            "locator": "dataSet/2128",
+            "period": "2018",
+            "source_flag": "",
+            "value": "165610"
+          },
+          "2019": {
+            "locator": "dataSet/2173",
+            "period": "2019",
+            "source_flag": "",
+            "value": "170910"
+          },
+          "2020": {
+            "locator": "dataSet/2218",
+            "period": "2020",
+            "source_flag": "",
+            "value": "37843"
+          },
+          "2021": {
+            "locator": "dataSet/2263",
+            "period": "2021",
+            "source_flag": "",
+            "value": "23535"
+          },
+          "2022": {
+            "locator": "dataSet/2308",
+            "period": "2022",
+            "source_flag": "",
+            "value": "37585"
+          },
+          "2023": {
+            "locator": "dataSet/2353",
+            "period": "2023",
+            "source_flag": "",
+            "value": "149543"
+          },
+          "2024": {
+            "locator": "dataSet/2398",
+            "period": "2024",
+            "source_flag": "r",
+            "value": "185251"
+          },
+          "2025": {
+            "locator": "dataSet/2443",
+            "period": "2025",
+            "source_flag": "r",
+            "value": "193871"
+          }
+        },
+        "nominal_pce": {
+          "2010": {
+            "locator": "dataSet/1763",
+            "period": "2010",
+            "source_flag": "",
+            "value": "1090234"
+          },
+          "2011": {
+            "locator": "dataSet/1808",
+            "period": "2011",
+            "source_flag": "",
+            "value": "1224402"
+          },
+          "2012": {
+            "locator": "dataSet/1853",
+            "period": "2012",
+            "source_flag": "",
+            "value": "1314969"
+          },
+          "2013": {
+            "locator": "dataSet/1898",
+            "period": "2013",
+            "source_flag": "",
+            "value": "1413058"
+          },
+          "2014": {
+            "locator": "dataSet/1943",
+            "period": "2014",
+            "source_flag": "",
+            "value": "1502768"
+          },
+          "2015": {
+            "locator": "dataSet/1988",
+            "period": "2015",
+            "source_flag": "",
+            "value": "1593091"
+          },
+          "2016": {
+            "locator": "dataSet/2033",
+            "period": "2016",
+            "source_flag": "",
+            "value": "1650101"
+          },
+          "2017": {
+            "locator": "dataSet/2078",
+            "period": "2017",
+            "source_flag": "",
+            "value": "1784375"
+          },
+          "2018": {
+            "locator": "dataSet/2123",
+            "period": "2018",
+            "source_flag": "",
+            "value": "1936427"
+          },
+          "2019": {
+            "locator": "dataSet/2168",
+            "period": "2019",
+            "source_flag": "",
+            "value": "1973720"
+          },
+          "2020": {
+            "locator": "dataSet/2213",
+            "period": "2020",
+            "source_flag": "",
+            "value": "1775202"
+          },
+          "2021": {
+            "locator": "dataSet/2258",
+            "period": "2021",
+            "source_flag": "",
+            "value": "1863524"
+          },
+          "2022": {
+            "locator": "dataSet/2303",
+            "period": "2022",
+            "source_flag": "",
+            "value": "1863500"
+          },
+          "2023": {
+            "locator": "dataSet/2348",
+            "period": "2023",
+            "source_flag": "",
+            "value": "2087569"
+          },
+          "2024": {
+            "locator": "dataSet/2393",
+            "period": "2024",
+            "source_flag": "r",
+            "value": "2144475"
+          },
+          "2025": {
+            "locator": "dataSet/2438",
+            "period": "2025",
+            "source_flag": "r",
+            "value": "2205779"
+          }
+        },
+        "population": {
+          "2015": {
+            "locator": "dataSet/4266",
+            "period": "201506",
+            "source_flag": "",
+            "value": "72913/10"
+          },
+          "2016": {
+            "locator": "dataSet/4380",
+            "period": "201606",
+            "source_flag": "",
+            "value": "36683/5"
+          },
+          "2017": {
+            "locator": "dataSet/4494",
+            "period": "201706",
+            "source_flag": "",
+            "value": "36966/5"
+          },
+          "2018": {
+            "locator": "dataSet/4608",
+            "period": "201806",
+            "source_flag": "",
+            "value": "37263/5"
+          },
+          "2019": {
+            "locator": "dataSet/4722",
+            "period": "201906",
+            "source_flag": "",
+            "value": "75079/10"
+          },
+          "2020": {
+            "locator": "dataSet/4836",
+            "period": "202006",
+            "source_flag": "",
+            "value": "7481"
+          },
+          "2021": {
+            "locator": "dataSet/4950",
+            "period": "202106",
+            "source_flag": "",
+            "value": "74131/10"
+          },
+          "2022": {
+            "locator": "dataSet/5064",
+            "period": "202206",
+            "source_flag": "",
+            "value": "73461/10"
+          },
+          "2023": {
+            "locator": "dataSet/5178",
+            "period": "202306",
+            "source_flag": "",
+            "value": "75361/10"
+          },
+          "2024": {
+            "locator": "dataSet/5292",
+            "period": "202406",
+            "source_flag": "",
+            "value": "75241/10"
+          },
+          "2025": {
+            "locator": "dataSet/5406",
+            "period": "202506",
+            "source_flag": "",
+            "value": "74989/10"
+          }
+        },
+        "real_domestic_market": {
+          "2015": {
+            "locator": "dataSet/1953",
+            "period": [
+              "2015-01-01",
+              "2015-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2122198",
+            "value_status": "observed"
+          },
+          "2016": {
+            "locator": "dataSet/1998",
+            "period": [
+              "2016-01-01",
+              "2016-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2121526",
+            "value_status": "observed"
+          },
+          "2017": {
+            "locator": "dataSet/2043",
+            "period": [
+              "2017-01-01",
+              "2017-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2228541",
+            "value_status": "observed"
+          },
+          "2018": {
+            "locator": "dataSet/2088",
+            "period": [
+              "2018-01-01",
+              "2018-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2360883",
+            "value_status": "observed"
+          },
+          "2019": {
+            "locator": "dataSet/2133",
+            "period": [
+              "2019-01-01",
+              "2019-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2263904",
+            "value_status": "observed"
+          },
+          "2020": {
+            "locator": "dataSet/2178",
+            "period": [
+              "2020-01-01",
+              "2020-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "1947238",
+            "value_status": "observed"
+          },
+          "2021": {
+            "locator": "dataSet/2223",
+            "period": [
+              "2021-01-01",
+              "2021-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2063349",
+            "value_status": "observed"
+          },
+          "2022": {
+            "locator": "dataSet/2268",
+            "period": [
+              "2022-01-01",
+              "2022-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2013522",
+            "value_status": "observed"
+          },
+          "2023": {
+            "locator": "dataSet/2313",
+            "period": [
+              "2023-01-01",
+              "2023-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2171888",
+            "value_status": "observed"
+          },
+          "2024": {
+            "locator": "dataSet/2358",
+            "period": [
+              "2024-01-01",
+              "2024-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "2138720",
+            "value_status": "observed"
+          },
+          "2025": {
+            "locator": "dataSet/2403",
+            "period": [
+              "2025-01-01",
+              "2025-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "2186722",
+            "value_status": "observed"
+          }
+        },
+        "real_household_income": {
+          "2015": {
+            "locators": {
+              "130-06606": "dataSet/1200",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 48,col 3"
+            },
+            "value": "92563717/1000000",
+            "value_status": "observed"
+          },
+          "2016": {
+            "locators": {
+              "130-06606": "dataSet/1240",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 49,col 3"
+            },
+            "value": "45918229/500000",
+            "value_status": "observed"
+          },
+          "2017": {
+            "locators": {
+              "130-06606": "dataSet/1280",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 50,col 3"
+            },
+            "value": "23875969/250000",
+            "value_status": "observed"
+          },
+          "2018": {
+            "locators": {
+              "130-06606": "dataSet/1320",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 51,col 3"
+            },
+            "value": "100",
+            "value_status": "observed"
+          },
+          "2019": {
+            "locators": {
+              "130-06606": "dataSet/1360",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 52,col 3"
+            },
+            "value": "98893821/1000000",
+            "value_status": "observed"
+          },
+          "2020": {
+            "locators": {
+              "130-06606": "dataSet/1400",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 53,col 3"
+            },
+            "value": "46748503/500000",
+            "value_status": "observed"
+          },
+          "2021": {
+            "locators": {
+              "130-06606": "dataSet/1440",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 54,col 3"
+            },
+            "value": "46056957/500000",
+            "value_status": "observed"
+          },
+          "2022": {
+            "locators": {
+              "130-06606": "dataSet/1480",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 55,col 3"
+            },
+            "value": "1861001/20000",
+            "value_status": "observed"
+          },
+          "2023": {
+            "locators": {
+              "130-06606": "dataSet/1520",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 56,col 3"
+            },
+            "value": "96582689/1000000",
+            "value_status": "observed"
+          },
+          "2024": {
+            "locators": {
+              "130-06606": "dataSet/1560",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 57,col 3"
+            },
+            "value": "23740619/250000",
+            "value_status": "observed"
+          },
+          "2025": {
+            "locators": {
+              "130-06606": "dataSet/1600",
+              "E501-1": "D5600001B2026MM10B-E501-1.CSV:row 58,col 3"
+            },
+            "value": "93567251/1000000",
+            "value_status": "observed"
+          }
+        },
+        "real_nonresident_domestic": {
+          "2015": {
+            "locator": "dataSet/1983",
+            "period": [
+              "2015-01-01",
+              "2015-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "346104",
+            "value_status": "observed"
+          },
+          "2016": {
+            "locator": "dataSet/2028",
+            "period": [
+              "2016-01-01",
+              "2016-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "316617",
+            "value_status": "observed"
+          },
+          "2017": {
+            "locator": "dataSet/2073",
+            "period": [
+              "2017-01-01",
+              "2017-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "321522",
+            "value_status": "observed"
+          },
+          "2018": {
+            "locator": "dataSet/2118",
+            "period": [
+              "2018-01-01",
+              "2018-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "349758",
+            "value_status": "observed"
+          },
+          "2019": {
+            "locator": "dataSet/2163",
+            "period": [
+              "2019-01-01",
+              "2019-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "275551",
+            "value_status": "observed"
+          },
+          "2020": {
+            "locator": "dataSet/2208",
+            "period": [
+              "2020-01-01",
+              "2020-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "28642",
+            "value_status": "observed"
+          },
+          "2021": {
+            "locator": "dataSet/2253",
+            "period": [
+              "2021-01-01",
+              "2021-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "17712",
+            "value_status": "observed"
+          },
+          "2022": {
+            "locator": "dataSet/2298",
+            "period": [
+              "2022-01-01",
+              "2022-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "27906",
+            "value_status": "observed"
+          },
+          "2023": {
+            "locator": "dataSet/2343",
+            "period": [
+              "2023-01-01",
+              "2023-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "167308",
+            "value_status": "observed"
+          },
+          "2024": {
+            "locator": "dataSet/2388",
+            "period": [
+              "2024-01-01",
+              "2024-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "179496",
+            "value_status": "observed"
+          },
+          "2025": {
+            "locator": "dataSet/2433",
+            "period": [
+              "2025-01-01",
+              "2025-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "197521",
+            "value_status": "observed"
+          }
+        },
+        "real_private_consumption": {
+          "2015": {
+            "locator": "dataSet/1988",
+            "period": [
+              "2015-01-01",
+              "2015-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "1938041",
+            "value_status": "observed"
+          },
+          "2016": {
+            "locator": "dataSet/2033",
+            "period": [
+              "2016-01-01",
+              "2016-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "1976893",
+            "value_status": "observed"
+          },
+          "2017": {
+            "locator": "dataSet/2078",
+            "period": [
+              "2017-01-01",
+              "2017-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2085577",
+            "value_status": "observed"
+          },
+          "2018": {
+            "locator": "dataSet/2123",
+            "period": [
+              "2018-01-01",
+              "2018-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2195919",
+            "value_status": "observed"
+          },
+          "2019": {
+            "locator": "dataSet/2168",
+            "period": [
+              "2019-01-01",
+              "2019-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2178408",
+            "value_status": "observed"
+          },
+          "2020": {
+            "locator": "dataSet/2213",
+            "period": [
+              "2020-01-01",
+              "2020-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "1947514",
+            "value_status": "observed"
+          },
+          "2021": {
+            "locator": "dataSet/2258",
+            "period": [
+              "2021-01-01",
+              "2021-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2056034",
+            "value_status": "observed"
+          },
+          "2022": {
+            "locator": "dataSet/2303",
+            "period": [
+              "2022-01-01",
+              "2022-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2010747",
+            "value_status": "observed"
+          },
+          "2023": {
+            "locator": "dataSet/2348",
+            "period": [
+              "2023-01-01",
+              "2023-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "2148173",
+            "value_status": "observed"
+          },
+          "2024": {
+            "locator": "dataSet/2393",
+            "period": [
+              "2024-01-01",
+              "2024-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "2144475",
+            "value_status": "observed"
+          },
+          "2025": {
+            "locator": "dataSet/2438",
+            "period": [
+              "2025-01-01",
+              "2025-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "2180287",
+            "value_status": "observed"
+          }
+        },
+        "real_resident_abroad": {
+          "2015": {
+            "locator": "dataSet/1993",
+            "period": [
+              "2015-01-01",
+              "2015-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "151990",
+            "value_status": "observed"
+          },
+          "2016": {
+            "locator": "dataSet/2038",
+            "period": [
+              "2016-01-01",
+              "2016-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "160900",
+            "value_status": "observed"
+          },
+          "2017": {
+            "locator": "dataSet/2083",
+            "period": [
+              "2017-01-01",
+              "2017-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "167331",
+            "value_status": "observed"
+          },
+          "2018": {
+            "locator": "dataSet/2128",
+            "period": [
+              "2018-01-01",
+              "2018-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "173014",
+            "value_status": "observed"
+          },
+          "2019": {
+            "locator": "dataSet/2173",
+            "period": [
+              "2019-01-01",
+              "2019-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "180102",
+            "value_status": "observed"
+          },
+          "2020": {
+            "locator": "dataSet/2218",
+            "period": [
+              "2020-01-01",
+              "2020-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "40033",
+            "value_status": "observed"
+          },
+          "2021": {
+            "locator": "dataSet/2263",
+            "period": [
+              "2021-01-01",
+              "2021-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "23770",
+            "value_status": "observed"
+          },
+          "2022": {
+            "locator": "dataSet/2308",
+            "period": [
+              "2022-01-01",
+              "2022-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "36704",
+            "value_status": "observed"
+          },
+          "2023": {
+            "locator": "dataSet/2353",
+            "period": [
+              "2023-01-01",
+              "2023-12-31"
+            ],
+            "revision_status": "unmarked",
+            "source_flag": "",
+            "source_id": "310-31012",
+            "value": "145622",
+            "value_status": "observed"
+          },
+          "2024": {
+            "locator": "dataSet/2398",
+            "period": [
+              "2024-01-01",
+              "2024-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "185251",
+            "value_status": "observed"
+          },
+          "2025": {
+            "locator": "dataSet/2443",
+            "period": [
+              "2025-01-01",
+              "2025-12-31"
+            ],
+            "revision_status": "revised",
+            "source_flag": "r",
+            "source_id": "310-31012",
+            "value": "191086",
+            "value_status": "observed"
+          }
+        }
+      }
+    },
+    "travel_imports": {
+      "annual": {
+        "2005": {
+          "all_travel_hkd_mn": "103474",
+          "mainland_hkd_mn": "31995",
+          "mainland_share_pct": "1599750/51737",
+          "nonstudy_hkd_mn": "83306",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "2365200/166613",
+            "upper_pct": "6399100/166611"
+          },
+          "other_destinations_hkd_mn": "71479",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20168"
+        },
+        "2006": {
+          "all_travel_hkd_mn": "109088",
+          "mainland_hkd_mn": "33578",
+          "mainland_share_pct": "419725/13636",
+          "nonstudy_hkd_mn": "88680",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "2633800/177361",
+            "upper_pct": "6715700/177359"
+          },
+          "other_destinations_hkd_mn": "75510",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20408"
+        },
+        "2007": {
+          "all_travel_hkd_mn": "117346",
+          "mainland_hkd_mn": "36695",
+          "mainland_share_pct": "1834750/58673",
+          "nonstudy_hkd_mn": "96450",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "3159600/192901",
+            "upper_pct": "7339100/192899"
+          },
+          "other_destinations_hkd_mn": "80651",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20896"
+        },
+        "2008": {
+          "all_travel_hkd_mn": "125326",
+          "mainland_hkd_mn": "39287",
+          "mainland_share_pct": "1964350/62663",
+          "nonstudy_hkd_mn": "103868",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "3565600/207737",
+            "upper_pct": "1571500/41547"
+          },
+          "other_destinations_hkd_mn": "86039",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "21458"
+        },
+        "2009": {
+          "all_travel_hkd_mn": "120519",
+          "mainland_hkd_mn": "38793",
+          "mainland_share_pct": "1293100/40173",
+          "nonstudy_hkd_mn": "99709",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "1198800/66473",
+            "upper_pct": "7758700/199417"
+          },
+          "other_destinations_hkd_mn": "81726",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20810"
+        },
+        "2010": {
+          "all_travel_hkd_mn": "134849",
+          "mainland_hkd_mn": "43312",
+          "mainland_share_pct": "4331200/134849",
+          "nonstudy_hkd_mn": "113285",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "4349400/226571",
+            "upper_pct": "412500/10789"
+          },
+          "other_destinations_hkd_mn": "91537",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "21564"
+        },
+        "2011": {
+          "all_travel_hkd_mn": "148071",
+          "mainland_hkd_mn": "45359",
+          "mainland_share_pct": "4535900/148071",
+          "nonstudy_hkd_mn": "126100",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "4677400/252201",
+            "upper_pct": "9071900/252199"
+          },
+          "other_destinations_hkd_mn": "102712",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "21971"
+        },
+        "2012": {
+          "all_travel_hkd_mn": "155716",
+          "mainland_hkd_mn": "46597",
+          "mainland_share_pct": "1164925/38929",
+          "nonstudy_hkd_mn": "134048",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "4985600/268097",
+            "upper_pct": "621300/17873"
+          },
+          "other_destinations_hkd_mn": "109119",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "21668"
+        },
+        "2013": {
+          "all_travel_hkd_mn": "164545",
+          "mainland_hkd_mn": "50224",
+          "mainland_share_pct": "1004480/32909",
+          "nonstudy_hkd_mn": "144036",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "5942800/288073",
+            "upper_pct": "10044900/288071"
+          },
+          "other_destinations_hkd_mn": "114321",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20509"
+        },
+        "2014": {
+          "all_travel_hkd_mn": "170672",
+          "mainland_hkd_mn": "51232",
+          "mainland_share_pct": "320200/10667",
+          "nonstudy_hkd_mn": "150231",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "6158000/300463",
+            "upper_pct": "10246500/300461"
+          },
+          "other_destinations_hkd_mn": "119440",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20441"
+        },
+        "2015": {
+          "all_travel_hkd_mn": "178751",
+          "mainland_hkd_mn": "55155",
+          "mainland_share_pct": "5515500/178751",
+          "nonstudy_hkd_mn": "158713",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "7023200/317427",
+            "upper_pct": "441244/12697"
+          },
+          "other_destinations_hkd_mn": "123596",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "20038"
+        },
+        "2016": {
+          "all_travel_hkd_mn": "187385",
+          "mainland_hkd_mn": "56686",
+          "mainland_share_pct": "1133720/37477",
+          "nonstudy_hkd_mn": "167524",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "7364800/335049",
+            "upper_pct": "11337300/335047"
+          },
+          "other_destinations_hkd_mn": "130699",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "19861"
+        },
+        "2017": {
+          "all_travel_hkd_mn": "197858",
+          "mainland_hkd_mn": "56821",
+          "mainland_share_pct": "2841050/98929",
+          "nonstudy_hkd_mn": "177990",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "7390400/355981",
+            "upper_pct": "11364300/355979"
+          },
+          "other_destinations_hkd_mn": "141037",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "19868"
+        },
+        "2018": {
+          "all_travel_hkd_mn": "207232",
+          "mainland_hkd_mn": "59342",
+          "mainland_share_pct": "741775/25904",
+          "nonstudy_hkd_mn": "187457",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "1582640/74983",
+            "upper_pct": "1695500/53559"
+          },
+          "other_destinations_hkd_mn": "147890",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "19775"
+        },
+        "2019": {
+          "all_travel_hkd_mn": "210626",
+          "mainland_hkd_mn": "61431",
+          "mainland_share_pct": "3071550/105313",
+          "nonstudy_hkd_mn": "191607",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "1696440/76643",
+            "upper_pct": "12286300/383213"
+          },
+          "other_destinations_hkd_mn": "149195",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "19019"
+        },
+        "2020": {
+          "all_travel_hkd_mn": "42817",
+          "mainland_hkd_mn": "6890",
+          "mainland_share_pct": "689000/42817",
+          "nonstudy_hkd_mn": "26060",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "0",
+            "upper_pct": "1378100/52119"
+          },
+          "other_destinations_hkd_mn": "35927",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "16757"
+        },
+        "2021": {
+          "all_travel_hkd_mn": "26148",
+          "mainland_hkd_mn": "3127",
+          "mainland_share_pct": "78175/6537",
+          "nonstudy_hkd_mn": "6563",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "0",
+            "upper_pct": "1668/35"
+          },
+          "other_destinations_hkd_mn": "23021",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "19585"
+        },
+        "2022": {
+          "all_travel_hkd_mn": "43000",
+          "mainland_hkd_mn": "4212",
+          "mainland_share_pct": "2106/215",
+          "nonstudy_hkd_mn": "21568",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "0",
+            "upper_pct": "168500/8627"
+          },
+          "other_destinations_hkd_mn": "38788",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "21432"
+        },
+        "2023": {
+          "all_travel_hkd_mn": "177673",
+          "mainland_hkd_mn": "58320",
+          "mainland_share_pct": "5832000/177673",
+          "nonstudy_hkd_mn": "155489",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "7227000/310979",
+            "upper_pct": "11664100/310977"
+          },
+          "other_destinations_hkd_mn": "119353",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "22184"
+        },
+        "2024": {
+          "all_travel_hkd_mn": "222683",
+          "mainland_hkd_mn": "91813",
+          "mainland_share_pct": "9181300/222683",
+          "nonstudy_hkd_mn": "199533",
+          "nonstudy_mainland_share_bounds": {
+            "lower_pct": "13732400/399067",
+            "upper_pct": "3672540/79813"
+          },
+          "other_destinations_hkd_mn": "130870",
+          "published_subitem_rounding_residual_hkd_mn": "0",
+          "study_hkd_mn": "23150"
+        }
+      },
+      "comparisons_to_2024": {
+        "2017–2018": {
+          "changes_hkd_mn": {
+            "all_travel_hkd_mn": "20138",
+            "mainland_hkd_mn": "67463/2",
+            "other_destinations_hkd_mn": "-27187/2"
+          },
+          "end_year": 2024,
+          "later_nonstudy_lower_minus_reference_upper_pp": "191364375800/72918719441",
+          "mainland_pct_of_all_travel_change": "1686575/10069",
+          "reference_mainland_share_pct": "129070/4501",
+          "reference_nonstudy_mainland_share_bounds": {
+            "lower_pct": "318825/15227",
+            "upper_pct": "5808200/182723"
+          },
+          "reference_years": [
+            2017,
+            2018
+          ]
+        },
+        "2018": {
+          "changes_hkd_mn": {
+            "all_travel_hkd_mn": "15451",
+            "mainland_hkd_mn": "32471",
+            "other_destinations_hkd_mn": "-17020"
+          },
+          "end_year": 2024,
+          "later_nonstudy_lower_minus_reference_upper_pp": "58875513100/21373629453",
+          "mainland_pct_of_all_travel_change": "3247100/15451",
+          "reference_mainland_share_pct": "741775/25904",
+          "reference_nonstudy_mainland_share_bounds": {
+            "lower_pct": "1582640/74983",
+            "upper_pct": "1695500/53559"
+          },
+          "reference_years": [
+            2018
+          ]
+        },
+        "2019": {
+          "changes_hkd_mn": {
+            "all_travel_hkd_mn": "12057",
+            "mainland_hkd_mn": "30382",
+            "other_destinations_hkd_mn": "-18325"
+          },
+          "end_year": 2024,
+          "later_nonstudy_lower_minus_reference_upper_pp": "359377319100/152927662271",
+          "mainland_pct_of_all_travel_change": "3038200/12057",
+          "reference_mainland_share_pct": "3071550/105313",
+          "reference_nonstudy_mainland_share_bounds": {
+            "lower_pct": "1696440/76643",
+            "upper_pct": "12286300/383213"
+          },
+          "reference_years": [
+            2019
+          ]
+        },
+        "2023": {
+          "changes_hkd_mn": {
+            "all_travel_hkd_mn": "45010",
+            "mainland_hkd_mn": "33493",
+            "other_destinations_hkd_mn": "11517"
+          },
+          "end_year": 2024,
+          "later_nonstudy_lower_minus_reference_upper_pp": "-384296839900/124100658459",
+          "mainland_pct_of_all_travel_change": "334930/4501",
+          "reference_mainland_share_pct": "5832000/177673",
+          "reference_nonstudy_mainland_share_bounds": {
+            "lower_pct": "7227000/310979",
+            "upper_pct": "11664100/310977"
+          },
+          "reference_years": [
+            2023
+          ]
+        }
+      },
+      "pre_pandemic_mainland_share_range": {
+        "max": "1293100/40173",
+        "max_year": 2009,
+        "min": "741775/25904",
+        "min_year": 2018,
+        "years": [
+          2005,
+          2019
+        ]
+      },
+      "source_cells": {
+        "all_travel": {
+          "2005": {
+            "locator": "dataSet/1261",
+            "period": "2005",
+            "source_flag": "",
+            "value": "103474"
+          },
+          "2006": {
+            "locator": "dataSet/1322",
+            "period": "2006",
+            "source_flag": "",
+            "value": "109088"
+          },
+          "2007": {
+            "locator": "dataSet/1383",
+            "period": "2007",
+            "source_flag": "",
+            "value": "117346"
+          },
+          "2008": {
+            "locator": "dataSet/1444",
+            "period": "2008",
+            "source_flag": "",
+            "value": "125326"
+          },
+          "2009": {
+            "locator": "dataSet/1505",
+            "period": "2009",
+            "source_flag": "",
+            "value": "120519"
+          },
+          "2010": {
+            "locator": "dataSet/1566",
+            "period": "2010",
+            "source_flag": "",
+            "value": "134849"
+          },
+          "2011": {
+            "locator": "dataSet/1627",
+            "period": "2011",
+            "source_flag": "",
+            "value": "148071"
+          },
+          "2012": {
+            "locator": "dataSet/1688",
+            "period": "2012",
+            "source_flag": "",
+            "value": "155716"
+          },
+          "2013": {
+            "locator": "dataSet/1749",
+            "period": "2013",
+            "source_flag": "",
+            "value": "164545"
+          },
+          "2014": {
+            "locator": "dataSet/1810",
+            "period": "2014",
+            "source_flag": "",
+            "value": "170672"
+          },
+          "2015": {
+            "locator": "dataSet/1871",
+            "period": "2015",
+            "source_flag": "",
+            "value": "178751"
+          },
+          "2016": {
+            "locator": "dataSet/1932",
+            "period": "2016",
+            "source_flag": "",
+            "value": "187385"
+          },
+          "2017": {
+            "locator": "dataSet/1993",
+            "period": "2017",
+            "source_flag": "",
+            "value": "197858"
+          },
+          "2018": {
+            "locator": "dataSet/2054",
+            "period": "2018",
+            "source_flag": "",
+            "value": "207232"
+          },
+          "2019": {
+            "locator": "dataSet/2115",
+            "period": "2019",
+            "source_flag": "",
+            "value": "210626"
+          },
+          "2020": {
+            "locator": "dataSet/2176",
+            "period": "2020",
+            "source_flag": "",
+            "value": "42817"
+          },
+          "2021": {
+            "locator": "dataSet/2237",
+            "period": "2021",
+            "source_flag": "",
+            "value": "26148"
+          },
+          "2022": {
+            "locator": "dataSet/2298",
+            "period": "2022",
+            "source_flag": "",
+            "value": "43000"
+          },
+          "2023": {
+            "locator": "dataSet/2359",
+            "period": "2023",
+            "source_flag": "",
+            "value": "177673"
+          },
+          "2024": {
+            "locator": "dataSet/2420",
+            "period": "2024",
+            "source_flag": "",
+            "value": "222683"
+          }
+        },
+        "mainland": {
+          "2005": {
+            "locator": "dataSet/10193",
+            "period": "2005",
+            "source_flag": "",
+            "value": "31995"
+          },
+          "2006": {
+            "locator": "dataSet/10453",
+            "period": "2006",
+            "source_flag": "",
+            "value": "33578"
+          },
+          "2007": {
+            "locator": "dataSet/10713",
+            "period": "2007",
+            "source_flag": "",
+            "value": "36695"
+          },
+          "2008": {
+            "locator": "dataSet/10973",
+            "period": "2008",
+            "source_flag": "",
+            "value": "39287"
+          },
+          "2009": {
+            "locator": "dataSet/11233",
+            "period": "2009",
+            "source_flag": "",
+            "value": "38793"
+          },
+          "2010": {
+            "locator": "dataSet/11493",
+            "period": "2010",
+            "source_flag": "",
+            "value": "43312"
+          },
+          "2011": {
+            "locator": "dataSet/11753",
+            "period": "2011",
+            "source_flag": "",
+            "value": "45359"
+          },
+          "2012": {
+            "locator": "dataSet/12013",
+            "period": "2012",
+            "source_flag": "",
+            "value": "46597"
+          },
+          "2013": {
+            "locator": "dataSet/12273",
+            "period": "2013",
+            "source_flag": "",
+            "value": "50224"
+          },
+          "2014": {
+            "locator": "dataSet/12533",
+            "period": "2014",
+            "source_flag": "",
+            "value": "51232"
+          },
+          "2015": {
+            "locator": "dataSet/12793",
+            "period": "2015",
+            "source_flag": "",
+            "value": "55155"
+          },
+          "2016": {
+            "locator": "dataSet/13053",
+            "period": "2016",
+            "source_flag": "",
+            "value": "56686"
+          },
+          "2017": {
+            "locator": "dataSet/13313",
+            "period": "2017",
+            "source_flag": "",
+            "value": "56821"
+          },
+          "2018": {
+            "locator": "dataSet/13573",
+            "period": "2018",
+            "source_flag": "",
+            "value": "59342"
+          },
+          "2019": {
+            "locator": "dataSet/13833",
+            "period": "2019",
+            "source_flag": "",
+            "value": "61431"
+          },
+          "2020": {
+            "locator": "dataSet/14093",
+            "period": "2020",
+            "source_flag": "",
+            "value": "6890"
+          },
+          "2021": {
+            "locator": "dataSet/14353",
+            "period": "2021",
+            "source_flag": "",
+            "value": "3127"
+          },
+          "2022": {
+            "locator": "dataSet/14613",
+            "period": "2022",
+            "source_flag": "",
+            "value": "4212"
+          },
+          "2023": {
+            "locator": "dataSet/14873",
+            "period": "2023",
+            "source_flag": "",
+            "value": "58320"
+          },
+          "2024": {
+            "locator": "dataSet/15133",
+            "period": "2024",
+            "source_flag": "",
+            "value": "91813"
+          }
+        },
+        "nonstudy": {
+          "2005": {
+            "locator": "dataSet/1221",
+            "period": "2005",
+            "source_flag": "",
+            "value": "83306"
+          },
+          "2006": {
+            "locator": "dataSet/1282",
+            "period": "2006",
+            "source_flag": "",
+            "value": "88680"
+          },
+          "2007": {
+            "locator": "dataSet/1343",
+            "period": "2007",
+            "source_flag": "",
+            "value": "96450"
+          },
+          "2008": {
+            "locator": "dataSet/1404",
+            "period": "2008",
+            "source_flag": "",
+            "value": "103868"
+          },
+          "2009": {
+            "locator": "dataSet/1465",
+            "period": "2009",
+            "source_flag": "",
+            "value": "99709"
+          },
+          "2010": {
+            "locator": "dataSet/1526",
+            "period": "2010",
+            "source_flag": "",
+            "value": "113285"
+          },
+          "2011": {
+            "locator": "dataSet/1587",
+            "period": "2011",
+            "source_flag": "",
+            "value": "126100"
+          },
+          "2012": {
+            "locator": "dataSet/1648",
+            "period": "2012",
+            "source_flag": "",
+            "value": "134048"
+          },
+          "2013": {
+            "locator": "dataSet/1709",
+            "period": "2013",
+            "source_flag": "",
+            "value": "144036"
+          },
+          "2014": {
+            "locator": "dataSet/1770",
+            "period": "2014",
+            "source_flag": "",
+            "value": "150231"
+          },
+          "2015": {
+            "locator": "dataSet/1831",
+            "period": "2015",
+            "source_flag": "",
+            "value": "158713"
+          },
+          "2016": {
+            "locator": "dataSet/1892",
+            "period": "2016",
+            "source_flag": "",
+            "value": "167524"
+          },
+          "2017": {
+            "locator": "dataSet/1953",
+            "period": "2017",
+            "source_flag": "",
+            "value": "177990"
+          },
+          "2018": {
+            "locator": "dataSet/2014",
+            "period": "2018",
+            "source_flag": "",
+            "value": "187457"
+          },
+          "2019": {
+            "locator": "dataSet/2075",
+            "period": "2019",
+            "source_flag": "",
+            "value": "191607"
+          },
+          "2020": {
+            "locator": "dataSet/2136",
+            "period": "2020",
+            "source_flag": "",
+            "value": "26060"
+          },
+          "2021": {
+            "locator": "dataSet/2197",
+            "period": "2021",
+            "source_flag": "",
+            "value": "6563"
+          },
+          "2022": {
+            "locator": "dataSet/2258",
+            "period": "2022",
+            "source_flag": "",
+            "value": "21568"
+          },
+          "2023": {
+            "locator": "dataSet/2319",
+            "period": "2023",
+            "source_flag": "",
+            "value": "155489"
+          },
+          "2024": {
+            "locator": "dataSet/2380",
+            "period": "2024",
+            "source_flag": "",
+            "value": "199533"
+          }
+        },
+        "study": {
+          "2005": {
+            "locator": "dataSet/1223",
+            "period": "2005",
+            "source_flag": "",
+            "value": "20168"
+          },
+          "2006": {
+            "locator": "dataSet/1284",
+            "period": "2006",
+            "source_flag": "",
+            "value": "20408"
+          },
+          "2007": {
+            "locator": "dataSet/1345",
+            "period": "2007",
+            "source_flag": "",
+            "value": "20896"
+          },
+          "2008": {
+            "locator": "dataSet/1406",
+            "period": "2008",
+            "source_flag": "",
+            "value": "21458"
+          },
+          "2009": {
+            "locator": "dataSet/1467",
+            "period": "2009",
+            "source_flag": "",
+            "value": "20810"
+          },
+          "2010": {
+            "locator": "dataSet/1528",
+            "period": "2010",
+            "source_flag": "",
+            "value": "21564"
+          },
+          "2011": {
+            "locator": "dataSet/1589",
+            "period": "2011",
+            "source_flag": "",
+            "value": "21971"
+          },
+          "2012": {
+            "locator": "dataSet/1650",
+            "period": "2012",
+            "source_flag": "",
+            "value": "21668"
+          },
+          "2013": {
+            "locator": "dataSet/1711",
+            "period": "2013",
+            "source_flag": "",
+            "value": "20509"
+          },
+          "2014": {
+            "locator": "dataSet/1772",
+            "period": "2014",
+            "source_flag": "",
+            "value": "20441"
+          },
+          "2015": {
+            "locator": "dataSet/1833",
+            "period": "2015",
+            "source_flag": "",
+            "value": "20038"
+          },
+          "2016": {
+            "locator": "dataSet/1894",
+            "period": "2016",
+            "source_flag": "",
+            "value": "19861"
+          },
+          "2017": {
+            "locator": "dataSet/1955",
+            "period": "2017",
+            "source_flag": "",
+            "value": "19868"
+          },
+          "2018": {
+            "locator": "dataSet/2016",
+            "period": "2018",
+            "source_flag": "",
+            "value": "19775"
+          },
+          "2019": {
+            "locator": "dataSet/2077",
+            "period": "2019",
+            "source_flag": "",
+            "value": "19019"
+          },
+          "2020": {
+            "locator": "dataSet/2138",
+            "period": "2020",
+            "source_flag": "",
+            "value": "16757"
+          },
+          "2021": {
+            "locator": "dataSet/2199",
+            "period": "2021",
+            "source_flag": "",
+            "value": "19585"
+          },
+          "2022": {
+            "locator": "dataSet/2260",
+            "period": "2022",
+            "source_flag": "",
+            "value": "21432"
+          },
+          "2023": {
+            "locator": "dataSet/2321",
+            "period": "2023",
+            "source_flag": "",
+            "value": "22184"
+          },
+          "2024": {
+            "locator": "dataSet/2382",
+            "period": "2024",
+            "source_flag": "",
+            "value": "23150"
+          }
+        }
+      }
+    },
+    "departures": {
+      "annual": {
+        "2016": {
+          "airport": 11285453,
+          "by_control_point": {
+            "AIRPORT": 11285453,
+            "CFT": 1708535,
+            "ERLWKCP": null,
+            "HCCP": 3488,
+            "HKZMBCP": null,
+            "HUNG_HOM": 849249,
+            "KTCT": 414567,
+            "LMCCP": 8683619,
+            "LMCSLCP": 21832671,
+            "LWCP": 29438738,
+            "MFT": 5164137,
+            "MKTCP": 1063070,
+            "RTT": 4,
+            "SBCP": 10014409,
+            "STKCP": 1022877,
+            "TUEN_MUN": 277514,
+            "total": 91758331
+          },
+          "mainland_only_land_rail": 72904633,
+          "mainland_only_land_rail_share_pct": "7290463300/91758331",
+          "mixed_bridge": null,
+          "total": 91758331
+        },
+        "2017": {
+          "airport": 12127560,
+          "by_control_point": {
+            "AIRPORT": 12127560,
+            "CFT": 1491919,
+            "ERLWKCP": null,
+            "HCCP": 3051,
+            "HKZMBCP": null,
+            "HUNG_HOM": 841956,
+            "KTCT": 445052,
+            "LMCCP": 9068237,
+            "LMCSLCP": 19361550,
+            "LWCP": 29835452,
+            "MFT": 4964704,
+            "MKTCP": 1174178,
+            "RTT": 12,
+            "SBCP": 10600406,
+            "STKCP": 1070416,
+            "TUEN_MUN": 319157,
+            "total": 91303650
+          },
+          "mainland_only_land_rail": 71952195,
+          "mainland_only_land_rail_share_pct": "47968130/608691",
+          "mixed_bridge": null,
+          "total": 91303650
+        },
+        "2018": {
+          "airport": 12681474,
+          "by_control_point": {
+            "AIRPORT": 12681474,
+            "CFT": 1416030,
+            "ERLWKCP": 867913,
+            "HCCP": 5144,
+            "HKZMBCP": 934552,
+            "HUNG_HOM": 832307,
+            "KTCT": 464205,
+            "LMCCP": 8998322,
+            "LMCSLCP": 17137983,
+            "LWCP": 30446046,
+            "MFT": 4718284,
+            "MKTCP": 1166042,
+            "RTT": 16,
+            "SBCP": 11160462,
+            "STKCP": 1048816,
+            "TUEN_MUN": 336236,
+            "total": 92213832
+          },
+          "mainland_only_land_rail": 71657891,
+          "mainland_only_land_rail_share_pct": "1791447275/23053458",
+          "mixed_bridge": 934552,
+          "total": 92213832
+        },
+        "2019": {
+          "airport": 12968194,
+          "by_control_point": {
+            "AIRPORT": 12968194,
+            "CFT": 895153,
+            "ERLWKCP": 3355166,
+            "HCCP": 4402,
+            "HKZMBCP": 5246388,
+            "HUNG_HOM": 549198,
+            "KTCT": 420224,
+            "LMCCP": 8248387,
+            "LMCSLCP": 16766773,
+            "LWCP": 29382940,
+            "MFT": 3478064,
+            "MKTCP": 1088613,
+            "RTT": 9,
+            "SBCP": 11089436,
+            "STKCP": 977130,
+            "TUEN_MUN": 244884,
+            "total": 94714961
+          },
+          "mainland_only_land_rail": 71457643,
+          "mainland_only_land_rail_share_pct": "7145764300/94714961",
+          "mixed_bridge": 5246388,
+          "total": 94714961
+        },
+        "2023": {
+          "airport": 9197845,
+          "by_control_point": {
+            "AIRPORT": 9197845,
+            "CFT": 292205,
+            "ERLWKCP": 4585496,
+            "HCCP": 4060,
+            "HKZMBCP": 7135126,
+            "HYWBCP": 4799559,
+            "KTCT": 129528,
+            "LMCCP": 2692374,
+            "LMCSLCP": 15495360,
+            "LWCP": 17723744,
+            "MFT": 2172530,
+            "MKTCP": 368627,
+            "RTT": 3,
+            "SBCP": 7606904,
+            "STKCP": 0,
+            "total": 72203361
+          },
+          "mainland_only_land_rail": 53272064,
+          "mainland_only_land_rail_share_pct": "5327206400/72203361",
+          "mixed_bridge": 7135126,
+          "total": 72203361
+        },
+        "2024": {
+          "airport": 11277912,
+          "by_control_point": {
+            "AIRPORT": 11277912,
+            "CFT": 305044,
+            "ERLWKCP": 6271998,
+            "HCCP": 3310,
+            "HKZMBCP": 9380607,
+            "HYWBCP": 10519480,
+            "KTCT": 82454,
+            "LMCCP": 4005714,
+            "LMCSLCP": 22093583,
+            "LWCP": 25907096,
+            "MFT": 2049056,
+            "MKTCP": 594712,
+            "RTT": 37,
+            "SBCP": 12211626,
+            "STKCP": 0,
+            "total": 104702629
+          },
+          "mainland_only_land_rail": 81604209,
+          "mainland_only_land_rail_share_pct": "8160420900/104702629",
+          "mixed_bridge": 9380607,
+          "total": 104702629
+        },
+        "2025": {
+          "airport": 11688910,
+          "by_control_point": {
+            "AIRPORT": 11688910,
+            "CFT": 222621,
+            "ERLWKCP": 7243381,
+            "HCCP": 3431,
+            "HKZMBCP": 10524852,
+            "HYWBCP": 12033540,
+            "KTCT": 101674,
+            "LMCCP": 4631321,
+            "LMCSLCP": 23438194,
+            "LWCP": 28729618,
+            "MFT": 1933380,
+            "MKTCP": 849923,
+            "RTT": 59,
+            "SBCP": 16141091,
+            "STKCP": 0,
+            "total": 117541995
+          },
+          "mainland_only_land_rail": 93067068,
+          "mainland_only_land_rail_share_pct": "620447120/7836133",
+          "mixed_bridge": 10524852,
+          "total": 117541995
+        }
+      },
+      "change_to_2025_pct": {
+        "2017–2018": {
+          "airport": "-71560700/12404517",
+          "mainland_only_land_rail": "2126202500/71805043",
+          "total": "50555400/1799191"
+        },
+        "2018": {
+          "airport": "-49628200/6340737",
+          "mainland_only_land_rail": "2140917700/71657891",
+          "total": "211068025/7684486"
+        },
+        "2019": {
+          "airport": "-63964200/6484097",
+          "mainland_only_land_rail": "2160942500/71457643",
+          "total": "2282703400/94714961"
+        },
+        "2023": {
+          "airport": "49821300/1839569",
+          "mainland_only_land_rail": "248718775/3329504",
+          "total": "1511287800/24067787"
+        }
+      },
+      "reopened_source_cells": {
+        "AIRPORT": {
+          "2023": {
+            "locator": "dataSet/1",
+            "period": "2023",
+            "source_flag": "",
+            "value": "9197845"
+          },
+          "2024": {
+            "locator": "dataSet/209",
+            "period": "2024",
+            "source_flag": "",
+            "value": "11277912"
+          },
+          "2025": {
+            "locator": "dataSet/417",
+            "period": "2025",
+            "source_flag": "",
+            "value": "11688910"
+          }
+        },
+        "CFT": {
+          "2023": {
+            "locator": "dataSet/2",
+            "period": "2023",
+            "source_flag": "",
+            "value": "292205"
+          },
+          "2024": {
+            "locator": "dataSet/210",
+            "period": "2024",
+            "source_flag": "",
+            "value": "305044"
+          },
+          "2025": {
+            "locator": "dataSet/418",
+            "period": "2025",
+            "source_flag": "",
+            "value": "222621"
+          }
+        },
+        "ERLWKCP": {
+          "2023": {
+            "locator": "dataSet/3",
+            "period": "2023",
+            "source_flag": "",
+            "value": "4585496"
+          },
+          "2024": {
+            "locator": "dataSet/211",
+            "period": "2024",
+            "source_flag": "",
+            "value": "6271998"
+          },
+          "2025": {
+            "locator": "dataSet/419",
+            "period": "2025",
+            "source_flag": "",
+            "value": "7243381"
+          }
+        },
+        "HCCP": {
+          "2023": {
+            "locator": "dataSet/4",
+            "period": "2023",
+            "source_flag": "",
+            "value": "4060"
+          },
+          "2024": {
+            "locator": "dataSet/212",
+            "period": "2024",
+            "source_flag": "",
+            "value": "3310"
+          },
+          "2025": {
+            "locator": "dataSet/420",
+            "period": "2025",
+            "source_flag": "",
+            "value": "3431"
+          }
+        },
+        "HKZMBCP": {
+          "2023": {
+            "locator": "dataSet/5",
+            "period": "2023",
+            "source_flag": "",
+            "value": "7135126"
+          },
+          "2024": {
+            "locator": "dataSet/213",
+            "period": "2024",
+            "source_flag": "",
+            "value": "9380607"
+          },
+          "2025": {
+            "locator": "dataSet/421",
+            "period": "2025",
+            "source_flag": "",
+            "value": "10524852"
+          }
+        },
+        "HYWBCP": {
+          "2023": {
+            "locator": "dataSet/6",
+            "period": "2023",
+            "source_flag": "",
+            "value": "4799559"
+          },
+          "2024": {
+            "locator": "dataSet/214",
+            "period": "2024",
+            "source_flag": "",
+            "value": "10519480"
+          },
+          "2025": {
+            "locator": "dataSet/422",
+            "period": "2025",
+            "source_flag": "",
+            "value": "12033540"
+          }
+        },
+        "KTCT": {
+          "2023": {
+            "locator": "dataSet/7",
+            "period": "2023",
+            "source_flag": "",
+            "value": "129528"
+          },
+          "2024": {
+            "locator": "dataSet/215",
+            "period": "2024",
+            "source_flag": "",
+            "value": "82454"
+          },
+          "2025": {
+            "locator": "dataSet/423",
+            "period": "2025",
+            "source_flag": "",
+            "value": "101674"
+          }
+        },
+        "LMCCP": {
+          "2023": {
+            "locator": "dataSet/8",
+            "period": "2023",
+            "source_flag": "",
+            "value": "2692374"
+          },
+          "2024": {
+            "locator": "dataSet/216",
+            "period": "2024",
+            "source_flag": "",
+            "value": "4005714"
+          },
+          "2025": {
+            "locator": "dataSet/424",
+            "period": "2025",
+            "source_flag": "",
+            "value": "4631321"
+          }
+        },
+        "LMCSLCP": {
+          "2023": {
+            "locator": "dataSet/9",
+            "period": "2023",
+            "source_flag": "",
+            "value": "15495360"
+          },
+          "2024": {
+            "locator": "dataSet/217",
+            "period": "2024",
+            "source_flag": "",
+            "value": "22093583"
+          },
+          "2025": {
+            "locator": "dataSet/425",
+            "period": "2025",
+            "source_flag": "",
+            "value": "23438194"
+          }
+        },
+        "LWCP": {
+          "2023": {
+            "locator": "dataSet/10",
+            "period": "2023",
+            "source_flag": "",
+            "value": "17723744"
+          },
+          "2024": {
+            "locator": "dataSet/218",
+            "period": "2024",
+            "source_flag": "",
+            "value": "25907096"
+          },
+          "2025": {
+            "locator": "dataSet/426",
+            "period": "2025",
+            "source_flag": "",
+            "value": "28729618"
+          }
+        },
+        "MFT": {
+          "2023": {
+            "locator": "dataSet/11",
+            "period": "2023",
+            "source_flag": "",
+            "value": "2172530"
+          },
+          "2024": {
+            "locator": "dataSet/219",
+            "period": "2024",
+            "source_flag": "",
+            "value": "2049056"
+          },
+          "2025": {
+            "locator": "dataSet/427",
+            "period": "2025",
+            "source_flag": "",
+            "value": "1933380"
+          }
+        },
+        "MKTCP": {
+          "2023": {
+            "locator": "dataSet/12",
+            "period": "2023",
+            "source_flag": "",
+            "value": "368627"
+          },
+          "2024": {
+            "locator": "dataSet/220",
+            "period": "2024",
+            "source_flag": "",
+            "value": "594712"
+          },
+          "2025": {
+            "locator": "dataSet/428",
+            "period": "2025",
+            "source_flag": "",
+            "value": "849923"
+          }
+        },
+        "RTT": {
+          "2023": {
+            "locator": "dataSet/13",
+            "period": "2023",
+            "source_flag": "",
+            "value": "3"
+          },
+          "2024": {
+            "locator": "dataSet/221",
+            "period": "2024",
+            "source_flag": "",
+            "value": "37"
+          },
+          "2025": {
+            "locator": "dataSet/429",
+            "period": "2025",
+            "source_flag": "",
+            "value": "59"
+          }
+        },
+        "SBCP": {
+          "2023": {
+            "locator": "dataSet/14",
+            "period": "2023",
+            "source_flag": "",
+            "value": "7606904"
+          },
+          "2024": {
+            "locator": "dataSet/222",
+            "period": "2024",
+            "source_flag": "",
+            "value": "12211626"
+          },
+          "2025": {
+            "locator": "dataSet/430",
+            "period": "2025",
+            "source_flag": "",
+            "value": "16141091"
+          }
+        },
+        "STKCP": {
+          "2023": {
+            "locator": "dataSet/15",
+            "period": "2023",
+            "source_flag": "",
+            "value": "0"
+          },
+          "2024": {
+            "locator": "dataSet/223",
+            "period": "2024",
+            "source_flag": "",
+            "value": "0"
+          },
+          "2025": {
+            "locator": "dataSet/431",
+            "period": "2025",
+            "source_flag": "",
+            "value": "0"
+          }
+        },
+        "total": {
+          "2023": {
+            "locator": "dataSet/0",
+            "period": "2023",
+            "source_flag": "",
+            "value": "72203361"
+          },
+          "2024": {
+            "locator": "dataSet/208",
+            "period": "2024",
+            "source_flag": "",
+            "value": "104702629"
+          },
+          "2025": {
+            "locator": "dataSet/416",
+            "period": "2025",
+            "source_flag": "",
+            "value": "117541995"
+          }
+        }
+      },
+      "rounded_disruption_total_thousands": {
+        "2020": 8261,
+        "2021": 905,
+        "2022": 2181
+      }
+    },
+    "mainland_only_control_codes": [
+      "ERLWKCP",
+      "HUNG_HOM",
+      "HYWBCP",
+      "LMCCP",
+      "LMCSLCP",
+      "LWCP",
+      "MKTCP",
+      "SBCP",
+      "STKCP"
+    ]
+  }
+}

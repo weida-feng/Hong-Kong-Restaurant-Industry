@@ -1,0 +1,10 @@
+[project]
+name = "hong-kong-restaurants"
+version = "1.0.0"
+description = "Hong Kong restaurant trading, finances and living standards, 2015–2025"
+requires-python = "==3.13.2"
+dependencies = []
+
+[tool.uv]
+required-version = "==0.13.7"
+package = false

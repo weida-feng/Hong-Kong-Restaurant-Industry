@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Please cite the independent research report using the preferred citation for this edition."
+title: "Hong Kong’s Restaurant Industry: An Incomplete Recovery"
+authors:
+  - family-names: Feng
+    given-names: Weida
+    orcid: https://orcid.org/0009-0005-7759-6943
+date-released: "2026-12-14"
+version: "1.0.0"
+doi: 10.5281/zenodo.25174509
+repository-code: https://github.com/weida-feng/Hong-Kong-Restaurant-Industry
+url: https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/
+repository: https://zenodo.org/records/25174509
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25174508
+    description: Concept DOI for the continuing research project across all editions.
+abstract: >-
+  Independent economic research on trading performance, operator profitability
+  and stakeholder outcomes in Hong Kong’s restaurant industry. The study covers
+  2015–2025, interim evidence through 9 December 2026 and conditional scenarios
+  for 2027–2029.
+preferred-citation:
+  type: report
+  title: "Hong Kong’s Restaurant Industry: An Incomplete Recovery. Trading Performance, Operator Profitability and Stakeholder Outcomes"
+  authors:
+    - family-names: Feng
+      given-names: Weida
+      orcid: https://orcid.org/0009-0005-7759-6943
+  year: 2026
+  date-released: "2026-12-14"
+  version: "1.0.0"
+  doi: 10.5281/zenodo.25174509
+  publisher:
+    name: Zenodo
+  url: https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/
+  notes: Independent research report. December 2026 Edition. Archived by Zenodo.

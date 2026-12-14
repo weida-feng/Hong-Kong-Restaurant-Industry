@@ -11,6 +11,14 @@ Weida Feng led this independent historical study and selected the benchmarks. AI
 
 **Reading editions** are available on the [research website](https://weida-feng.github.io/Hong-Kong-Restaurant-Industry/). The site contains the full research report, executive summaries in English and Hong Kong Traditional Chinese, and the Technical Appendix in HTML and PDF. The separate analysis ZIP is self-contained and omits the reading editions.
 
+## Research version and citation
+
+**Version 1.0.0 · December 2026 Edition** · First published and archived on 14 December 2026 · [Zenodo record](https://zenodo.org/records/25174509) · [Edition history](CHANGELOG.md)
+
+Feng, Weida (2026). Hong Kong’s Restaurant Industry: An Incomplete Recovery. Trading Performance, Operator Profitability and Stakeholder Outcomes (Version 1.0.0, December 2026 Edition). Independent research report. Zenodo. [Version DOI 10.5281/zenodo.25174509](https://doi.org/10.5281/zenodo.25174509)
+
+For the continuing project across all editions, use the [Concept DOI 10.5281/zenodo.25174508](https://doi.org/10.5281/zenodo.25174508).
+
 ## Rebuild the evidence
 
 Use uv 0.13.7 and CPython 3.13.2. From the directory containing this file, run

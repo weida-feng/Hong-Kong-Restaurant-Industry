@@ -2,6 +2,10 @@
 
 Weida Feng led this independent study. AI tools assisted with coding, validation, visualization, drafting, translation and editing. The author is responsible for the analysis and conclusions. No government endorsement is implied.
 
+## Cite this edition
+
+Feng, Weida (2026). Hong Kong’s Restaurant Industry: An Incomplete Recovery. Trading Performance, Operator Profitability and Stakeholder Outcomes (Version 1.0.0, December 2026 Edition). Independent research report. Zenodo. [https://doi.org/10.5281/zenodo.25174509](https://doi.org/10.5281/zenodo.25174509)
+
 ## Statistical material
 
 Source · [Census and Statistics Department website](https://www.censtatd.gov.hk/). Original statistics © Government of the Hong Kong Special Administrative Region. The corresponding service-trade tables are also listed on DATA.GOV.HK. The study uses the Department's tables directly.
